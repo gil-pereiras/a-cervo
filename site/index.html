@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>a-Cervo</title>
+<meta name="claude:search" content="Painel e repositório de legislação ambiental brasileira para estudantes: normas federais, do Tocantins e de seus municípios, com busca, filtros por tipo, órgão, esfera e situação, trilha de estudo, linha do tempo, glossário e citação ABNT. Visual em tons de marrom, com um cervo como símbolo.">
+<meta name="description" content="Legislação ambiental federal, do Tocantins e de seus municípios reunida para estudantes de Engenharia Ambiental. Busca, trilha de estudo, linha do tempo, glossário e citação ABNT.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b2d15">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<!-- O logo: um cervo, de "a-cervo". O mesmo desenho está em icone.svg. -->
+<svg width="0" height="0" class="so-leitor" aria-hidden="true"><clipPath id="recorte"><circle cx="256" cy="256" r="256"/></clipPath><symbol id="cervo" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#d4c7b2"/><g clip-path="url(#recorte)"><g fill="#3b2d15" transform="translate(16 44) scale(.9)"><path d="M326 126C338 104 366 100 388 112C402 120 420 122 430 130C438 138 432 150 418 151C402 152 388 150 380 156C372 163 376 176 384 192C400 222 418 246 414 284C410 318 392 338 374 356C364 400 372 470 396 560L356 560C334 486 322 430 318 392C308 376 298 364 290 348C262 356 234 354 208 342C182 370 164 394 160 424C156 464 166 508 184 560L144 560C126 500 120 442 132 400C138 380 136 362 130 344C120 312 126 288 142 270C126 282 104 286 92 274C84 264 92 252 106 246C128 236 150 234 176 234C228 234 286 250 316 238C338 228 338 206 332 184C326 164 320 146 326 126Z"/><path d="M330 134C308 138 288 132 274 116C294 106 316 108 332 118Z"/><path fill="none" stroke="#3b2d15" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M348 114C334 88 306 76 290 48C280 32 278 18 282 2M302 66C280 66 260 56 248 36M320 82C334 66 338 48 334 26M360 108C364 90 374 80 388 76"/></g></g></symbol></svg>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="#painel" aria-label="a-Cervo, versão beta: página inicial" data-dica="a-Cervo | Página inicial"><svg viewBox="0 0 512 512" width="48" height="48" aria-hidden="true"><use href="#cervo"/></svg><span class="beta" aria-hidden="true">Beta</span></a>
+    <button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+    <nav id="navegacao" aria-label="Principal">
+      <a href="#projetos">Projetos de lei</a>
+      <a href="#linha">Linha do tempo</a>
+      <a href="#trilha">Trilha</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#disciplinas">Disciplinas</a>
+      <a href="#glossario">Glossário</a>
+      <a href="#tecnicas">Normas ABNT</a>
+      <a href="#sobre">Sobre os dados</a>
+    </nav>
+  </div>
+  <a id="ir-favoritos" href="#favoritos" aria-label="Meus Favoritos" data-dica="Favoritos"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m12 2.800 2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8Z"/></svg></a>
+  <button type="button" id="ir-ajuda" aria-label="Ajuda" aria-haspopup="dialog" data-dica="Ajuda"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.100"/><path d="M9 9.300a3 3 0 1 1 4.400 2.700c-.9.500-1.400 1.100-1.400 2.200"/><path d="M12 17.200v.1"/></svg></button>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <noscript><p class="faixa aviso">Esta plataforma precisa de JavaScript para mostrar o acervo.</p></noscript>
+  <p id="carregando" class="faixa" role="status">Carregando o acervo…</p>
+
+  <section id="v-painel" hidden>
+    <div class="heroi">
+      <div class="faixa">
+        <div class="abertura">
+          <h1 id="t-painel" tabindex="-1">Legislação ambiental para pesquisar, estudar e citar</h1>
+          <p>Normas federais, do Tocantins e de seus municípios reunidas em um só lugar, com a situação de cada uma e o link para o texto.</p>
+          <form id="busca-rapida" role="search">
+            <label for="q-rapida">Buscar por número, apelido ou assunto</label>
+            <div class="campo"><input id="q-rapida" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ex.: 12.305, código florestal, outorga"><button type="submit">Buscar</button></div>
+            <details id="avancada"><summary>Busca avançada</summary>
+              <div class="grade">
+                          <div><label for="a-esfera">Esfera</label><select id="a-esfera"></select></div>
+                <div><label for="a-municipio">Município do Tocantins</label><select id="a-municipio"></select></div>
+                <div><label for="a-situacao">Situação</label><select id="a-situacao"></select></div>
+                <div><label for="a-tipo">Tipo</label><select id="a-tipo"></select></div>
+                <div><label for="a-orgao">Órgão</label><select id="a-orgao"></select></div>
+                <div><label for="a-tema">Tema</label><select id="a-tema"></select></div>
+                <div class="anos"><div><label for="a-de">Ano, de</label><input id="a-de" type="number" inputmode="numeric" min="1900" max="2100"></div><div><label for="a-ate">até</label><input id="a-ate" type="number" inputmode="numeric" min="1900" max="2100"></div></div>
+              </div>
+              <label class="chave"><input type="checkbox" id="a-admin"> <span>Mostrar atos administrativos internos (nomeações, delegações, rotinas)</span></label>
+              <button type="submit">Buscar com estes filtros</button>
+            </details>
+          </form>
+          <p id="atualizacao" class="atualizacao"></p>
+        </div>
+        <svg class="emblema" viewBox="0 0 512 512" aria-hidden="true"><use href="#cervo"/></svg>
+      </div>
+    </div>
+    <div class="faixa painel">
+      <label class="chave"><input type="checkbox" id="admin-painel"> <span>Incluir atos administrativos internos <small id="n-admin"></small></span></label>
+      <section aria-labelledby="h-sit"><h2 id="h-sit"></h2><div id="g-situacao"></div></section>
+      <section aria-labelledby="h-esf"><h2 id="h-esf">Por esfera de governo</h2><div id="g-esfera" class="esferas"></div><p class="fora">Procura uma norma de outro estado? <a href="#estados">Busque em outros estados</a>, numa página à parte.</p></section>
+      <section aria-labelledby="h-proj" class="chamada"><h2 id="h-proj">Projetos de lei em discussão</h2><p id="t-proj"></p><p class="acoes"><a class="botao" href="#projetos">Ver projetos e participar</a></p></section>
+      <div class="duas">
+        <section aria-labelledby="h-tipo"><h2 id="h-tipo">Por tipo de norma</h2><div id="g-tipo"></div></section>
+        <section aria-labelledby="h-orgao"><h2 id="h-orgao">Por órgão</h2><div id="g-orgao"></div></section>
+        <section aria-labelledby="h-tema"><h2 id="h-tema">Por tema</h2><p class="nota">Uma norma pode ter até três temas.</p><div id="g-temas"></div></section>
+        <section aria-labelledby="h-dec"><h2 id="h-dec">Por década de publicação</h2><div id="g-decada"></div></section>
+      </div>
+      <details class="tabela"><summary>Ver os números em tabela</summary><div id="g-tabela"></div></details>
+    </div>
+  </section>
+
+  <section id="v-buscar" class="faixa" hidden>
+    <p id="voltar-buscar"></p>
+    <h1 id="t-buscar" tabindex="-1">Buscar normas</h1>
+    <form id="filtros" role="search">
+      <div class="campo-busca"><label for="q">Número, apelido, palavra ou assunto</label>
+        <div class="campo"><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></div></div>
+      <details id="mais-filtros"><summary>Filtros <span id="n-filtros"></span></summary>
+        <div class="grade">
+                    <div><label for="f-esfera">Esfera</label><select id="f-esfera" name="esfera"></select></div>
+          <div><label for="f-municipio">Município do Tocantins</label><select id="f-municipio" name="municipio"></select></div>
+          <div><label for="f-situacao">Situação</label><select id="f-situacao" name="situacao"></select></div>
+          <div><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo"></select></div>
+          <div><label for="f-orgao">Órgão</label><select id="f-orgao" name="orgao"></select></div>
+          <div><label for="f-tema">Tema</label><select id="f-tema" name="tema"></select></div>
+          <div class="anos"><div><label for="f-de">Ano, de</label><input id="f-de" name="de" type="number" inputmode="numeric" min="1900" max="2100"></div><div><label for="f-ate">até</label><input id="f-ate" name="ate" type="number" inputmode="numeric" min="1900" max="2100"></div></div>
+        </div>
+        <label class="chave"><input type="checkbox" id="f-admin" name="admin" value="1"> <span>Mostrar atos administrativos internos (nomeações, delegações, rotinas)</span></label>
+        <button type="button" id="limpar" class="leve">Limpar tudo</button>
+      </details>
+    </form>
+    <div class="barra"><p id="contagem" role="status" aria-live="polite"></p>
+      <div class="ordem"><label for="ordem">Ordenar por</label><select id="ordem"><option value="relevancia">Relevância</option><option value="recentes">Mais recentes</option><option value="antigas">Mais antigas</option></select></div></div>
+    <div id="lugar" class="quadro" hidden></div>
+    <p id="ocultos" class="quadro" hidden></p>
+    <p id="tambem-projetos" class="quadro" hidden></p>
+    <ol id="resultados" class="lista"></ol>
+    <div class="acoes"><button type="button" id="mais" hidden>Mostrar mais 20</button><button type="button" id="csv" class="leve" hidden>Baixar resultado em planilha (CSV)</button></div>
+    <p class="convite">A norma é de outro estado? <a href="#estados">Busque em outros estados</a>.</p>
+    <p class="convite">Procurou uma norma e ela não está aqui? <span class="com-ponto"><button type="button" class="texto reportar" data-reportar="" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4m0 0h12.500l-2.500 4.500 2.500 4.500H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Reportar erro</button>.</span></p>
+  </section>
+
+  <section id="v-estados" class="faixa" hidden>
+    <p id="voltar-estados"></p>
+    <h1 id="t-estados" tabindex="-1">Legislação de outros estados</h1>
+    <p class="intro">Uma busca à parte, para quando você precisar de uma norma ambiental de fora do Tocantins. Estas normas não entram na contagem do acervo.</p>
+    <form id="filtros-estados" role="search">
+      <div class="campo-busca"><label for="e-q">Número, palavra ou assunto</label>
+        <div class="campo"><input id="e-q" type="search" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></div></div>
+      <details id="mais-filtros-estados"><summary>Filtros <span id="n-filtros-estados"></span></summary>
+      <div class="grade">
+        <div><label for="e-uf">Estado</label><select id="e-uf"></select></div>
+        <div><label for="e-tema">Tema</label><select id="e-tema"></select></div>
+        <div><label for="e-situacao">Situação</label><select id="e-situacao"></select></div>
+        <div class="anos"><div><label for="e-de">Ano, de</label><input id="e-de" type="number" inputmode="numeric" min="1900" max="2100"></div><div><label for="e-ate">até</label><input id="e-ate" type="number" inputmode="numeric" min="1900" max="2100"></div></div>
+        <button type="button" id="e-limpar" class="leve">Limpar tudo</button>
+      </div>
+      
+      </details>
+    </form>
+    <div id="e-escolha" class="duas">
+      <section aria-labelledby="h-e-com"><h2 id="h-e-com">Com busca nesta página</h2><ul id="e-com" class="lugares"></ul></section>
+      <section aria-labelledby="h-e-sem"><h2 id="h-e-sem">Só no portal oficial</h2><p class="nota">Estes portais não oferecem consulta automática ou a recusaram. O link abre o site do estado.</p><ul id="e-sem" class="lugares colunado"></ul></section>
+    </div>
+    <div class="barra"><p id="n-estados" role="status" aria-live="polite"></p>
+      <div id="e-barra" class="ordem" hidden><label for="e-ordem">Ordenar por</label><select id="e-ordem"><option value="relevancia">Relevância</option><option value="recentes">Mais recentes</option><option value="antigas">Mais antigas</option></select></div></div>
+    <div id="e-aviso" class="quadro" hidden></div>
+    <ol id="lista-estados" class="lista"></ol>
+    <div class="acoes"><button type="button" id="mais-estados" hidden>Mostrar mais 20</button><button type="button" id="csv-estados" class="leve" hidden>Baixar resultado em planilha (CSV)</button></div>
+  </section>
+
+  <section id="v-favoritos" class="faixa" hidden>
+    <h1 id="t-favoritos" tabindex="-1">Meus favoritos</h1>
+    <p class="intro">Toque na estrela de uma norma para guardá-la aqui. A lista fica só neste navegador, sem cadastro nem login.</p>
+    <div id="receber" class="quadro" hidden><p id="t-receber"></p><p class="acoes"><button type="button" id="aceitar-lista">Adicionar aos meus favoritos</button><button type="button" id="recusar-lista" class="leve">Agora não</button></p></div>
+    <p id="aviso-favoritos" role="status" aria-live="polite"></p>
+    <ol id="lista-favoritos" class="lista"></ol>
+    <div id="levar" class="quadro" hidden><h2>Levar para outro aparelho</h2><p>Copie o link e abra no outro aparelho. Ele também serve de cópia: se você limpar os dados do navegador, a lista daqui se perde.</p><p class="acoes"><button type="button" id="copiar-lista">Copiar link da minha lista</button></p></div>
+  </section>
+
+  <section id="v-projetos" class="faixa" hidden>
+    <h1 id="t-projetos" tabindex="-1">Projetos de lei em discussão</h1>
+    <p class="intro">O que está em debate agora pode virar a legislação que você vai aplicar na profissão. Leia, forme sua opinião e participe.</p>
+    <p class="aviso">Projeto de lei ainda não é lei: não vale como norma e pode mudar ou ser arquivado. Por isso, não entra na contagem do acervo.</p>
+    <div class="participe">
+      <h2>Como participar</h2>
+      <ol>
+        <li><b>Leia o projeto.</b> Abra o texto e veja qual lei ele quer mudar.</li>
+        <li><b>Dê sua opinião.</b> Na Câmara dos Deputados, cada projeto tem uma enquete. No Senado, há a consulta pública do e-Cidadania. Os botões estão em cada projeto abaixo.</li>
+        <li><b>Fale com quem decide.</b> Escreva ao relator ou aos parlamentares do seu estado. Na Assembleia do Tocantins e na Câmara de Palmas não há enquete: procure o gabinete ou acompanhe as sessões, que são públicas. Argumento técnico e dado de fonte confiável ajudam.</li>
+        <li><b>Participe de audiências públicas.</b> Pelo <a href="https://www12.senado.leg.br/ecidadania/principalaudiencia">e-Cidadania</a>, dá para enviar perguntas e comentários.</li>
+        <li><b>Proponha uma ideia.</b> No Senado, uma <a href="https://www12.senado.leg.br/ecidadania/principalideia">Ideia Legislativa</a> com 20 mil apoios em quatro meses vira sugestão, que os senadores analisam.</li>
+      </ol>
+      <p class="nota">Enquetes e consultas mostram a opinião de quem participou. Elas não obrigam os parlamentares a votar de um jeito. O <span class="nome">a-Cervo</span> não apoia nem rejeita nenhum projeto.</p>
+      <details><summary>Como um projeto vira lei</summary>
+        <ol>
+          <li><b>Apresentação.</b> Parlamentares, presidente da República, tribunais, Ministério Público e cidadãos podem propor. A iniciativa popular exige assinaturas de 1% do eleitorado do país, em pelo menos cinco estados, com no mínimo 0,3% dos eleitores de cada um. No município, a Constituição pede 5% do eleitorado.</li>
+          <li><b>Comissões.</b> Grupos de parlamentares estudam o tema, fazem audiências e votam o parecer do relator. Muitos projetos são decididos aqui, sem ir ao plenário.</li>
+          <li><b>Plenário.</b> Quando é o caso, todos os parlamentares votam.</li>
+          <li><b>Outra Casa.</b> O que a Câmara aprova vai ao Senado, e o contrário também. Se a segunda Casa mudar o texto, ele volta para a primeira.</li>
+          <li><b>Sanção ou veto.</b> O presidente da República sanciona ou veta. O Congresso pode derrubar o veto. Emenda à Constituição (PEC) não passa por sanção.</li>
+        </ol></details>
+    </div>
+    <h2 id="h-lista-projetos">Encontre um projeto</h2>
+    <form id="filtros-projetos" role="search" aria-labelledby="h-lista-projetos">
+      <div class="campo-busca"><label for="pq">Número, palavra ou assunto</label>
+        <div class="campo"><input id="pq" type="search" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></div></div>
+      <details id="mais-filtros-projetos"><summary>Filtros <span id="n-filtros-projetos"></span></summary>
+      <div class="grade">
+        <div><label for="p-casa">Onde está</label><select id="p-casa"></select></div>
+        <div><label for="p-fase">Fase</label><select id="p-fase"></select></div>
+        <div><label for="p-tema">Tema</label><select id="p-tema"></select></div>
+        <button type="button" id="p-limpar" class="leve">Limpar tudo</button>
+      </div>
+      </details>
+      <p id="p-muda" hidden></p>
+    </form>
+    <div class="barra"><p id="n-projetos" role="status" aria-live="polite"></p>
+      <div class="ordem"><label for="p-ordem">Ordenar por</label><select id="p-ordem"><option value="movimento">Andamento mais recente</option><option value="novos">Mais novos</option></select></div></div>
+    <ol id="lista-projetos" class="lista"></ol>
+    <div class="acoes"><button type="button" id="mais-projetos" hidden>Mostrar mais 20</button></div>
+  </section>
+
+  <section id="v-norma" class="faixa leitura" hidden></section>
+
+  <section id="v-trilha" class="faixa leitura" hidden>
+    <h1 id="t-trilha" tabindex="-1">Trilha essencial</h1>
+    <p class="intro">As normas que todo estudante de Engenharia Ambiental encontra pelo caminho, em ordem de estudo.</p>
+    <p class="aviso">Os resumos são introdutórios, foram escritos com apoio de inteligência artificial e não passaram por revisão. Use-os para se orientar e leia sempre o texto da norma.</p>
+    <p id="progresso" role="status"></p>
+    <div id="lista-trilha"></div>
+  </section>
+
+  <section id="v-disciplinas" class="faixa leitura" hidden>
+    <h1 id="t-disciplinas" tabindex="-1">Normas por disciplina</h1>
+    <p class="intro" id="fonte-ppc"></p>
+    <div id="lista-disciplinas"></div>
+  </section>
+
+  <section id="v-linha" class="faixa" hidden>
+    <h1 id="t-linha" tabindex="-1">Linha do tempo</h1>
+    <h2>Marcos da legislação ambiental</h2><ol id="marcos"></ol>
+    <h2>Quem revogou quem</h2>
+    <p class="intro">Livros e apostilas antigas ainda citam normas que já saíram de cena. Estas são as trocas mais importantes.</p>
+    <div id="cadeias"></div>
+  </section>
+
+  <section id="v-glossario" class="faixa leitura" hidden>
+    <h1 id="t-glossario" tabindex="-1">Glossário</h1>
+    <p class="aviso">Definições simplificadas para estudo. O conceito legal está na norma indicada.</p>
+    <label for="q-glossario">Procurar um termo</label><input id="q-glossario" type="search" autocomplete="off">
+    <p id="n-glossario" class="nota" role="status"></p>
+    <div id="oferta-termo" class="quadro" hidden><p></p><button type="button" id="abrir-termo">Adicionar este termo</button></div>
+    <form id="form-termo" class="quadro" novalidate hidden>
+      <h2>Adicionar um termo</h2>
+      <p class="nota">Siga o padrão da lista: uma explicação clara, em linguagem simples, sem repetir o termo no começo. Se o conceito vem de uma lei, mantenha as condições e exceções do texto e indique a norma. A primeira letra maiúscula e o ponto final entram sozinhos.</p>
+      <div><label for="t-nome">Termo</label><input id="t-nome" autocomplete="off" aria-describedby="erro-nome"><p id="erro-nome" class="erro"></p></div>
+      <div><label for="t-definicao">Definição</label><textarea id="t-definicao" rows="4" aria-describedby="conta-definicao erro-definicao"></textarea>
+        <p id="conta-definicao" class="nota"></p><p id="erro-definicao" class="erro"></p></div>
+      <div><label for="t-norma">Norma relacionada (opcional)</label><select id="t-norma"></select></div>
+      <div class="acoes"><button type="submit">Adicionar ao glossário</button><button type="button" class="leve" id="cancelar-termo">Cancelar</button></div>
+      <p class="nota">O termo fica salvo só neste aparelho. Para entrar no glossário de todos, envie depois a sugestão por e-mail: o criador da plataforma confere antes de incluir.</p>
+    </form>
+    <dl id="termos"></dl>
+  </section>
+
+  <section id="v-documentos" class="faixa leitura" hidden>
+    <h1 id="t-documentos" tabindex="-1">Tratados e documentos</h1>
+    <p class="intro">Declarações, tratados, relatórios, planos e manuais que ajudam a entender a legislação ambiental. Em cada assunto, a lista vai do mais antigo ao mais recente.</p>
+    <div class="participe">
+      <h2>Isso tem força de lei?</h2>
+      <p><b>Tratados, convenções e protocolos</b> passam a valer como lei quando o Congresso aprova e um decreto os promulga. Quando esse decreto está no acervo, o link leva até ele.</p>
+      <p><b>Declarações, cartas e decisões de conferências</b> são compromissos políticos. Não obrigam como uma lei, mas inspiram muitas delas.</p>
+      <p><b>Planos, relatórios e manuais</b> orientam o governo, a pesquisa e o trabalho técnico.</p>
+    </div>
+    <div id="lista-documentos"></div>
+  </section>
+
+  <section id="v-tecnicas" class="faixa leitura" hidden>
+    <h1 id="t-tecnicas" tabindex="-1">Normas técnicas da ABNT</h1>
+    <p class="intro">As normas da ABNT são protegidas por direito autoral, por isso aqui estão só o número e o título. Confira a edição em vigor no <a href="https://www.abntcatalogo.com.br/">catálogo da ABNT</a> e pergunte na biblioteca da universidade sobre o acesso ao texto.</p>
+    <div id="lista-abnt"></div>
+  </section>
+
+  <section id="v-sobre" class="faixa leitura" hidden>
+    <h1 id="t-sobre" tabindex="-1">Sobre os dados</h1>
+    <p>A plataforma <span class="nome">a-Cervo</span> Ambiental foi feita para estudo. Não é um instrumento oficial da Universidade Federal do Tocantins, não tem vínculo com órgãos públicos e não substitui o texto oficial nem orientação jurídica. Antes de usar uma norma em laudo, licenciamento ou consultoria, confirme a situação no link oficial.</p>
+    <h2>Fontes e última atualização</h2><div id="fontes"></div>
+    <details class="tabela"><summary>Ver os municípios do Tocantins</summary><div id="fontes-municipios"></div></details>
+    <details class="tabela"><summary>Ver os outros estados</summary><p class="nota">Não entram na contagem do acervo.</p><div id="fontes-estados"></div></details>
+    <h2>O que significa cada situação</h2><dl id="situacoes"></dl>
+    <h2>Limites que você precisa conhecer</h2>
+    <ul id="limites">
+      <li><strong>Tocantins:</strong> as leis vêm da Assembleia Legislativa e da Semarh, que também reúne os decretos e as resoluções do COEMA e do CERH. Portarias e instruções normativas vêm do Naturatins. Essas fontes só apontam parte das revogações; por isso, quase tudo aparece como “Não informada pela fonte”. Ficaram de fora as portarias que trocam conselheiros e as outorgas individuais de uso da água.</li>
+      <li><strong>Palmas:</strong> as normas municipais foram incluídas à mão e não são a lista completa. Os sites da Prefeitura, do Diário Oficial e da Câmara recusam a consulta automática às leis em vigor.</li>
+      <li><strong>Outros municípios do Tocantins:</strong> as normas vêm do portal da câmara ou, quando ela não oferece as leis para consulta, do portal da prefeitura. A escolha é feita por palavras da ementa. Pode faltar norma que não foi cadastrada, e a situação quase nunca é informada. Os municípios cujos portais recusam a consulta automática ou estão fora do ar aparecem na lista só com o link oficial.</li>
+      <li><strong>Outros estados:</strong> ficam em uma <a href="#estados">busca à parte</a>, fora da contagem do acervo. Vêm leis e decretos dos portais oficiais que aceitam consulta automática. Só Goiás, Minas Gerais, Pará, Paraná, Rondônia, Santa Catarina e São Paulo trazem também decretos; dos outros com busca, entram só as leis. Nos estados sem busca, a página mostra o link do portal oficial.</li>
+      <li><strong>ANA:</strong> entram as resoluções regulatórias da página pública. O sistema ANAlegis exige login e ficou de fora.</li>
+      <li><strong>Anvisa:</strong> entram só as normas em vigor com assunto ambiental, como resíduos de saúde e agrotóxicos.</li>
+      <li><strong>Decretos anteriores a 1981:</strong> aparecem apenas os que constam da base do Ministério do Meio Ambiente, além de uma seleção de normas históricas do Arquivo do Senado.</li>
+      <li><strong>Diferença para o painel do MMA:</strong> os totais não são iguais. Aqui, retificações ficam junto do ato corrigido, atos internos só aparecem se você marcar o filtro, e há normas de outras fontes que o painel não tem.</li>
+      <li><strong>Links:</strong> são os informados pelas fontes. Muitos atos antigos apontam para endereços que os órgãos já trocaram; a página de cada norma traz uma busca alternativa.</li>
+      <li><strong>Seleção automática:</strong> nas fontes gerais, como Senado e Assembleia, a escolha é feita por palavras da ementa. Pode faltar ou sobrar alguma norma.</li>
+      <li><strong>Projetos de lei:</strong> da Câmara dos Deputados entram os projetos do tema Meio Ambiente; do Senado, da Assembleia do Tocantins e da Câmara de Palmas, os escolhidos por palavras da ementa. Em Palmas, só os da legislatura atual. São só os que seguem em discussão, com a situação do dia da última atualização.</li>
+      <li><strong>Tratados e documentos:</strong> a lista é uma seleção do a-Cervo, feita à mão, e não muda na atualização semanal. Os resumos foram escritos com ajuda de inteligência artificial. Links de fora do governo brasileiro vieram de pesquisa na internet e podem ter mudado.</li>
+      <li><strong>Relações entre normas:</strong> parte foi identificada pela leitura automática das ementas. Quando a situação de uma norma mudou por esse motivo, a página dela avisa.</li>
+    </ul>
+    <h2>Encontrou um erro?</h2>
+    <p>Pode haver erro nosso ou informação que a fonte não confirma. Use “Reportar erro” na página da norma ou aqui. Cada aviso é conferido em fonte oficial antes de qualquer mudança. <button type="button" class="texto reportar" data-reportar="" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4m0 0h12.500l-2.500 4.500 2.500 4.500H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Reportar erro</button></p>
+    <h2>Licença dos dados</h2>
+    <p>A maior parte vem do <a href="https://www.gov.br/mma/pt-br/centrais-de-conteudo/legislacao">Painel de Legislação</a> do Ministério do Meio Ambiente. A mesma base é publicada uma vez por ano em <a href="https://dados.mma.gov.br/dataset/legislacao-ambiental-brasileira">dados abertos</a>, com licença Creative Commons Atribuição. Textos de leis e atos oficiais não têm direito autoral.</p>
+    <h2>Créditos e uso</h2>
+    <p>A ideia do <span class="nome">a-Cervo</span> é de Gil Pereira, acadêmico de Engenharia Ambiental da Universidade Federal do Tocantins (UFT). Dúvidas, correções e sugestões: <a href="mailto:gilvan.pereira@uft.edu.br">gilvan.pereira@uft.edu.br</a>.</p>
+    <p>O conteúdo é público e você pode usá-lo. Pedimos apenas que mencione a ferramenta, por exemplo: “Fonte: <span class="nome">a-Cervo Ambiental</span>, idealizado por Gil Pereira (UFT)”.</p>
+    <h2>Acessibilidade</h2>
+    <p>A plataforma funciona por teclado e leitor de tela, tem fundo branco para facilitar a leitura e não usa cor como única pista. As citações seguem a NBR 6023 e a NBR 10520; confira as exigências do seu orientador.</p>
+  </section>
+</main>
+
+<footer><div class="faixa">
+  <p class="assinatura"><svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true"><use href="#cervo"/></svg><strong><span class="nome">a-Cervo</span> Ambiental. ©2026!</strong></p>
+  <p>Idealizado por: <strong>Gil Pereira</strong>, acadêmico de Engenharia Ambiental da UFT.<br>Contato: <a href="mailto:gilvan.pereira@uft.edu.br">gilvan.pereira@uft.edu.br</a><br><span class="com-ponto"><button type="button" class="texto reportar" data-reportar="" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4m0 0h12.500l-2.500 4.500 2.500 4.500H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Reportar erro</button>.</span></p>
+  <p>Esta plataforma não é um instrumento oficial da Universidade Federal do Tocantins.<br>O conteúdo é público e pode ser usado; ao usar, mencione o <span class="nome">a-Cervo</span>.</p>
+  <p id="rodape-data"></p>
+</div></footer>
+
+<dialog id="ajuda" aria-labelledby="ajuda-titulo" aria-describedby="ajuda-texto">
+  <div id="ajuda-foco"></div>
+  <div id="ajuda-balao">
+    <div id="ajuda-topo"><p id="ajuda-conta"></p><progress id="ajuda-barra" aria-hidden="true"></progress></div>
+    <div aria-live="polite"><h2 id="ajuda-titulo"></h2><p id="ajuda-texto"></p></div>
+    <label class="chave" id="ajuda-nunca"><input type="checkbox" id="ajuda-dispensar"> <span>Não mostrar ao entrar</span></label>
+    <p class="passos"><button type="button" id="ajuda-seguir" autofocus></button><button type="button" id="ajuda-voltar">Voltar</button><button type="button" id="ajuda-sair"></button></p>
+  </div>
+</dialog>
+
+<dialog id="reportar" aria-labelledby="h-reportar">
+  <h2 id="h-reportar">Reportar erro</h2>
+  <p id="alvo-reporte" class="caixa"></p>
+  <form id="form-reporte">
+    <p><label for="r-tipo">O que está errado?</label>
+      <select id="r-tipo">
+        <option data-para="norma">Situação da norma (vigente, revogada…)</option>
+        <option data-para="geral">Falta uma norma</option>
+        <option data-para="norma">Ementa, número, data ou tema</option>
+        <option data-para="norma">Link não abre ou leva a outro texto</option>
+        <option data-para="norma">Relação com outra norma</option>
+        <option data-para="geral">Erro em uma página da plataforma</option>
+        <option>Outro problema</option>
+      </select></p>
+    <p><label for="r-texto">Explique em poucas palavras</label><textarea id="r-texto" rows="3" maxlength="1000"></textarea></p>
+    <p><label for="r-link">Link oficial que comprova (se tiver)</label><input id="r-link" type="url" inputmode="url" maxlength="400" autocomplete="off"></p>
+  </form>
+  <p class="acoes"><a class="botao" id="enviar-reporte" href="mailto:gilvan.pereira@uft.edu.br">Abrir e-mail pronto</a><button type="button" id="copiar-reporte" class="leve">Copiar mensagem</button></p>
+  <p class="nota">O botão abre seu programa de e-mail com a mensagem pronta, e você ainda precisa enviar. Se nada abrir, copie a mensagem e mande para <strong>gilvan.pereira@uft.edu.br</strong>. A plataforma não guarda o que você escreve aqui.</p>
+  <p id="aviso-reporte" role="status" aria-live="polite"></p>
+  <button type="button" id="fechar-reporte" class="leve">Fechar</button>
+</dialog>
+
+<dialog id="citar" aria-labelledby="h-citar">
+  <h2 id="h-citar">Citar em ABNT</h2>
+  <h3>Na lista de referências</h3><p id="referencia" class="caixa"></p>
+  <button type="button" id="copiar-ref">Copiar referência</button>
+  <h3>No texto</h3><p id="chamada" class="caixa"></p>
+  <button type="button" id="copiar-cha" class="leve">Copiar citação no texto</button>
+  <p id="nota-citar" class="nota"></p>
+  <p id="copiado" role="status" aria-live="polite"></p>
+  <button type="button" id="fechar-citar" class="leve">Fechar</button>
+</dialog>
+<dialog id="leitor" aria-labelledby="h-leitor">
+  <header><h2 id="h-leitor"></h2><div><a id="fora-leitor" class="botao" target="_blank" rel="noopener">Abrir em outra aba</a><button type="button" id="fechar-leitor" class="leve">Fechar</button></div></header>
+  <p id="aviso-leitor" class="nota" role="status"></p>
+  <div id="moldura"></div>
+</dialog>
+<div id="dica" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

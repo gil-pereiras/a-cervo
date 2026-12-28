@@ -1,0 +1,4 @@
+{
+ "sobre": "Correções feitas à mão depois de conferidas numa fonte oficial. Valem sobre os dados coletados e não se perdem na atualização semanal. Cada item precisa de 'id' (o final do endereço da norma, depois de #norma-), 'fonte' (link que comprova) e 'conferido_em' (AAAA-MM-DD), mais o que muda: 'situacao' (vigente, sem_revogacao, revogada, encerrada ou nao_informada), 'ementa' ou 'link'. Em 'nota' vai a explicação que aparece para o leitor.",
+ "itens": []
+}

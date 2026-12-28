@@ -1,0 +1,242 @@
+[
+ {
+  "modulo": "1. A base de tudo",
+  "normas": [
+   {
+    "id": "constituicao-1988-art-225",
+    "resumo": "É o artigo que sustenta o Direito Ambiental brasileiro. Diz que o meio ambiente equilibrado é direito de todos e que cuidar dele é dever do Poder Público e da sociedade. Dele saem a exigência de estudo de impacto, as áreas protegidas e a obrigação de reparar danos.",
+    "observe": "Leia os incisos do § 1º: cada um deu origem a uma ou mais leis desta trilha."
+   },
+   {
+    "id": "lei-6938-1981",
+    "resumo": "Cria a Política Nacional do Meio Ambiente, o SISNAMA e o CONAMA. Define conceitos usados em todas as outras normas, como poluição, poluidor e degradação. Também estabelece que o poluidor responde pelo dano mesmo sem culpa.",
+    "observe": "Art. 3º (conceitos), art. 9º (instrumentos) e art. 14, § 1º (responsabilidade objetiva)."
+   },
+   {
+    "id": "lei-complementar-140-2011",
+    "resumo": "Divide as tarefas ambientais entre União, estados e municípios. É ela que ajuda a responder quem licencia e quem fiscaliza cada empreendimento.",
+    "observe": "Arts. 7º, 8º e 9º (o que cabe a cada ente) e art. 17 (fiscalização)."
+   },
+   {
+    "id": "lei-9605-1998",
+    "resumo": "É a Lei de Crimes Ambientais. Define crimes contra a fauna, a flora, por poluição e contra a administração ambiental, e permite punir também empresas.",
+    "observe": "Art. 3º (pessoa jurídica), art. 54 (poluição) e art. 60 (funcionar sem licença)."
+   },
+   {
+    "id": "decreto-6514-2008",
+    "resumo": "Detalha as infrações administrativas ambientais e as sanções, como multa, embargo e apreensão. É a norma que o fiscal usa no dia a dia para lavrar um auto de infração.",
+    "observe": "Compare com a Lei nº 9.605: uma trata de crime, o outro de infração administrativa."
+   },
+   {
+    "id": "lei-9795-1999",
+    "resumo": "Institui a Política Nacional de Educação Ambiental. Trata a educação ambiental como parte permanente do ensino, dentro e fora da escola, sem exigir uma disciplina só para isso na educação básica.",
+    "observe": "Arts. 9º a 13: diferença entre educação ambiental formal e não formal."
+   }
+  ]
+ },
+ {
+  "modulo": "2. Licenciamento e avaliação de impacto",
+  "normas": [
+   {
+    "id": "conama-resolucao-1-1986",
+    "resumo": "Define impacto ambiental e traz as regras do Estudo de Impacto Ambiental (EIA) e do relatório que o traduz para o público (RIMA). Lista atividades que dependem desse estudo.",
+    "observe": "Art. 1º (conceito), art. 2º (lista) e art. 6º (conteúdo mínimo do EIA)."
+   },
+   {
+    "id": "conama-resolucao-237-1997",
+    "resumo": "Organiza o licenciamento ambiental nas três licenças clássicas: Prévia, de Instalação e de Operação. Traz prazos de validade e uma lista de atividades sujeitas a licença.",
+    "observe": "Hoje precisa ser lida junto com a Lei nº 15.190, de 2025, que passou a tratar do mesmo assunto em nível de lei."
+   },
+   {
+    "id": "lei-15190-2025",
+    "resumo": "É a Lei Geral do Licenciamento Ambiental, com regras nacionais para um tema antes tratado sobretudo por resoluções. Mantém as licenças Prévia, de Instalação e de Operação e prevê outras modalidades, como a licença por adesão e compromisso.",
+    "observe": "Está em vigor desde 4 de fevereiro de 2026 e é questionada no STF (ADIs 7913, 7916 e 7919). Confira o andamento antes de citar."
+   },
+   {
+    "id": "lei-15300-2025",
+    "resumo": "Trata do licenciamento ambiental especial, voltado a empreendimentos considerados estratégicos. Complementa a Lei Geral do Licenciamento.",
+    "observe": "Compare o rito especial com o rito comum e veja o que muda em prazos e estudos."
+   }
+  ]
+ },
+ {
+  "modulo": "3. Água",
+  "normas": [
+   {
+    "id": "lei-9433-1997",
+    "resumo": "É a Lei das Águas. Diz que a água é um bem público com valor econômico e que a bacia hidrográfica é a unidade de planejamento. Cria instrumentos como a outorga, o enquadramento e a cobrança pelo uso.",
+    "observe": "Art. 1º (fundamentos), art. 5º (instrumentos) e art. 12 (o que depende de outorga)."
+   },
+   {
+    "id": "conama-resolucao-357-2005",
+    "resumo": "Classifica as águas doces, salobras e salinas em classes de qualidade, conforme o uso. Para cada classe há limites de parâmetros como oxigênio dissolvido, DBO e metais.",
+    "observe": "Art. 4º (usos das águas doces) e as tabelas de padrões. Foi alterada pela Resolução nº 520, de 2026."
+   },
+   {
+    "id": "conama-resolucao-520-2026",
+    "resumo": "É a regra atual para lançamento de efluentes em corpos d'água. Revogou a Resolução nº 430, de 2011, que ainda aparece em muitos livros, apostilas e editais.",
+    "observe": "Publicada em dezembro de 2026: confira os prazos de adequação no texto oficial antes de usar em projeto."
+   },
+   {
+    "id": "conama-resolucao-274-2000",
+    "resumo": "Define quando uma praia de rio, lago ou mar está própria ou imprópria para banho, com base em indicadores de contaminação fecal.",
+    "observe": "Art. 2º: categorias e número de amostras. Útil para avaliar as praias do lago de Palmas."
+   },
+   {
+    "id": "conama-resolucao-396-2008",
+    "resumo": "Faz para as águas subterrâneas o que a Resolução nº 357 faz para rios e lagos: cria classes e orienta o enquadramento dos aquíferos.",
+    "observe": "Compare as classes com as da Resolução nº 357 e veja o papel da qualidade natural da água."
+   },
+   {
+    "id": "ministerio-da-saude-portaria-888-2021",
+    "resumo": "Traz o padrão de potabilidade, ou seja, os limites que a água precisa atender para consumo humano. Também define quem controla e quem vigia essa qualidade.",
+    "observe": "Diferencie controle (feito por quem fornece a água) de vigilância (feita pela saúde pública)."
+   },
+   {
+    "id": "lei-12334-2010",
+    "resumo": "Cria a Política Nacional de Segurança de Barragens, válida para barragens de água, de rejeitos de mineração e de resíduos industriais. Classifica as estruturas por risco e por dano potencial.",
+    "observe": "Veja as mudanças feitas pela Lei nº 14.066, de 2020, após os desastres de Mariana e Brumadinho."
+   }
+  ]
+ },
+ {
+  "modulo": "4. Saneamento e resíduos",
+  "normas": [
+   {
+    "id": "lei-11445-2007",
+    "resumo": "Estabelece as diretrizes do saneamento básico, que reúne quatro serviços: água, esgoto, limpeza urbana com manejo de resíduos e drenagem. Exige planejamento, regulação e controle social.",
+    "observe": "Art. 3º (conceitos) e art. 19 (conteúdo do plano de saneamento)."
+   },
+   {
+    "id": "lei-14026-2020",
+    "resumo": "Atualizou o marco do saneamento. Fixou metas de atendimento de 99% da população com água potável e 90% com coleta e tratamento de esgoto até o fim de 2033, e deu à ANA a tarefa de editar normas de referência.",
+    "observe": "Ela altera a Lei nº 11.445. Para estudar, use sempre o texto compilado."
+   },
+   {
+    "id": "lei-12305-2010",
+    "resumo": "Institui a Política Nacional de Resíduos Sólidos. Põe em ordem o que fazer com o resíduo: não gerar, reduzir, reutilizar, reciclar, tratar e só então dispor. Traz a responsabilidade compartilhada e a logística reversa.",
+    "observe": "Art. 3º (diferença entre resíduo e rejeito), art. 9º (ordem de prioridade) e art. 20 (quem precisa de plano)."
+   },
+   {
+    "id": "decreto-10936-2022",
+    "resumo": "Regulamenta a Política Nacional de Resíduos Sólidos. Detalha a logística reversa, a coleta seletiva e a participação de catadores.",
+    "observe": "Veio no lugar do Decreto nº 7.404, de 2010, ainda muito citado em materiais antigos."
+   },
+   {
+    "id": "conama-resolucao-307-2002",
+    "resumo": "Trata dos resíduos da construção civil. Separa os resíduos em classes A, B, C e D e responsabiliza o gerador pela destinação.",
+    "observe": "Veja as resoluções que a alteraram, como a nº 431, de 2011, que mudou a classe do gesso."
+   },
+   {
+    "id": "anvisa-resolucao-222-2018",
+    "resumo": "Traz as boas práticas para resíduos de serviços de saúde. Divide os resíduos em grupos, de A a E, e exige plano de gerenciamento de hospitais, clínicas, laboratórios e outros geradores.",
+    "observe": "Estude junto com a Resolução CONAMA nº 358, de 2005, que trata do lado ambiental."
+   }
+  ]
+ },
+ {
+  "modulo": "5. Vegetação, fauna e áreas protegidas",
+  "normas": [
+   {
+    "id": "lei-12651-2012",
+    "resumo": "É a lei de proteção da vegetação nativa, conhecida como novo Código Florestal. Define Áreas de Preservação Permanente e Reserva Legal e cria o Cadastro Ambiental Rural.",
+    "observe": "Art. 4º (faixas de APP) e art. 12 (percentuais de Reserva Legal). O Tocantins está na Amazônia Legal, o que muda o percentual."
+   },
+   {
+    "id": "lei-9985-2000",
+    "resumo": "Cria o Sistema Nacional de Unidades de Conservação (SNUC). Organiza as unidades em dois grupos, proteção integral e uso sustentável, com 12 categorias no total.",
+    "observe": "Art. 36: a compensação ambiental de empreendimentos de significativo impacto."
+   },
+   {
+    "id": "lei-11428-2006",
+    "resumo": "Protege a vegetação da Mata Atlântica. As regras de corte variam conforme a vegetação seja primária ou secundária e o seu estágio de regeneração.",
+    "observe": "Bom exemplo de lei voltada a um único bioma. Pergunte-se por que o Cerrado não tem uma equivalente."
+   },
+   {
+    "id": "lei-5197-1967",
+    "resumo": "Protege a fauna silvestre, que passa a pertencer ao Estado, e proíbe a caça profissional.",
+    "observe": "Leia junto com os arts. 29 a 37 da Lei de Crimes Ambientais."
+   },
+   {
+    "id": "lei-14119-2021",
+    "resumo": "Institui a Política Nacional de Pagamento por Serviços Ambientais. Permite remunerar quem conserva ou recupera serviços como água limpa, solo protegido e carbono armazenado.",
+    "observe": "Art. 2º (conceitos). O Tocantins tem lei própria sobre o tema, a nº 4.111, de 2023."
+   }
+  ]
+ },
+ {
+  "modulo": "6. Ar, solo, químicos e clima",
+  "normas": [
+   {
+    "id": "conama-resolucao-506-2024",
+    "resumo": "Estabelece os padrões nacionais de qualidade do ar para poluentes como material particulado, ozônio e dióxido de enxofre, com etapas progressivamente mais rígidas.",
+    "observe": "Ela substituiu parte da Resolução nº 491, de 2018. Veja quais artigos da antiga continuam valendo."
+   },
+   {
+    "id": "conama-resolucao-420-2009",
+    "resumo": "Traz os valores orientadores para substâncias químicas no solo e diretrizes para gerenciar áreas contaminadas.",
+    "observe": "Entenda a diferença entre valor de referência de qualidade, de prevenção e de investigação."
+   },
+   {
+    "id": "lei-14785-2023",
+    "resumo": "É a lei atual sobre agrotóxicos, do registro ao destino das embalagens. Tomou o lugar da Lei nº 7.802, de 1989.",
+    "observe": "Compare o papel dos órgãos de agricultura, saúde e meio ambiente nas duas leis."
+   },
+   {
+    "id": "lei-12187-2009",
+    "resumo": "Institui a Política Nacional sobre Mudança do Clima. Define conceitos como mitigação e adaptação e orienta planos setoriais de redução de emissões.",
+    "observe": "Art. 2º (conceitos) e art. 6º (instrumentos)."
+   },
+   {
+    "id": "lei-15042-2024",
+    "resumo": "Cria o mercado regulado de carbono do Brasil, o Sistema Brasileiro de Comércio de Emissões (SBCE). Quem emite acima de certos limites passa a ter de relatar e compensar emissões.",
+    "observe": "A implantação é por fases e depende de regulamentação. Acompanhe as normas novas no tema Clima."
+   }
+  ]
+ },
+ {
+  "modulo": "7. Cidade",
+  "normas": [
+   {
+    "id": "lei-10257-2001",
+    "resumo": "É o Estatuto da Cidade. Regula a política urbana e traz instrumentos como o plano diretor e o Estudo de Impacto de Vizinhança.",
+    "observe": "Arts. 36 a 38 (EIV) e arts. 39 a 42 (plano diretor)."
+   }
+  ]
+ },
+ {
+  "modulo": "8. Tocantins e Palmas",
+  "normas": [
+   {
+    "id": "to-lei-261-1991",
+    "resumo": "É a lei que estabelece a política ambiental do Tocantins. Funciona como a versão estadual da Política Nacional do Meio Ambiente.",
+    "observe": "Compare os instrumentos com os do art. 9º da Lei nº 6.938, de 1981."
+   },
+   {
+    "id": "to-lei-1307-2002",
+    "resumo": "Institui a Política Estadual de Recursos Hídricos, com instrumentos como a outorga e os planos de bacia aplicados aos rios de domínio do estado.",
+    "observe": "A outorga estadual é pedida ao Naturatins; em rios federais, como o Tocantins e o Araguaia, à ANA."
+   },
+   {
+    "id": "to-lei-3804-2021",
+    "resumo": "Dispõe sobre o licenciamento ambiental no Tocantins. É a principal referência para quem vai protocolar um processo no Naturatins.",
+    "observe": "Foi alterada pela Lei nº 5.062, de 2026. Leia também a Lei nº 15.190, de 2025, que é nacional."
+   },
+   {
+    "id": "to-coema-resolucao-7-2005",
+    "resumo": "Resolução do conselho estadual que disciplina o licenciamento: enquadra atividades por porte e indica os estudos exigidos, como RCA e PCA.",
+    "observe": "Partes dela já foram revogadas por resoluções posteriores. Confirme o texto atualizado no Naturatins."
+   },
+   {
+    "id": "palmas-lei-1011-2001",
+    "resumo": "É a lei da política ambiental de Palmas. Dá base para a fiscalização e o licenciamento feitos pelo município.",
+    "observe": "Foi alterada em 2014 e em 2025. O link leva ao texto publicado pela prefeitura."
+   },
+   {
+    "id": "palmas-lei-complementar-400-2018",
+    "resumo": "Institui o Plano Diretor Participativo de Palmas, que orienta o uso do território e o crescimento da cidade.",
+    "observe": "Procure as macrozonas e as regras para áreas ambientalmente sensíveis."
+   }
+  ]
+ }
+]

@@ -1,0 +1,203 @@
+{
+ "marcos": [
+  {
+   "ano": 1934,
+   "texto": "Primeiro Código Florestal e Código de Águas. O foco ainda era o uso econômico dos recursos.",
+   "id": "decreto-24643-1934"
+  },
+  {
+   "ano": 1965,
+   "texto": "Novo Código Florestal, que consolida as áreas de preservação permanente.",
+   "id": "lei-4771-1965"
+  },
+  {
+   "ano": 1967,
+   "texto": "Lei de Proteção à Fauna proíbe a caça profissional.",
+   "id": "lei-5197-1967"
+  },
+  {
+   "ano": 1981,
+   "texto": "Política Nacional do Meio Ambiente cria o SISNAMA e o CONAMA. É o ponto de virada da legislação ambiental brasileira.",
+   "id": "lei-6938-1981"
+  },
+  {
+   "ano": 1986,
+   "texto": "CONAMA define as regras do EIA/RIMA.",
+   "id": "conama-resolucao-1-1986"
+  },
+  {
+   "ano": 1988,
+   "texto": "A Constituição dedica um capítulo ao meio ambiente. No mesmo ano é criado o estado do Tocantins.",
+   "id": "constituicao-1988-art-225"
+  },
+  {
+   "ano": 1989,
+   "texto": "Criação do IBAMA, que reúne órgãos antes separados.",
+   "id": "lei-7735-1989"
+  },
+  {
+   "ano": 1991,
+   "texto": "O Tocantins ganha sua lei de política ambiental.",
+   "id": "to-lei-261-1991"
+  },
+  {
+   "ano": 1997,
+   "texto": "Lei das Águas adota a bacia hidrográfica como unidade de planejamento.",
+   "id": "lei-9433-1997"
+  },
+  {
+   "ano": 1997,
+   "texto": "CONAMA organiza o licenciamento em LP, LI e LO.",
+   "id": "conama-resolucao-237-1997"
+  },
+  {
+   "ano": 1998,
+   "texto": "Lei de Crimes Ambientais passa a alcançar também as empresas.",
+   "id": "lei-9605-1998"
+  },
+  {
+   "ano": 2000,
+   "texto": "Criação do Sistema Nacional de Unidades de Conservação.",
+   "id": "lei-9985-2000"
+  },
+  {
+   "ano": 2001,
+   "texto": "Palmas aprova sua lei de política ambiental.",
+   "id": "palmas-lei-1011-2001"
+  },
+  {
+   "ano": 2002,
+   "texto": "O Tocantins institui a Política Estadual de Recursos Hídricos.",
+   "id": "to-lei-1307-2002"
+  },
+  {
+   "ano": 2005,
+   "texto": "CONAMA atualiza a classificação das águas.",
+   "id": "conama-resolucao-357-2005"
+  },
+  {
+   "ano": 2007,
+   "texto": "Diretrizes nacionais do saneamento básico e criação do ICMBio.",
+   "id": "lei-11445-2007"
+  },
+  {
+   "ano": 2010,
+   "texto": "Política Nacional de Resíduos Sólidos, após longa tramitação no Congresso.",
+   "id": "lei-12305-2010"
+  },
+  {
+   "ano": 2011,
+   "texto": "Lei Complementar divide as competências ambientais entre União, estados e municípios.",
+   "id": "lei-complementar-140-2011"
+  },
+  {
+   "ano": 2012,
+   "texto": "Nova lei florestal cria o Cadastro Ambiental Rural.",
+   "id": "lei-12651-2012"
+  },
+  {
+   "ano": 2020,
+   "texto": "Novo marco do saneamento e regras mais duras para barragens.",
+   "id": "lei-14026-2020"
+  },
+  {
+   "ano": 2021,
+   "texto": "O Tocantins aprova lei própria de licenciamento ambiental.",
+   "id": "to-lei-3804-2021"
+  },
+  {
+   "ano": 2023,
+   "texto": "Nova lei de agrotóxicos toma o lugar da de 1989.",
+   "id": "lei-14785-2023"
+  },
+  {
+   "ano": 2024,
+   "texto": "Criação do mercado regulado de carbono.",
+   "id": "lei-15042-2024"
+  },
+  {
+   "ano": 2025,
+   "texto": "Lei Geral do Licenciamento Ambiental é sancionada. Entrou em vigor em fevereiro de 2026.",
+   "id": "lei-15190-2025"
+  },
+  {
+   "ano": 2026,
+   "texto": "CONAMA troca a regra nacional de lançamento de efluentes.",
+   "id": "conama-resolucao-520-2026"
+  }
+ ],
+ "cadeias": [
+  {
+   "tema": "Código Florestal",
+   "normas": [
+    "decreto-23793-1934",
+    "lei-4771-1965",
+    "lei-12651-2012"
+   ]
+  },
+  {
+   "tema": "Lançamento de efluentes",
+   "normas": [
+    "conama-resolucao-430-2011",
+    "conama-resolucao-520-2026"
+   ]
+  },
+  {
+   "tema": "Classificação das águas",
+   "normas": [
+    "conama-resolucao-20-1986",
+    "conama-resolucao-357-2005"
+   ]
+  },
+  {
+   "tema": "Agrotóxicos",
+   "normas": [
+    "lei-7802-1989",
+    "lei-14785-2023"
+   ]
+  },
+  {
+   "tema": "Regulamento da Política de Resíduos",
+   "normas": [
+    "decreto-7404-2010",
+    "decreto-10936-2022"
+   ]
+  },
+  {
+   "tema": "Lodo de esgoto na agricultura",
+   "normas": [
+    "conama-resolucao-375-2006",
+    "conama-resolucao-498-2020"
+   ]
+  },
+  {
+   "tema": "Pneus",
+   "normas": [
+    "conama-resolucao-258-1999",
+    "conama-resolucao-416-2009"
+   ]
+  },
+  {
+   "tema": "Padrões de qualidade do ar",
+   "normas": [
+    "conama-resolucao-3-1990",
+    "conama-resolucao-491-2018",
+    "conama-resolucao-506-2024"
+   ]
+  },
+  {
+   "tema": "Saneamento básico",
+   "normas": [
+    "lei-6528-1978",
+    "lei-11445-2007"
+   ]
+  },
+  {
+   "tema": "Plano Diretor de Palmas",
+   "normas": [
+    "palmas-lei-complementar-155-2007",
+    "palmas-lei-complementar-400-2018"
+   ]
+  }
+ ]
+}

@@ -1,1 +1,92 @@
-# a-cervo
+# a-Cervo
+
+Painel e repositório da legislação ambiental brasileira para estudantes de Engenharia Ambiental. Reúne normas federais, do Tocantins e de seus municípios, com busca, filtros, trilha de estudo, linha do tempo, glossário e citação em ABNT. Uma seção de documentos traz tratados, declarações, relatórios, planos e manuais que não são leis, do mundo e do Brasil. Traz também os projetos de lei ambientais em discussão, com os canais para o estudante participar. Cada pessoa pode guardar normas favoritas, sem login: a lista fica no navegador dela e vai para outro aparelho por um link. Os textos abrem em um modal, por cima da página, quando o site oficial permite; os demais abrem em outra aba. A lista de endereços que permitem está em `site/js/comum.js` (`ABRE_NO_MODAL`).
+
+Idealizado por Gil Pereira, acadêmico de Engenharia Ambiental da UFT. Não é um instrumento oficial da Universidade Federal do Tocantins nem tem vínculo com órgãos públicos. O conteúdo é público e pode ser usado; ao usar, mencione o a-Cervo.
+
+Confirme sempre a situação da norma no texto oficial.
+
+## Como publicar (uma vez só)
+
+1. Junte este código ao branch `main`. A atualização semanal só roda a partir dele.
+2. Em **Settings > General**, torne o repositório público. O GitHub Pages gratuito exige isso.
+3. Em **Settings > Pages**, no campo *Source*, escolha **GitHub Actions**.
+4. Em **Actions > Atualizar e publicar**, clique em **Run workflow**.
+
+O endereço da plataforma aparece ao fim da execução. Depois disso, tudo é refeito toda segunda-feira de madrugada.
+
+## Como abrir no computador
+
+```bash
+python3 scripts/gerar.py
+```
+
+```bash
+python3 -m http.server 8000 --directory site
+```
+
+Abra `http://localhost:8000`. Abrir o `index.html` direto da pasta não funciona, porque o navegador bloqueia a leitura dos dados.
+
+## Como está organizado
+
+| Pasta | Conteúdo |
+|---|---|
+| `scripts/coletar.py` | Lê as fontes oficiais e grava em `dados/brutos/`. Se uma fonte falha, mantém os dados anteriores. |
+| `scripts/lugares.py`, `scripts/locais.py` | Municípios do Tocantins e outros estados: a lista dos lugares, com o portal oficial de cada um, e a leitura deles. |
+| `scripts/gerar.py` | Junta as repetidas, liga as normas entre si, classifica por tema e grava `site/dados/`. |
+| `dados/curadoria/` | O que é escrito à mão: trilha, glossário, linha do tempo, disciplinas, apelidos, normas da ABNT, tratados e documentos (`documentos.json`) e normas sem fonte automática. |
+| `site/` | A plataforma, em HTML, CSS e JavaScript puros. Não há etapa de compilação. |
+| `site/js/ajuda.js` | A ajuda guiada da página inicial. Os passos e seus textos ficam na lista `PASSOS`. |
+| `testes/` | Conferência dos dados, das funções e da plataforma no navegador. |
+
+Para corrigir um resumo ou incluir uma norma de Palmas, edite o arquivo certo em `dados/curadoria/`. O `gerar.py` avisa se uma norma citada não existir na base.
+
+### Corrigir uma norma à mão
+
+Os botões "Reportar erro" abrem um e-mail pronto, com o código da norma. Depois de conferir o aviso numa fonte oficial, acrescente um item em `dados/curadoria/correcoes.json`. A correção vale sobre os dados coletados e não se perde na atualização semanal:
+
+```json
+{"id": "lei-0000-0000", "situacao": "revogada", "nota": "Revogada pela Lei nº ...", "fonte": "https://www.planalto.gov.br/...", "conferido_em": "2026-12-28"}
+```
+
+## Fontes
+
+Ministério do Meio Ambiente (Painel de Legislação; se ele falhar, a planilha anual de dados abertos), Senado Federal, CONAMA, CNRH, ANA, ANM, Anvisa, Assembleia Legislativa do Tocantins, Semarh do Tocantins (com as resoluções do COEMA e do CERH) e Naturatins. Os limites de cada uma estão na página **Sobre os dados** da plataforma.
+
+As normas de Palmas são incluídas à mão em `dados/curadoria/outras.json`, porque os sites da Prefeitura, do Diário Oficial e da Câmara recusam consulta automática. Elas **não** entram na atualização semanal. O mesmo arquivo guarda resumos de algumas normas estaduais; quando a norma também vem da coleta, prevalecem a ementa e o link oficiais.
+
+### Municípios do Tocantins e outros estados
+
+As normas dos **municípios do Tocantins** entram no acervo e na contagem da esfera municipal. Vêm do portal da câmara ou, quando ela não oferece as leis para consulta, do portal da prefeitura. Atos de rotina ficam entre os internos. O filtro "Município do Tocantins" mostra um só.
+
+Cada município tem uma linha em `scripts/lugares.py`, no grupo do sistema que o portal dele usa. Os leitores de cada sistema estão em `scripts/portais.py`; o do SAPL, em `scripts/locais.py`. Quem está no grupo "Sem coleta" aparece só com o link oficial: quando o portal passar a aceitar consulta, basta mover a linha para o grupo certo.
+
+As normas de **outros estados** ficam na página `#estados`, em busca à parte, e **não** entram na contagem. Cada estado tem um arquivo em `site/dados/locais/`, baixado só quando alguém o escolhe. Estados sem consulta automática aparecem com o link do portal oficial.
+
+A coleta lê devagar, porque os sistemas limitam as consultas. Toda semana, os portais que não ordenam por alteração têm só as páginas mais recentes relidas, e a leitura completa se repete a cada 28 dias. Se um lugar recusar, os dados anteriores dele são mantidos e a próxima atualização tenta de novo.
+
+## O que continua manual
+
+Estes arquivos de `dados/curadoria/` não mudam sozinhos e pedem revisão de tempos em tempos: `outras.json` (Palmas e casos avulsos), `abnt.json`, `documentos.json`, `linha.json`, `trilha.json`, `disciplinas.json`, `glossario.json` e `apelidos.json`. As correções vindas de "Reportar erro" vão em `correcoes.json`.
+
+Os projetos de lei vêm da Câmara dos Deputados (tema Meio Ambiente), do Senado, da Assembleia Legislativa do Tocantins e da Câmara Municipal de Palmas, e são atualizados toda semana. Ficam em página própria e não entram na contagem das normas. A plataforma não toma posição sobre nenhum deles.
+
+## Testes
+
+```bash
+python3 -m unittest testes/test_dados.py testes/test_portais.py
+```
+
+```bash
+node --test testes/funcoes.test.mjs
+```
+
+```bash
+node testes/navegador.cjs
+```
+
+O último precisa do pacote `playwright`. Se uma norma da trilha for revogada, a plataforma mostra a nova situação e a execução em **Actions** exibe um aviso para que alguém reveja a trilha.
+
+## Licenças
+
+A fonte Figtree usa a SIL Open Font License (`site/fontes/LICENCA-figtree.txt`).

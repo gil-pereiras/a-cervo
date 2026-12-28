@@ -1,0 +1,805 @@
+[
+ {
+  "ambito": "mundo",
+  "grupo": "Conferências e declarações da ONU",
+  "itens": [
+   {
+    "data": "1972-06-16",
+    "titulo": "Declaração de Estocolmo",
+    "tipo": "Declaração",
+    "valor": "compromisso",
+    "texto": "Saiu da primeira grande conferência da ONU sobre meio ambiente. Reconhece que viver em um ambiente de qualidade é um direito e que protegê-lo é um dever.",
+    "url": "http://www.direitoshumanos.usp.br/index.php/meio-ambiente/declaracao-de-estocolmo-sobre-o-ambiente-humano.html"
+   },
+   {
+    "data": "1982-10-28",
+    "titulo": "Carta Mundial da Natureza",
+    "tipo": "Resolução da ONU",
+    "valor": "compromisso",
+    "texto": "Afirma que toda forma de vida merece respeito, tenha ou não utilidade para as pessoas.",
+    "url": "https://digitallibrary.un.org/record/39295?ln=en",
+    "lingua": "inglês"
+   },
+   {
+    "data": "1992-06-14",
+    "titulo": "Declaração do Rio sobre Meio Ambiente e Desenvolvimento",
+    "tipo": "Declaração",
+    "valor": "compromisso",
+    "texto": "Os 27 princípios da Rio-92. É onde estão a precaução, o poluidor-pagador, a participação pública e a avaliação de impacto ambiental.",
+    "url": "https://www.scielo.br/j/ea/a/szzGBPjxPqnTsHsnMSxFWPL/?lang=pt"
+   },
+   {
+    "data": "1992-06-14",
+    "titulo": "Agenda 21 Global",
+    "tipo": "Programa de ação",
+    "valor": "compromisso",
+    "texto": "Plano da Rio-92, com 40 capítulos, para colocar o desenvolvimento sustentável em prática, inclusive nos municípios.",
+    "url": "https://www.gov.br/mma/pt-br/acesso-a-informacao/acoes-e-programas/programa-projetos-acoes-obras-atividades/programas-projetos-acoes-obras-e-atividades-finalizados/agenda-21-1"
+   },
+   {
+    "data": "1992-06-14",
+    "titulo": "Declaração de Princípios sobre Florestas",
+    "tipo": "Declaração",
+    "valor": "compromisso",
+    "texto": "Primeiro consenso mundial sobre manejo e conservação de florestas. Ficou como declaração porque os países não chegaram a um tratado.",
+    "url": "https://digitallibrary.un.org/record/154752",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2000-06-29",
+    "titulo": "Carta da Terra",
+    "tipo": "Carta de princípios",
+    "valor": "sociedade",
+    "texto": "Declaração ética escrita por pessoas e organizações de vários países, sobre respeito à vida, justiça e paz.",
+    "url": "https://www5.pucsp.br/ecopolitica/projetos_fluxos/doc_principais_ecopolitica/carta_terra_2000.pdf"
+   },
+   {
+    "data": "2000-09-08",
+    "titulo": "Declaração do Milênio",
+    "tipo": "Resolução da ONU",
+    "valor": "compromisso",
+    "texto": "Deu origem aos oito Objetivos de Desenvolvimento do Milênio, que vieram antes dos ODS.",
+    "url": "https://digitallibrary.un.org/record/422015",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2002-09-04",
+    "titulo": "Declaração de Joanesburgo e Plano de Implementação",
+    "tipo": "Declaração e plano",
+    "valor": "compromisso",
+    "texto": "Resultado da Rio+10. Cobra a execução do que foi prometido em 1992, com metas de água, saneamento e energia.",
+    "url": "https://digitallibrary.un.org/record/478154?ln=en",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2012-07-27",
+    "titulo": "O Futuro que Queremos",
+    "tipo": "Resolução da ONU",
+    "valor": "compromisso",
+    "texto": "Documento final da Rio+20. Discute a economia verde e abre caminho para os ODS.",
+    "url": "https://digitallibrary.un.org/record/734344?ln=en",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2015-09-25",
+    "titulo": "Agenda 2030 e os Objetivos de Desenvolvimento Sustentável",
+    "tipo": "Resolução da ONU",
+    "valor": "compromisso",
+    "texto": "Reúne os 17 ODS e suas 169 metas para 2030. Para a Engenharia Ambiental, comece pelos ODS 6, 7, 11, 12, 13, 14 e 15.",
+    "url": "https://ensino.ensp.fiocruz.br/TSA/documents/undp-br-Agenda2030-completo-pt-br-2016-2.pdf"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Educação ambiental",
+  "itens": [
+   {
+    "data": "1975-10-22",
+    "titulo": "Carta de Belgrado",
+    "tipo": "Carta",
+    "valor": "compromisso",
+    "texto": "Define objetivos e público da educação ambiental e prepara a conferência de Tbilisi.",
+    "url": "https://portal.mec.gov.br/seb/arquivos/pdf/CBelgrado.pdf"
+   },
+   {
+    "data": "1977-10-26",
+    "titulo": "Declaração de Tbilisi",
+    "tipo": "Declaração e recomendações",
+    "valor": "compromisso",
+    "texto": "Principal referência da educação ambiental no mundo. Traz os princípios, objetivos e estratégias que ainda orientam a área. Às vezes é chamada de “tratado”, mas é uma declaração.",
+    "url": "https://www.ibama.gov.br/sophia/cnia/livros/educacaoambientalasgrandesdiretrizesdaconferenciadetblisidigital.pdf"
+   },
+   {
+    "data": "1992-06",
+    "titulo": "Tratado de Educação Ambiental para Sociedades Sustentáveis e Responsabilidade Global",
+    "tipo": "Carta de princípios",
+    "valor": "sociedade",
+    "texto": "Escrito por educadores e movimentos sociais no encontro paralelo à Rio-92. Apesar do nome, não é um tratado entre países.",
+    "url": "https://www.gov.br/mma/pt-br/composicao/secex/dea/3a-jornada-de-educacao-ambiental/material-de-apoio/TratadodeEAparaSociedadesSustentaveis.pdf"
+   },
+   {
+    "data": "1997-12-12",
+    "titulo": "Declaração de Tessalônica",
+    "tipo": "Declaração",
+    "valor": "compromisso",
+    "texto": "Liga a educação ambiental à sustentabilidade, incluindo pobreza, saúde, democracia e direitos humanos.",
+    "url": "https://www.miteco.gob.es/es/ceneam/recursos/documentos/salonica.html",
+    "lingua": "espanhol"
+   },
+   {
+    "data": "2021-05-19",
+    "titulo": "Declaração de Berlim sobre Educação para o Desenvolvimento Sustentável",
+    "tipo": "Declaração",
+    "valor": "compromisso",
+    "texto": "Pede que meio ambiente e clima façam parte do currículo em todos os níveis de ensino.",
+    "url": "https://unesdoc.unesco.org/ark:/48223/pf0000381229",
+    "lingua": "inglês"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Clima e camada de ozônio",
+  "itens": [
+   {
+    "data": "1985-03-22",
+    "titulo": "Convenção de Viena para a Proteção da Camada de Ozônio",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Primeiro acordo mundial sobre a camada de ozônio. Prevê pesquisa e cooperação entre os países.",
+    "norma": "decreto-99280-1990"
+   },
+   {
+    "data": "1987-09-16",
+    "titulo": "Protocolo de Montreal",
+    "tipo": "Protocolo",
+    "valor": "lei",
+    "texto": "Fixa prazos para eliminar os CFCs e outras substâncias que destroem o ozônio. Foi promulgado junto com a Convenção de Viena.",
+    "norma": "decreto-99280-1990"
+   },
+   {
+    "data": "1992-05-09",
+    "titulo": "Convenção-Quadro das Nações Unidas sobre Mudança do Clima (UNFCCC)",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Base de toda a negociação climática. Criou as COPs e as responsabilidades comuns, mas diferenciadas.",
+    "norma": "decreto-2652-1998"
+   },
+   {
+    "data": "1997-12-11",
+    "titulo": "Protocolo de Quioto",
+    "tipo": "Protocolo",
+    "valor": "lei",
+    "texto": "Impôs metas de redução aos países desenvolvidos e criou o Mecanismo de Desenvolvimento Limpo.",
+    "norma": "decreto-5445-2005"
+   },
+   {
+    "data": "2015-12-12",
+    "titulo": "Acordo de Paris",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Busca limitar o aquecimento bem abaixo de 2 °C, com esforço para 1,5 °C. Cada país apresenta a sua meta, a NDC.",
+    "norma": "decreto-9073-2017"
+   },
+   {
+    "data": "2016-10-15",
+    "titulo": "Emenda de Kigali",
+    "tipo": "Emenda a protocolo",
+    "valor": "lei",
+    "texto": "Inclui no Protocolo de Montreal a redução dos HFCs, gases de refrigeração que aquecem o planeta.",
+    "norma": "decreto-11666-2023"
+   },
+   {
+    "data": "2025-11-22",
+    "titulo": "Decisão Mutirão Global, da COP30",
+    "tipo": "Decisão de conferência",
+    "valor": "compromisso",
+    "texto": "Principal decisão da COP30, em Belém. Chama os países a acelerar a ação climática e reforça a meta de financiamento.",
+    "url": "https://unfccc.int/sites/default/files/resource/cma2025_19a01E.pdf",
+    "lingua": "inglês"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Biodiversidade, florestas e patrimônio natural",
+  "itens": [
+   {
+    "data": "1940-10-12",
+    "titulo": "Convenção para a Proteção da Flora, da Fauna e das Belezas Cênicas da América",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Conhecida como Convenção de Washington. Incentivou os parques nacionais e as reservas no continente.",
+    "norma": "decreto-58054-1966"
+   },
+   {
+    "data": "1971-02-02",
+    "titulo": "Convenção de Ramsar sobre Zonas Úmidas",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Protege áreas úmidas de importância internacional. O Parque Nacional do Araguaia, no Tocantins, está na lista.",
+    "norma": "decreto-1905-1996"
+   },
+   {
+    "data": "1972-11-16",
+    "titulo": "Convenção do Patrimônio Mundial",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Criou a lista de bens culturais e naturais que devem ser preservados para toda a humanidade.",
+    "norma": "decreto-80978-1977"
+   },
+   {
+    "data": "1973-03-03",
+    "titulo": "CITES, Convenção sobre o Comércio de Espécies Ameaçadas",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Controla o comércio internacional de animais e plantas silvestres, em três listas conforme o risco.",
+    "norma": "decreto-76623-1975"
+   },
+   {
+    "data": "1978-07-03",
+    "titulo": "Tratado de Cooperação Amazônica",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Une os países amazônicos pelo desenvolvimento e pela proteção da região. Deu origem à OTCA.",
+    "norma": "decreto-85050-1980"
+   },
+   {
+    "data": "1979-06-23",
+    "titulo": "Convenção sobre Espécies Migratórias (CMS)",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Protege animais que cruzam fronteiras, como aves, baleias e tartarugas.",
+    "norma": "decreto-9080-2017"
+   },
+   {
+    "data": "1992-06-05",
+    "titulo": "Convenção sobre Diversidade Biológica (CDB)",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Trata da conservação, do uso sustentável e da repartição dos benefícios da biodiversidade.",
+    "norma": "decreto-2519-1998"
+   },
+   {
+    "data": "1994-06-17",
+    "titulo": "Convenção de Combate à Desertificação",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Voltada às terras secas e degradadas. No Brasil, orienta ações sobretudo no Semiárido.",
+    "norma": "decreto-2741-1998"
+   },
+   {
+    "data": "2000-01-29",
+    "titulo": "Protocolo de Cartagena sobre Biossegurança",
+    "tipo": "Protocolo",
+    "valor": "lei",
+    "texto": "Cuida do transporte e do uso de organismos vivos modificados entre países.",
+    "norma": "decreto-5705-2006"
+   },
+   {
+    "data": "2001-11-03",
+    "titulo": "Tratado sobre Recursos Fitogenéticos para a Alimentação e a Agricultura",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Garante o acesso a sementes e variedades importantes para a alimentação e reconhece os direitos dos agricultores.",
+    "norma": "decreto-6476-2008"
+   },
+   {
+    "data": "2010-10-29",
+    "titulo": "Protocolo de Nagoia",
+    "tipo": "Protocolo",
+    "valor": "lei",
+    "texto": "Define regras para acessar recursos genéticos e repartir os benefícios com quem os conserva.",
+    "norma": "decreto-11865-2023"
+   },
+   {
+    "data": "2010-10-29",
+    "titulo": "Metas de Aichi",
+    "tipo": "Decisão de conferência",
+    "valor": "compromisso",
+    "texto": "Vinte metas de biodiversidade para 2011 a 2020. Nenhuma foi totalmente cumprida.",
+    "url": "https://www.cbd.int/decisions/cop/10/2",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2022-12-19",
+    "titulo": "Marco Global de Biodiversidade de Kunming-Montreal",
+    "tipo": "Decisão de conferência",
+    "valor": "compromisso",
+    "texto": "Substitui as Metas de Aichi. Tem 23 metas para 2030, entre elas conservar 30% das terras e dos mares.",
+    "url": "https://www.cbd.int/decisions/cop/15/4",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2026-10-31",
+    "titulo": "Caminho de Yerevan, da COP17 da Biodiversidade",
+    "tipo": "Decisão de conferência",
+    "valor": "compromisso",
+    "texto": "Resposta à primeira revisão global do Marco de Kunming-Montreal. Pede mais ritmo aos países para cumprir as metas de 2030.",
+    "url": "https://www.cbd.int/article/cop-17-closes",
+    "lingua": "inglês"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Água e oceanos",
+  "itens": [
+   {
+    "data": "1972-12-29",
+    "titulo": "Convenção de Londres sobre Alijamento no Mar",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Controla o descarte de resíduos no mar por navios, aeronaves e plataformas.",
+    "norma": "decreto-87566-1982"
+   },
+   {
+    "data": "1973-11-02",
+    "titulo": "MARPOL, Convenção para Prevenir a Poluição por Navios",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Limita o lançamento de óleo, esgoto, lixo e outros poluentes pelas embarcações.",
+    "norma": "decreto-2508-1998"
+   },
+   {
+    "data": "1977-03-25",
+    "titulo": "Plano de Ação de Mar del Plata",
+    "tipo": "Plano de ação",
+    "valor": "compromisso",
+    "texto": "Resultado da primeira conferência da ONU sobre água. Já defendia que todos têm direito à água potável.",
+    "url": "https://digitallibrary.un.org/record/724642",
+    "lingua": "inglês"
+   },
+   {
+    "data": "1982-12-10",
+    "titulo": "Convenção das Nações Unidas sobre o Direito do Mar",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Define mar territorial, zona econômica exclusiva e o dever de proteger o ambiente marinho.",
+    "norma": "decreto-1530-1995"
+   },
+   {
+    "data": "1990-11-30",
+    "titulo": "OPRC, Convenção sobre Poluição por Óleo",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Exige planos de emergência e cooperação entre países em derramamentos de óleo.",
+    "norma": "decreto-2870-1998"
+   },
+   {
+    "data": "1992-01-31",
+    "titulo": "Declaração de Dublin sobre Água e Desenvolvimento Sustentável",
+    "tipo": "Declaração",
+    "valor": "compromisso",
+    "texto": "Traz os quatro princípios da gestão da água: recurso finito, participação, papel das mulheres e valor econômico.",
+    "url": "https://www.ielrc.org/content/e9209.pdf",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2010-07-28",
+    "titulo": "Direito humano à água e ao saneamento",
+    "tipo": "Resolução da ONU",
+    "valor": "compromisso",
+    "texto": "A Assembleia Geral reconhece a água potável e o saneamento como direito humano (Resolução 64/292).",
+    "url": "https://digitallibrary.un.org/record/687002?ln=en",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2023-06-19",
+    "titulo": "Tratado do Alto-Mar (Acordo BBNJ)",
+    "tipo": "Tratado",
+    "valor": "pendente",
+    "texto": "Protege a biodiversidade fora das águas de cada país. Está em vigor no mundo desde janeiro de 2026. O Congresso aprovou o texto em 2025; até dezembro de 2026, não encontramos o decreto que o promulga no Brasil.",
+    "url": "https://legis.senado.leg.br/norma/41524388/publicacao/41531542"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Resíduos e substâncias químicas",
+  "itens": [
+   {
+    "data": "1989-03-22",
+    "titulo": "Convenção de Basileia sobre Resíduos Perigosos",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Controla o envio de resíduos perigosos de um país para outro e o seu destino.",
+    "norma": "decreto-875-1993"
+   },
+   {
+    "data": "1998-09-10",
+    "titulo": "Convenção de Roterdã",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Um país só recebe certos agrotóxicos e produtos químicos perigosos se concordar antes.",
+    "norma": "decreto-5360-2005"
+   },
+   {
+    "data": "2001-05-22",
+    "titulo": "Convenção de Estocolmo sobre Poluentes Orgânicos Persistentes (POPs)",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Elimina ou restringe substâncias como DDT e PCBs. Não confunda com a Declaração de Estocolmo, de 1972.",
+    "norma": "decreto-5472-2005"
+   },
+   {
+    "data": "2013-10-10",
+    "titulo": "Convenção de Minamata sobre Mercúrio",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Reduz o uso e as emissões de mercúrio, inclusive no garimpo de ouro.",
+    "norma": "decreto-9470-2018"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Direitos, participação e povos tradicionais",
+  "itens": [
+   {
+    "data": "1989-06-27",
+    "titulo": "Convenção 169 da OIT sobre Povos Indígenas e Tribais",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Garante a consulta livre, prévia e informada. Pesa no licenciamento de obras que afetam comunidades. O texto está em um dos anexos do Decreto nº 10.088/2019.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d10088.htm"
+   },
+   {
+    "data": "1992-05-30",
+    "titulo": "Carta da Terra dos Povos Indígenas e Declaração da Kari-Oca",
+    "tipo": "Declaração",
+    "valor": "sociedade",
+    "texto": "Escrita por povos indígenas de vários países na Aldeia Kari-Oca, no Rio de Janeiro, às vésperas da Rio-92.",
+    "url": "https://www.silene.ong/en/documentation-centre/kari-oca-declaration-and-indigenous-peoples-earth-charter",
+    "lingua": "inglês"
+   },
+   {
+    "data": "1998-06-25",
+    "titulo": "Convenção de Aarhus",
+    "tipo": "Tratado",
+    "valor": "pendente",
+    "texto": "Referência europeia sobre acesso à informação, participação e justiça ambiental. O Brasil não faz parte, mas ela inspirou o Acordo de Escazú.",
+    "url": "https://digitallibrary.un.org/record/253443",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2001-06-22",
+    "titulo": "Acordo-Quadro sobre Meio Ambiente do Mercosul",
+    "tipo": "Tratado",
+    "valor": "lei",
+    "texto": "Compromete os países do bloco a cooperar e aproximar suas políticas ambientais.",
+    "norma": "decreto-5208-2004"
+   },
+   {
+    "data": "2018-03-04",
+    "titulo": "Acordo de Escazú",
+    "tipo": "Tratado",
+    "valor": "pendente",
+    "texto": "Garante informação, participação e justiça ambiental na América Latina e protege defensores do meio ambiente. A Câmara aprovou a adesão em 2025; em dezembro de 2026, o texto seguia no Senado.",
+    "url": "https://repositorio.cepal.org/entities/publication/34d8fe1b-3fe1-441d-aba5-2df15a2543ff"
+   },
+   {
+    "data": "2022-07-28",
+    "titulo": "Direito humano a um meio ambiente limpo, saudável e sustentável",
+    "tipo": "Resolução da ONU",
+    "valor": "compromisso",
+    "texto": "A Assembleia Geral reconhece esse direito para todas as pessoas (Resolução 76/300).",
+    "url": "https://digitallibrary.un.org/record/3983329?ln=en",
+    "lingua": "inglês"
+   }
+  ]
+ },
+ {
+  "ambito": "mundo",
+  "grupo": "Livros e relatórios que mudaram o debate",
+  "itens": [
+   {
+    "data": "1962-09-27",
+    "titulo": "Primavera Silenciosa, de Rachel Carson",
+    "tipo": "Livro",
+    "valor": "estudo",
+    "texto": "Mostrou os danos dos agrotóxicos, em especial do DDT, e ajudou a criar o movimento ambiental moderno. Obra com direito autoral: procure na biblioteca."
+   },
+   {
+    "data": "1972-03-02",
+    "titulo": "Os Limites do Crescimento, do Clube de Roma",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Simulou em computador o que acontece quando população, consumo e poluição crescem sem parar. O link leva à página do Clube de Roma sobre a obra.",
+    "url": "https://www.clubofrome.org/ltg50/",
+    "lingua": "inglês"
+   },
+   {
+    "data": "1980",
+    "titulo": "Estratégia Mundial para a Conservação",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "De UICN, PNUMA e WWF. Ajudou a difundir a ideia de desenvolvimento sustentável.",
+    "url": "https://portals.iucn.org/library/efiles/documents/WCS-004.pdf",
+    "lingua": "inglês"
+   },
+   {
+    "data": "1987-08-04",
+    "titulo": "Nosso Futuro Comum (Relatório Brundtland)",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Traz a definição clássica: atender às necessidades do presente sem comprometer as das próximas gerações.",
+    "url": "https://documents.un.org/doc/undoc/gen/n87/184/67/pdf/n8718467.pdf",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2005",
+    "titulo": "Avaliação Ecossistêmica do Milênio",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Popularizou o conceito de serviços ecossistêmicos e mostrou que a maioria deles está em declínio.",
+    "url": "https://www.unep.org/resources/report/ecosystem-and-human-well-being-synthesis",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2015-05-24",
+    "titulo": "Laudato Si’, do Papa Francisco",
+    "tipo": "Carta encíclica",
+    "valor": "estudo",
+    "texto": "Propõe a ecologia integral, que une a questão ambiental e a social. É citada também fora do meio religioso.",
+    "url": "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html"
+   },
+   {
+    "data": "2019-05",
+    "titulo": "Avaliação Global da Biodiversidade, da IPBES",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Estima que cerca de 1 milhão de espécies estão ameaçadas de extinção.",
+    "url": "https://www.unccd.int/resources/unccd-library/global-assessment-report-biodiversity-and-ecosystem-services",
+    "lingua": "inglês"
+   },
+   {
+    "data": "2023-03-20",
+    "titulo": "Sexto Relatório de Avaliação do IPCC: relatório síntese",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Resumo do conhecimento científico sobre causas, impactos e respostas à mudança do clima.",
+    "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_LongerReport_PO.pdf"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Educação ambiental e participação",
+  "itens": [
+   {
+    "data": "2002-07",
+    "titulo": "Agenda 21 Brasileira",
+    "tipo": "Programa",
+    "valor": "plano",
+    "texto": "Adaptou a Agenda 21 à realidade do país, depois de ampla consulta à população. O programa já foi encerrado.",
+    "url": "https://www.gov.br/mma/pt-br/acesso-a-informacao/acoes-e-programas/programa-projetos-acoes-obras-atividades/programas-projetos-acoes-obras-e-atividades-finalizados/agenda-21-1"
+   },
+   {
+    "data": "2023",
+    "titulo": "ProNEA, Programa Nacional de Educação Ambiental (6ª edição)",
+    "tipo": "Programa",
+    "valor": "plano",
+    "texto": "Orienta a educação ambiental no país. Foi criado em 1994, e esta é a edição revisada de 2023.",
+    "url": "https://www.imasul.ms.gov.br/wp-content/uploads/2025/02/ProNEA_6edicao-2023.pdf"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Clima e controle do desmatamento",
+  "itens": [
+   {
+    "data": "2016-05-10",
+    "titulo": "Plano Nacional de Adaptação à Mudança do Clima",
+    "tipo": "Plano",
+    "valor": "plano",
+    "texto": "Primeiro plano federal de adaptação, com ações em onze setores. Foi sucedido pelo Plano Clima.",
+    "norma": "mma-portaria-150-2016"
+   },
+   {
+    "data": "2021",
+    "titulo": "Plano ABC+ (2020 a 2030)",
+    "tipo": "Plano setorial",
+    "valor": "plano",
+    "texto": "Reúne técnicas de baixa emissão na agropecuária, como plantio direto, recuperação de pastagens e tratamento de dejetos.",
+    "url": "https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/planoabc-abcmais/publicacoes/abc-portugues.pdf"
+   },
+   {
+    "data": "2023-06-05",
+    "titulo": "PPCDAm, 5ª fase (2023 a 2027)",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "Plano de prevenção e controle do desmatamento na Amazônia Legal, da qual o Tocantins faz parte. A primeira fase é de 2004.",
+    "url": "https://www.gov.br/mma/pt-br/assuntos/controle-ao-desmatamento-queimadas-e-ordenamento-ambiental-territorial/controle-do-desmatamento-1/amazonia-ppcdam-1/5a-fase-ppcdam.pdf"
+   },
+   {
+    "data": "2023-11-20",
+    "titulo": "PPCerrado, 4ª fase (2023 a 2027)",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "O equivalente do PPCDAm para o Cerrado, bioma que cobre a maior parte do Tocantins.",
+    "url": "https://dados.mma.gov.br/dataset/plano-de-acao-para-prev-e-contr-do-desmatamento-e-queimadas-no-bioma-cerrado-ppcerrado-4a-fase"
+   },
+   {
+    "data": "2024-11",
+    "titulo": "NDC do Brasil para 2035",
+    "tipo": "Meta climática",
+    "valor": "plano",
+    "texto": "Meta do Brasil no Acordo de Paris: reduzir as emissões líquidas de 59% a 67% até 2035, em relação a 2005.",
+    "url": "https://www.gov.br/mma/pt-br/assuntos/noticias/brasil-entrega-a-onu-nova-ndc-alinhada-ao-acordo-de-paris/ndc-versao-em-portugues.pdf"
+   },
+   {
+    "data": "2026-03-23",
+    "titulo": "Plano Clima (2024 a 2035)",
+    "tipo": "Plano",
+    "valor": "plano",
+    "texto": "Mostra como o país pretende cumprir a NDC e se adaptar, com oito planos setoriais de mitigação e dezesseis de adaptação.",
+    "url": "https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/mudanca-do-clima/sumario-executivo-plano-clima.pdf"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Biodiversidade, vegetação e solo",
+  "itens": [
+   {
+    "data": "2024-11-25",
+    "titulo": "Planaveg (2025 a 2028)",
+    "tipo": "Plano",
+    "valor": "plano",
+    "texto": "Plano Nacional de Recuperação da Vegetação Nativa. Traça o caminho para recuperar 12 milhões de hectares.",
+    "url": "https://www.gov.br/mma/pt-br/composicao/sbio/dflo/plano-nacional-de-recuperacao-da-vegetacao-nativa-planaveg/planaveg_2025-2028_2dez2024.pdf"
+   },
+   {
+    "data": "2025-09",
+    "titulo": "PAB Brasil, plano de combate à desertificação",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "Organiza por vinte anos as ações contra a desertificação e os efeitos da seca. Sucede o PAN-Brasil, de 2004.",
+    "url": "https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/povos-e-comunidades-tradicionais/pab-brasil.pdf"
+   },
+   {
+    "data": "2025-11-25",
+    "titulo": "EPANB, Estratégia e Plano de Ação para a Biodiversidade (2025 a 2030)",
+    "tipo": "Estratégia",
+    "valor": "plano",
+    "texto": "Traduz para o Brasil as metas do Marco de Kunming-Montreal.",
+    "url": "https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/biodiversidade-e-biomas/epanb-2025-2030.pdf",
+    "norma": "mma-portaria-1519-2025"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Água, saneamento e resíduos",
+  "itens": [
+   {
+    "data": "2013-12-05",
+    "titulo": "Plansab, Plano Nacional de Saneamento Básico",
+    "tipo": "Plano",
+    "valor": "plano",
+    "texto": "Metas de água, esgoto, lixo e drenagem até 2033. O link traz a versão revisada em 2019; outra revisão estava em andamento em dezembro de 2026.",
+    "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/plano-nacional-de-saneamento-basico-plansab/arquivos/Versao_Conselhos_Resoluo_Alta__Capa_Atualizada.pdf"
+   },
+   {
+    "data": "2022-03-22",
+    "titulo": "PNRH, Plano Nacional de Recursos Hídricos (2022 a 2040)",
+    "tipo": "Plano",
+    "valor": "plano",
+    "texto": "Orienta a gestão das águas no país. O link traz o plano de ação; o diagnóstico é o relatório Conjuntura, da ANA.",
+    "url": "https://www.gov.br/mdr/pt-br/assuntos/seguranca-hidrica/plano-nacional-de-recursos-hidricos-1/pnrh_2022_para_baixar_e_imprimir.pdf",
+    "norma": "cnrh-resolucao-232-2022"
+   },
+   {
+    "data": "2022-04-13",
+    "titulo": "Planares, Plano Nacional de Resíduos Sólidos",
+    "tipo": "Plano",
+    "valor": "plano",
+    "texto": "Traz diagnóstico, cenários e metas para vinte anos, como o fim dos lixões e o aumento da reciclagem.",
+    "norma": "decreto-11043-2022"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Diagnósticos e livros sobre o ambiente brasileiro",
+  "itens": [
+   {
+    "data": "1976",
+    "titulo": "Fim do Futuro? Manifesto Ecológico Brasileiro, de José Lutzenberger",
+    "tipo": "Livro",
+    "valor": "estudo",
+    "texto": "Marco do ambientalismo no Brasil, escrito pelo primeiro presidente da AGAPAN. Obra com direito autoral: procure na biblioteca."
+   },
+   {
+    "data": "2009",
+    "titulo": "Conjuntura dos Recursos Hídricos no Brasil, da ANA",
+    "tipo": "Relatório periódico",
+    "valor": "estudo",
+    "texto": "Retrato da água no país: quantidade, qualidade, usos e gestão. A primeira edição é de 2009; o link reúne todas.",
+    "url": "https://www.gov.br/ana/pt-br/centrais-de-conteudos/publicacoes/conjuntura-dos-recursos-hidricos"
+   },
+   {
+    "data": "2013-12-03",
+    "titulo": "Livro Vermelho da Flora do Brasil",
+    "tipo": "Livro",
+    "valor": "estudo",
+    "texto": "Avalia o risco de extinção de mais de 4 mil espécies de plantas.",
+    "url": "https://dspace.jbrj.gov.br/jspui/handle/doc/26"
+   },
+   {
+    "data": "2018",
+    "titulo": "Livro Vermelho da Fauna Brasileira Ameaçada de Extinção",
+    "tipo": "Livro",
+    "valor": "estudo",
+    "texto": "Sete volumes do ICMBio, com a avaliação de mais de 12 mil espécies. O link abre o volume 1.",
+    "url": "https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/livro_vermelho_2018_vol1.pdf"
+   },
+   {
+    "data": "2020-12",
+    "titulo": "Quarta Comunicação Nacional do Brasil à Convenção do Clima",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Traz o inventário de gases de efeito estufa e os impactos esperados da mudança do clima no país.",
+    "url": "https://unfccc.int/sites/default/files/resource/4a%20Comunicacao%20Nacional.pdf"
+   },
+   {
+    "data": "2022-06-03",
+    "titulo": "Relatório de Qualidade do Meio Ambiente (RQMA 2020), do IBAMA",
+    "tipo": "Relatório",
+    "valor": "estudo",
+    "texto": "Previsto na Política Nacional do Meio Ambiente. Reúne dados de ar, água, solo, biodiversidade e clima.",
+    "url": "https://www.gov.br/ibama/pt-br/servicos/relatorios/qualidade-ambiental",
+    "norma": "ibama-portaria-1411-2022"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Manuais técnicos e classificações",
+  "itens": [
+   {
+    "data": "1995",
+    "titulo": "Avaliação de Impacto Ambiental: agentes sociais, procedimentos e ferramentas, do IBAMA",
+    "tipo": "Manual",
+    "valor": "manual",
+    "texto": "Explica quem participa e quais métodos usar em um estudo de impacto. É antigo: confira as regras atuais do licenciamento.",
+    "url": "https://labpa.ufes.br/sites/labpa.ufes.br/files/field/anexo/aia_ibama.pdf"
+   },
+   {
+    "data": "2011",
+    "titulo": "Guia Nacional de Coleta e Preservação de Amostras, da CETESB e da ANA",
+    "tipo": "Manual",
+    "valor": "manual",
+    "texto": "Passo a passo para coletar água, sedimento, organismos aquáticos e efluentes. Já existe uma edição mais nova.",
+    "url": "https://capacitacao2.ana.gov.br/conhecerh/handle/ana/2211"
+   },
+   {
+    "data": "2012-12-18",
+    "titulo": "Manual Técnico da Vegetação Brasileira, do IBGE (2ª edição)",
+    "tipo": "Manual",
+    "valor": "manual",
+    "texto": "Classificação oficial da vegetação, usada em inventários florestais e estudos de impacto.",
+    "url": "https://biblioteca.ibge.gov.br/index.php/biblioteca-catalogo?view=detalhes&id=263011"
+   },
+   {
+    "data": "2019",
+    "titulo": "Manual de Saneamento, da Funasa (5ª edição)",
+    "tipo": "Manual",
+    "valor": "manual",
+    "texto": "Referência prática de água, esgoto, drenagem e resíduos, com foco em municípios pequenos. Arquivo grande, de cerca de 460 MB.",
+    "url": "https://repositorio.funasa.gov.br/handle/123456789/506"
+   },
+   {
+    "data": "2025",
+    "titulo": "Sistema Brasileiro de Classificação de Solos, da Embrapa (6ª edição)",
+    "tipo": "Classificação",
+    "valor": "manual",
+    "texto": "Critérios para identificar e nomear os solos do Brasil. A primeira edição é de 1999.",
+    "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1176834"
+   }
+  ]
+ }
+]

@@ -1,0 +1,48 @@
+[
+ {"grupo":"Resíduos sólidos","normas":[
+  ["ABNT NBR 10004-1","Resíduos sólidos: classificação. Parte 1: Requisitos de classificação"],
+  ["ABNT NBR 10004-2","Resíduos sólidos: classificação. Parte 2: Sistema geral de classificação de resíduos (SGCR)"],
+  ["ABNT NBR 10005","Procedimento para obtenção de extrato lixiviado de resíduos sólidos"],
+  ["ABNT NBR 10006","Procedimento para obtenção de extrato solubilizado de resíduos sólidos"],
+  ["ABNT NBR 10007","Amostragem de resíduos sólidos"],
+  ["ABNT NBR 8419","Apresentação de projetos de aterros sanitários de resíduos sólidos urbanos"],
+  ["ABNT NBR 13896","Aterros de resíduos não perigosos: critérios para projeto, implantação e operação"],
+  ["ABNT NBR 15849","Resíduos sólidos urbanos: aterros sanitários de pequeno porte"],
+  ["ABNT NBR 12235","Armazenamento de resíduos sólidos perigosos"],
+  ["ABNT NBR 11174","Armazenamento de resíduos classes II, não inertes, e III, inertes"],
+  ["ABNT NBR 13221","Transporte terrestre de produtos perigosos: resíduos"],
+  ["ABNT NBR 15112","Resíduos da construção civil e resíduos volumosos: áreas de transbordo e triagem"],
+  ["ABNT NBR 15113","Resíduos sólidos da construção civil e resíduos inertes: aterros"],
+  ["ABNT NBR 12809","Resíduos de serviços de saúde: gerenciamento intraestabelecimento"]]},
+ {"grupo":"Água e esgoto","normas":[
+  ["ABNT NBR 12211","Estudos de concepção de sistemas públicos de abastecimento de água"],
+  ["ABNT NBR 12212","Projeto de poço tubular para captação de água subterrânea"],
+  ["ABNT NBR 12216","Projeto de estação de tratamento de água para abastecimento público"],
+  ["ABNT NBR 12217","Projeto de reservatório de distribuição de água para abastecimento público"],
+  ["ABNT NBR 12218","Projeto de rede de distribuição de água para abastecimento público"],
+  ["ABNT NBR 9648","Estudo de concepção de sistemas de esgoto sanitário"],
+  ["ABNT NBR 9649","Projeto de redes coletoras de esgoto sanitário"],
+  ["ABNT NBR 12209","Projeto de estações de tratamento de esgoto sanitário"],
+  ["ABNT NBR 17076","Projeto de sistema de tratamento de esgoto de menor porte"],
+  ["ABNT NBR 15527","Aproveitamento de água de chuva de coberturas para fins não potáveis"]]},
+ {"grupo":"Solo, água subterrânea e áreas contaminadas","normas":[
+  ["ABNT NBR 15495-1","Poços de monitoramento de águas subterrâneas em aquíferos granulados. Parte 1: Projeto e construção"],
+  ["ABNT NBR 15515-1","Passivo ambiental em solo e água subterrânea. Parte 1: Avaliação preliminar"],
+  ["ABNT NBR 15515-2","Passivo ambiental em solo e água subterrânea. Parte 2: Investigação confirmatória"],
+  ["ABNT NBR 15515-3","Avaliação de passivo ambiental em solo e água subterrânea. Parte 3: Investigação detalhada"],
+  ["ABNT NBR 6484","Solo: sondagem de simples reconhecimento com SPT"]]},
+ {"grupo":"Ruído","normas":[
+  ["ABNT NBR 10151","Medição e avaliação de níveis de pressão sonora em áreas habitadas"],
+  ["ABNT NBR 10152","Níveis de pressão sonora em ambientes internos a edificações"]]},
+ {"grupo":"Gestão ambiental e ciclo de vida","normas":[
+  ["ABNT NBR ISO 14001","Sistemas de gestão ambiental: requisitos com orientações para uso"],
+  ["ABNT NBR ISO 14031","Gestão ambiental: avaliação de desempenho ambiental"],
+  ["ABNT NBR ISO 14040","Gestão ambiental: avaliação do ciclo de vida. Princípios e estrutura"],
+  ["ABNT NBR ISO 14044","Gestão ambiental: avaliação do ciclo de vida. Requisitos e orientações"],
+  ["ABNT NBR ISO 14064-1","Gases de efeito estufa. Parte 1: Inventários em nível de organização"],
+  ["ABNT NBR ISO 19011","Diretrizes para auditoria de sistemas de gestão"]]},
+ {"grupo":"Trabalhos acadêmicos","normas":[
+  ["ABNT NBR 6023","Informação e documentação: referências. Elaboração"],
+  ["ABNT NBR 10520","Informação e documentação: citações em documentos. Apresentação"],
+  ["ABNT NBR 14724","Informação e documentação: trabalhos acadêmicos. Apresentação"]]}
+]

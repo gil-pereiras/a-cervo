@@ -1,0 +1,639 @@
+{
+ "sobre": "Normas de fontes que não permitem coleta automática. 'descricao' indica texto escrito para este acervo, no lugar da ementa oficial. 'situacao' só é preenchida quando há fonte; sem ela, o site mostra 'Não informada pela fonte'.",
+ "itens": [
+  {
+   "esfera": "federal",
+   "orgao": "Presidência da República",
+   "tipo": "Constituição",
+   "numero": "",
+   "data": "1988-10-05",
+   "titulo": "Constituição Federal de 1988, art. 225 (Capítulo do Meio Ambiente)",
+   "ementa": "Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.",
+   "situacao": "vigente",
+   "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+   "temas": [
+    "politica"
+   ],
+   "id": "constituicao-1988-art-225"
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Presidência da República",
+   "tipo": "Decreto",
+   "numero": "24643",
+   "data": "1934-07-10",
+   "titulo": "Decreto nº 24.643, de 10 de julho de 1934 (Código de Águas)",
+   "ementa": "Decreta o Código de Águas.",
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/d24643compilado.htm",
+   "temas": [
+    "agua",
+    "energia"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Presidência da República",
+   "tipo": "Decreto",
+   "numero": "23793",
+   "data": "1934-01-23",
+   "titulo": "Decreto nº 23.793, de 23 de janeiro de 1934 (Código Florestal de 1934)",
+   "ementa": "Approva o codigo florestal que com este baixa.",
+   "situacao": "revogada",
+   "revogada_por": "Lei nº 4.771, de 15 de setembro de 1965",
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d23793.htm",
+   "temas": [
+    "flora"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Ministério da Saúde",
+   "tipo": "Portaria",
+   "numero": "888",
+   "data": "2021-05-04",
+   "titulo": "Portaria GM/MS nº 888, de 4 de maio de 2021",
+   "ementa": "Altera o Anexo XX da Portaria de Consolidação GM/MS nº 5, de 28 de setembro de 2017, para dispor sobre os procedimentos de controle e de vigilância da qualidade da água para consumo humano e seu padrão de potabilidade.",
+   "situacao": "vigente",
+   "nota": "Alterada pela Portaria GM/MS nº 2.472, de 2021.",
+   "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2021/prt0888_07_05_2021.html",
+   "temas": [
+    "saneamento",
+    "agua"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "ANTT",
+   "tipo": "Resolução",
+   "numero": "5998",
+   "data": "2022-11-03",
+   "titulo": "Resolução ANTT nº 5.998, de 3 de novembro de 2022",
+   "ementa": "Atualiza o Regulamento para o Transporte Rodoviário de Produtos Perigosos, aprova suas Instruções Complementares e dá outras providências.",
+   "descricao": true,
+   "situacao": "vigente",
+   "nota": "Alterada pelas Resoluções nº 6.016, de 2023, e nº 6.056, de 2024.",
+   "link": "https://www.gov.br/antt/pt-br/assuntos/cargas/produtos-perigosos",
+   "temas": [
+    "quimicos"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Iphan",
+   "tipo": "Instrução Normativa",
+   "numero": "6",
+   "data": "2025-11-28",
+   "titulo": "Instrução Normativa Iphan nº 6, de 28 de novembro de 2025",
+   "ementa": "Estabelece procedimentos administrativos a serem observados pelo Instituto do Patrimônio Histórico e Artístico Nacional nos processos de licenciamento ambiental.",
+   "situacao": "vigente",
+   "link": "https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-arqueologico/legislacao/in-iphan-06-25.pdf/@@display-file/file",
+   "temas": [
+    "licenciamento",
+    "povos"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Iphan",
+   "tipo": "Instrução Normativa",
+   "numero": "1",
+   "data": "2015-03-25",
+   "titulo": "Instrução Normativa Iphan nº 1, de 25 de março de 2015",
+   "ementa": "Estabelece procedimentos administrativos a serem observados pelo Iphan nos processos de licenciamento ambiental dos quais participe.",
+   "situacao": "revogada",
+   "nota": "Substituída pela Instrução Normativa nº 6, de 2025. Segue aplicável a processos com Termo de Referência emitido até 31/12/2025.",
+   "revogada_por": "Instrução Normativa Iphan nº 6, de 28 de novembro de 2025",
+   "link": "https://www.gov.br/iphan/pt-br/acesso-a-informacao/perguntas-frequentes/sistema-de-avaliacao-de-impacto-ao-patrimonio-saip",
+   "temas": [
+    "licenciamento",
+    "povos"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Incra",
+   "tipo": "Instrução Normativa",
+   "numero": "111",
+   "data": "2021-12-22",
+   "titulo": "Instrução Normativa Incra nº 111, de 22 de dezembro de 2021",
+   "ementa": "Trata da atuação do Incra nos processos de licenciamento ambiental de obras, atividades ou empreendimentos que impactem terras quilombolas.",
+   "descricao": true,
+   "link": "https://www.demarest.com.br/instrucao-normativa-incra-no-111-de-22-de-dezembro-de-2021/",
+   "temas": [
+    "licenciamento",
+    "povos"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "Funai",
+   "tipo": "Instrução Normativa",
+   "numero": "2",
+   "data": "2015-03-27",
+   "titulo": "Instrução Normativa Funai nº 2, de 27 de março de 2015",
+   "ementa": "Trata da participação da Funai nos processos de licenciamento ambiental que afetem terras e povos indígenas.",
+   "descricao": true,
+   "link": "https://www.gov.br/funai/pt-br/acesso-a-informacao/legislacao/meio-ambiente",
+   "temas": [
+    "licenciamento",
+    "povos"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "CNEN / ANSN",
+   "tipo": "Resolução",
+   "numero": "343",
+   "data": "2025-07-07",
+   "titulo": "Norma ANSN 8.01 (Resolução CNEN nº 343, de 2025)",
+   "ementa": "Gerência de rejeitos radioativos de baixo e médio níveis de radiação.",
+   "situacao": "vigente",
+   "link": "https://www.gov.br/cnen/pt-br/acesso-rapido/normas/grupo-8/ansn-8-01-gerencia-de-rejeitos-radioativos-de-baixo-e-medio-niveis-de-radiacao.pdf",
+   "temas": [
+    "residuos",
+    "quimicos"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "CNEN / ANSN",
+   "tipo": "Resolução",
+   "numero": "167",
+   "data": "2014-04-30",
+   "titulo": "Norma CNEN NN 8.01 (Resolução CNEN nº 167, de 2014)",
+   "ementa": "Gerência de rejeitos radioativos de baixo e médio níveis de radiação.",
+   "situacao": "revogada",
+   "revogada_por": "Norma ANSN 8.01 (Resolução CNEN nº 343, de 2025)",
+   "link": "https://www.gov.br/cnen/pt-br/acesso-rapido/normas/grupo-8/grupo8-nrm801.pdf",
+   "temas": [
+    "residuos",
+    "quimicos"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "7",
+   "data": "2005-08-09",
+   "titulo": "Resolução COEMA/TO nº 7, de 9 de agosto de 2005",
+   "ementa": "Disciplina o licenciamento ambiental no Tocantins: enquadramento das atividades por porte, estudos exigidos (como RCA e PCA) e prazos de validade das licenças.",
+   "descricao": true,
+   "nota": "Ainda citada como base legal por instrução normativa do Naturatins de abril de 2026. Teve dispositivos revogados por resoluções posteriores, como a nº 88, de 2018.",
+   "link": "https://central3.to.gov.br/arquivo/512717/",
+   "temas": [
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "27",
+   "data": "2011-11-22",
+   "titulo": "Resolução COEMA/TO nº 27, de 22 de novembro de 2011",
+   "ementa": "Trata do licenciamento ambiental da aquicultura no Tocantins e revoga dispositivos da Resolução COEMA nº 7, de 2005.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=172017",
+   "temas": [
+    "licenciamento",
+    "pesca"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "28",
+   "data": "2011-11-22",
+   "titulo": "Resolução COEMA/TO nº 28, de 22 de novembro de 2011",
+   "ementa": "Resolução de 2011 sobre licenciamento que remete às normas da Resolução COEMA nº 7, de 2005, para a supressão de vegetação.",
+   "descricao": true,
+   "situacao": "revogada",
+   "revogada_por": "Resolução COEMA/TO nº 53, de 5 de novembro de 2014",
+   "link": "https://www.normasbrasil.com.br/norma/resolucao-28-2011-to_171405.html",
+   "temas": [
+    "licenciamento",
+    "flora"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "88",
+   "data": "2018-12-05",
+   "titulo": "Resolução COEMA/TO nº 88, de 5 de dezembro de 2018",
+   "ementa": "Trata do licenciamento ambiental da aquicultura no Tocantins e revoga dispositivos da Resolução COEMA nº 7, de 2005.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=370992",
+   "temas": [
+    "licenciamento",
+    "pesca"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "73",
+   "data": "2017-01-01",
+   "so_ano": true,
+   "titulo": "Resolução COEMA/TO nº 73, de 2017",
+   "ementa": "Tratava da descentralização do licenciamento ambiental para os municípios do Tocantins.",
+   "descricao": true,
+   "situacao": "revogada",
+   "revogada_por": "Resolução COEMA/TO nº 91, de 11 de setembro de 2019",
+   "link": "https://www.legisweb.com.br/legislacao/?id=382636",
+   "temas": [
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "91",
+   "data": "2019-09-11",
+   "titulo": "Resolução COEMA/TO nº 91, de 11 de setembro de 2019",
+   "ementa": "Estabelece procedimentos para a descentralização do licenciamento ambiental aos municípios e revoga a Resolução COEMA nº 73, de 2017.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=382636",
+   "temas": [
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "135",
+   "data": "2025-02-21",
+   "titulo": "Resolução COEMA/TO nº 135, de 21 de fevereiro de 2025",
+   "ementa": "Trata do licenciamento ambiental da indústria de etanol de grãos amiláceos e tuberosas.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=474146",
+   "temas": [
+    "licenciamento",
+    "energia"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "COEMA/TO",
+   "tipo": "Resolução",
+   "numero": "140",
+   "data": "2025-09-24",
+   "titulo": "Resolução COEMA/TO nº 140, de 24 de setembro de 2025",
+   "ementa": "Trata de procedimentos ligados ao sistema digital de gestão ambiental do Naturatins (SIGAM).",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=484534",
+   "temas": [
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "CERH/TO",
+   "tipo": "Resolução",
+   "numero": "160",
+   "data": "2025-01-01",
+   "so_ano": true,
+   "titulo": "Resolução CERH/TO nº 160, de 2025",
+   "ementa": "Aprova valores e mecanismos de cobrança pelo uso de recursos hídricos.",
+   "descricao": true,
+   "link": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/politica-nacional-de-recursos-hidricos/cobranca/ResoluoCERHTOn160_25.pdf",
+   "temas": [
+    "agua"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Governo do Tocantins",
+   "tipo": "Decreto",
+   "numero": "2432",
+   "data": "2005-06-06",
+   "so_ano": true,
+   "titulo": "Decreto Estadual nº 2.432, de 2005",
+   "ementa": "Regulamenta a outorga do direito de uso de recursos hídricos prevista nos arts. 8º, 9º e 10 da Lei nº 1.307, de 22 de março de 2002.",
+   "descricao": true,
+   "situacao": "revogada",
+   "revogada_por": "Decreto nº 6.934, de 27 de março de 2025",
+   "nota": "A outorga passou a ser regulamentada pela Resolução CERH/TO nº 154, de 13 de março de 2025.",
+   "link": "https://progestao.ana.gov.br/destaque-superior/eventos/oficinas-de-intercambio-1/outorga/palmas-2018/apresentacao-outorga-to.pdf",
+   "temas": [
+    "agua"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Portaria",
+   "numero": "904",
+   "data": "2008-08-06",
+   "titulo": "Portaria Naturatins nº 904, de 6 de agosto de 2008",
+   "ementa": "Trata da outorga de águas superficiais e subterrâneas e das declarações de reserva de disponibilidade hídrica.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=171370",
+   "temas": [
+    "agua"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Portaria",
+   "numero": "276",
+   "data": "2012-06-15",
+   "titulo": "Portaria Naturatins nº 276, de 15 de junho de 2012",
+   "ementa": "Trata da Autorização Ambiental de Queima Controlada no Tocantins.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=242441",
+   "temas": [
+    "flora"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Instrução Normativa",
+   "numero": "1",
+   "data": "2017-01-01",
+   "so_ano": true,
+   "titulo": "Instrução Normativa Naturatins nº 1, de 2017",
+   "ementa": "Define critérios e procedimentos para a dispensa de licenciamento ambiental de empreendimentos de baixo potencial poluidor.",
+   "descricao": true,
+   "link": "https://www.to.gov.br/naturatins",
+   "temas": [
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Instrução Normativa",
+   "numero": "2",
+   "data": "2017-01-01",
+   "so_ano": true,
+   "titulo": "Instrução Normativa Naturatins nº 2, de 2017",
+   "ementa": "Trata da apuração de infrações administrativas ambientais; o último recurso cabe ao COEMA.",
+   "descricao": true,
+   "link": "https://www.to.gov.br/naturatins",
+   "temas": [
+    "fiscalizacao"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Portaria",
+   "numero": "113",
+   "data": "2021-07-09",
+   "titulo": "Portaria Naturatins nº 113, de 9 de julho de 2021",
+   "ementa": "Ementa não localizada. Consulte o texto no link.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=417135",
+   "temas": [
+    "politica"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Portaria",
+   "numero": "185",
+   "data": "2023-01-01",
+   "so_ano": true,
+   "titulo": "Portaria Naturatins nº 185, de 2023",
+   "ementa": "Regula o Cadastro Técnico Estadual e a Taxa de Controle e Fiscalização Ambiental (TCFA-TO), com base na Lei nº 3.611, de 18 de dezembro de 2019.",
+   "descricao": true,
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/acts/20240220_Portaria_Naturatins_185_2023_TO.pdf",
+   "temas": [
+    "fiscalizacao"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Portaria",
+   "numero": "190",
+   "data": "2026-07-27",
+   "so_ano": true,
+   "titulo": "Portaria Naturatins nº 190, de 2026",
+   "ementa": "Suspendeu a emissão e a validade das Autorizações Ambientais de Queima Controlada até 31 de outubro de 2026.",
+   "descricao": true,
+   "situacao": "encerrada",
+   "nota": "O prazo da suspensão terminou em 31/10/2026. Não localizamos prorrogação.",
+   "link": "https://www.agenciatocantins.com.br/noticia/111065/tocantins-mantem-suspensao-de-queimas-controladas-ate-31-de-outubro-por-risco-de-incendios",
+   "temas": [
+    "flora"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Naturatins",
+   "tipo": "Instrução Normativa",
+   "numero": "7",
+   "data": "2026-04-30",
+   "titulo": "Instrução Normativa Naturatins nº 7, de 30 de abril de 2026",
+   "ementa": "Instrução normativa de licenciamento ambiental fundada nas Resoluções CONAMA nº 237, de 1997, e COEMA nº 7, de 2005.",
+   "descricao": true,
+   "link": "https://www.legisweb.com.br/legislacao/?id=495543",
+   "temas": [
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei",
+   "numero": "1011",
+   "data": "2001-06-04",
+   "titulo": "Lei Municipal nº 1.011, de 4 de junho de 2001",
+   "ementa": "Dispõe sobre a Política Ambiental, Equilíbrio Ecológico, Preservação e Recuperação do Meio Ambiente.",
+   "nota": "Alterada pelas Leis nº 2.102, de 2014, e nº 3.188, de 2025.",
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/lei-ordinaria-1.011-2001-06-04-12-8-2025-15-16-17.pdf",
+   "temas": [
+    "politica",
+    "licenciamento"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei",
+   "numero": "997",
+   "data": "2001-05-18",
+   "titulo": "Lei Municipal nº 997, de 18 de maio de 2001",
+   "ementa": "Cria o Conselho Municipal de Meio Ambiente (CMA).",
+   "descricao": true,
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/lei-ordinaria-997-2001-05-18-14-4-2025-17-30-23.pdf",
+   "temas": [
+    "politica"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei",
+   "numero": "3188",
+   "data": "2025-05-23",
+   "titulo": "Lei Municipal nº 3.188, de 23 de maio de 2025",
+   "ementa": "Altera a Lei nº 1.011, de 4 de junho de 2001, que dispõe sobre a política ambiental, equilíbrio ecológico, preservação e recuperação do meio ambiente.",
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/lei-ordinaria-3.188-2025-05-23-5-6-2025-16-31-5.pdf",
+   "temas": [
+    "politica",
+    "fiscalizacao"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei",
+   "numero": "3446",
+   "data": "2026-06-18",
+   "titulo": "Lei Municipal nº 3.446, de 18 de junho de 2026",
+   "ementa": "Institui o Programa Bolsa Catador no Município de Palmas e adota outras providências.",
+   "link": "https://diariooficial.palmas.to.gov.br/media/diario/3973-18-6-2026-22-18-38.pdf",
+   "temas": [
+    "residuos"
+   ],
+   "nota": "Regulamentada pelo Decreto nº 2.960, de 2026."
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei Complementar",
+   "numero": "400",
+   "data": "2018-04-02",
+   "titulo": "Lei Complementar Municipal nº 400, de 2 de abril de 2018",
+   "ementa": "Institui o Plano Diretor Participativo de Palmas-TO.",
+   "descricao": true,
+   "nota": "Alterada pela Lei Complementar nº 411, de 20 de dezembro de 2018.",
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/lei-complementar-400-2018-04-02-16-8-2024-17-5-39.pdf",
+   "temas": [
+    "urbano"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei Complementar",
+   "numero": "155",
+   "data": "2007-12-28",
+   "titulo": "Lei Complementar Municipal nº 155, de 28 de dezembro de 2007",
+   "ementa": "Plano Diretor de Palmas anterior ao atual.",
+   "descricao": true,
+   "situacao": "revogada",
+   "revogada_por": "Lei Complementar Municipal nº 400, de 2 de abril de 2018",
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/lei-complementar-155-2007-12-28-8-7-2020-17-17-31.pdf",
+   "temas": [
+    "urbano"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Decreto",
+   "numero": "244",
+   "data": "2002-03-05",
+   "titulo": "Decreto Municipal nº 244, de 5 de março de 2002",
+   "ementa": "Regulamenta a Lei nº 1.011, de 2001, com normas, critérios e procedimentos para o licenciamento ambiental, a avaliação de impactos, a fiscalização e o cadastro ambiental.",
+   "descricao": true,
+   "nota": "Citado como base legal em editais de licenciamento publicados em 2026.",
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/decreto-244-2002-03-05-22-11-2023-17-45-9.pdf",
+   "temas": [
+    "licenciamento",
+    "fiscalizacao"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Decreto",
+   "numero": "2932",
+   "data": "2026-06-15",
+   "titulo": "Decreto Municipal nº 2.932, de 15 de junho de 2026",
+   "ementa": "Dispõe sobre a revisão do Plano Municipal de Gestão Integrada de Resíduos Sólidos.",
+   "descricao": true,
+   "situacao": "vigente",
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/decreto-2.932-2026-06-15-26-6-2026-16-43-30.pdf",
+   "temas": [
+    "residuos"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Decreto",
+   "numero": "1669",
+   "data": "2018-12-07",
+   "titulo": "Decreto Municipal nº 1.669, de 7 de dezembro de 2018",
+   "ementa": "Institui a 1ª revisão do Plano Municipal de Abastecimento de Água e Esgotamento Sanitário, parte do Plano Municipal de Saneamento Básico.",
+   "descricao": true,
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/decreto-1669-2018-12-07-11-12-2018-14-10-37.pdf",
+   "temas": [
+    "saneamento"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Lei",
+   "numero": "2104",
+   "data": "2014-12-31",
+   "titulo": "Lei Municipal nº 2.104, de 31 de dezembro de 2014",
+   "ementa": "Autoriza a concessão, por parceria público-privada, dos serviços de limpeza urbana e disposição final de resíduos.",
+   "descricao": true,
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/lei-ordinaria-2.104-2014-12-31-10-4-2015-9-5-19.pdf",
+   "temas": [
+    "residuos"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Decreto",
+   "numero": "1490",
+   "data": "2017-10-30",
+   "titulo": "Decreto Municipal nº 1.490, de 30 de outubro de 2017",
+   "ementa": "Reestrutura o Programa Adote uma Área Verde, que passa a se chamar Programa Palmas Mais Verde.",
+   "descricao": true,
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/decreto-1.490-2017-10-30-1-11-2017-14-42-59.pdf",
+   "temas": [
+    "urbano",
+    "flora"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Decreto",
+   "numero": "2159",
+   "data": "2022-02-18",
+   "so_ano": true,
+   "titulo": "Decreto Municipal nº 2.159, de 2022",
+   "ementa": "Trata da arborização de áreas públicas ocupadas por equipamentos, com preferência por espécies nativas.",
+   "descricao": true,
+   "link": "https://diariooficial.palmas.to.gov.br/media/diario/2924-18-2-2022-21-5-22.pdf",
+   "temas": [
+    "urbano",
+    "flora"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "CONAMA",
+   "tipo": "Resolução",
+   "numero": "520",
+   "data": "2026-12-15",
+   "titulo": "Resolução CONAMA nº 520, de 15 de dezembro de 2026",
+   "ementa": "",
+   "link": "",
+   "temas": [
+    "agua",
+    "saneamento"
+   ]
+  }
+ ]
+}
