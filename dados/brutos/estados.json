@@ -2,7 +2,7 @@
  "itens": [
   {
    "lugar": "ac",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:00Z",
    "maior": 3793,
    "itens": [
     {
@@ -439,7 +439,7 @@
   },
   {
    "lugar": "al",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:00Z",
    "maior": 4188,
    "itens": [
     {
@@ -1156,7 +1156,7 @@
   },
   {
    "lugar": "am",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:00Z",
    "inteira": "2026-12-28T14:31:24Z",
    "itens": [
     {
@@ -3473,7 +3473,7 @@
   },
   {
    "lugar": "ba",
-   "lido": "2026-12-28T18:06:54Z",
+   "lido": "2026-12-28T22:59:00Z",
    "inteira": "2026-12-28T18:06:54Z",
    "itens": [
     {
@@ -7460,7 +7460,7 @@
   },
   {
    "lugar": "ce",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:00Z",
    "inteira": "2026-12-28T14:21:05Z",
    "itens": [
     {
@@ -8567,7 +8567,7 @@
   },
   {
    "lugar": "df",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:01Z",
    "itens": [
     {
      "id": 101,
@@ -12673,7 +12673,7 @@
   },
   {
    "lugar": "go",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:01Z",
    "itens": [
     {
      "id": 60596,
@@ -25276,7 +25276,7 @@
   },
   {
    "lugar": "pa",
-   "lido": "2026-12-28T15:52:06Z",
+   "lido": "2026-12-28T22:59:01Z",
    "itens": [
     {
      "id": 191,
@@ -29982,8 +29982,8 @@
   },
   {
    "lugar": "pb",
-   "lido": "2026-12-28T15:52:06Z",
-   "maior": 19438,
+   "lido": "2026-12-28T22:59:00Z",
+   "maior": 19452,
    "itens": [
     {
      "id": 120,
@@ -32263,6 +32263,16 @@
      "data": "2026-12-01",
      "ementa": "Reconhece a atividade da pesca esportiva como modalidade de relevante interesse econômico, turístico, esportivo e cultural no âmbito do Estado da Paraíba.",
      "link": "https://sapl3.al.pb.leg.br/media/sapl/public/normajuridica/2026/19317/lei_14.780.pdf",
+     "situacao": ""
+    },
+    {
+     "id": 19440,
+     "tipo": "Emenda Constitucional",
+     "numero": "65",
+     "ano": "2026",
+     "data": "2026-12-17",
+     "ementa": "Acrescenta os §§ 3º e 4º ao art. 229 da Constituição do Estado da Paraíba, para prevenir a população por resíduos sólidos gerados por estabelecimentos na faixa costeira e estabelecer medidas administrativas em caso de reincidência.",
+     "link": "https://sapl3.al.pb.leg.br/norma/19440",
      "situacao": ""
     }
    ]
@@ -43393,7 +43403,7 @@
   },
   {
    "lugar": "rj",
-   "lido": "2026-12-28T15:52:10Z",
+   "lido": "2026-12-28T22:59:17Z",
    "inteira": "2026-12-28T14:21:50Z",
    "itens": [
     {
@@ -47040,7 +47050,7 @@
   },
   {
    "lugar": "rn",
-   "lido": "2026-12-28T15:52:12Z",
+   "lido": "2026-12-28T22:59:29Z",
    "inteira": "2026-12-28T14:31:24Z",
    "itens": [
     {
@@ -47937,7 +47947,7 @@
   },
   {
    "lugar": "ro",
-   "lido": "2026-12-28T15:52:19Z",
+   "lido": "2026-12-28T22:59:36Z",
    "inteira": "2026-12-28T14:22:10Z",
    "itens": [
     {
@@ -53894,7 +53904,7 @@
   },
   {
    "lugar": "sc",
-   "lido": "2026-12-28T15:52:22Z",
+   "lido": "2026-12-28T22:59:41Z",
    "inteira": "2026-12-28T14:31:24Z",
    "itens": [
     {
@@ -67848,6 +67858,16 @@
      "situacao": "encerrada"
     },
     {
+     "id": "36606",
+     "tipo": "Decreto",
+     "numero": "314",
+     "ano": "1987",
+     "data": "1987-07-24",
+     "ementa": "AUTORIZA A CRIAÇÃO DO MONUMENTO NATURAL DO PINHEIRO, NO MUNICIPIO DE SÃO JOSE DO CERRITO.",
+     "link": "https://leis.alesc.sc.gov.br/ato-normativo/36606",
+     "situacao": ""
+    },
+    {
      "id": "36607",
      "tipo": "Decreto",
      "numero": "344",
@@ -72271,7 +72291,7 @@
   },
   {
    "lugar": "sp",
-   "lido": "2026-12-28T15:52:23Z",
+   "lido": "2026-12-28T22:59:54Z",
    "inteira": "2026-12-28T14:22:25Z",
    "itens": [
     {
@@ -75402,6 +75422,16 @@
      "data": "2020-12-17",
      "ementa": "Altera os limites do Parque Estadual do Juquery, criado pelo Decreto nº 36.859, de 5 de junho de 1993, alterado pelo Decreto nº 44.099, de 12 de julho de 1999",
      "link": "https://www.al.sp.gov.br/norma/196561",
+     "situacao": "sem_revogacao"
+    },
+    {
+     "id": "196666",
+     "tipo": "Decreto",
+     "numero": "65457",
+     "ano": "2021",
+     "data": "2021-01-05",
+     "ementa": "Cria o Monumento Natural Estadual Mantiqueira Paulista, nos Municípios de Cruzeiro e Piquete, e dá providências correlatas",
+     "link": "https://www.al.sp.gov.br/norma/196666",
      "situacao": "sem_revogacao"
     },
     {

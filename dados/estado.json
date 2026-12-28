@@ -1,7 +1,7 @@
 {
  "mma": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 9251,
   "erro": null,
   "arquivo": "Painel de Legislação",
@@ -10,132 +10,142 @@
   "aviso": null
  },
  "conama": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 716,
   "erro": null
  },
  "ana": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 564,
   "erro": null,
   "endereco": "https://www.gov.br/ana/pt-br/legislacao/resolucoes/resolucoes-regulatorias"
  },
  "anm": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 299,
   "erro": null
  },
  "anvisa": {
-  "tentativa": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
   "erro": null,
-  "sucesso": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 237,
   "lidas": 1160
  },
  "tocantins": {
-  "tentativa": "2026-12-28T19:46:27Z",
-  "sucesso": "2026-12-28T19:46:27Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 99,
   "erro": null,
-  "lidas": 5287
+  "lidas": 504
  },
  "cnrh": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 211,
   "erro": null
  },
  "senado": {
-  "tentativa": "2026-12-28T19:46:27Z",
-  "sucesso": "2026-12-28T19:46:27Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 1738,
   "erro": null,
   "sem_resposta": 0
  },
  "projetos_senado": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 301,
   "erro": null
  },
  "projetos_camara": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
-  "total": 3554,
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
+  "total": 3555,
   "erro": null,
-  "lidas": 52,
+  "lidas": 53,
   "sem_resposta": 0
  },
  "projetos_palmas": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 23,
   "erro": null,
   "lidas": 1272
  },
  "projetos_tocantins": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 19,
   "erro": null,
   "lidas": 539
  },
  "naturatins": {
-  "tentativa": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
   "sucesso": "2026-12-28T03:23:46Z",
   "total": 176,
   "erro": "https://www.to.gov.br/naturatins: <urlopen error timed out>"
  },
  "semarh": {
-  "tentativa": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
   "sucesso": "2026-12-28T03:23:59Z",
   "total": 442,
   "erro": "https://www.to.gov.br/semarh: <urlopen error timed out>"
  },
  "estados": {
-  "tentativa": "2026-12-28T15:07:07Z",
-  "sucesso": "2026-12-28T15:07:07Z",
-  "total": 16,
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
+  "total": 17,
   "erro": null,
   "falhas": {
-   "pi": "https://sapl.al.pi.leg.br/api/norma/normajuridica/?page_size=100&page=1&o=-id&format=json: HTTP Error 429: Too Many Requests"
+   "pr": "HTTP Error 403: Forbidden",
+   "pi": "https://sapl.al.pi.leg.br/api/norma/normajuridica/?page_size=100&page=1&o=-id&format=json: HTTP Error 429: Too Many Requests",
+   "pe": "https://legis.alepe.pe.gov.br/lista.aspx?tiponorma=1: <urlopen error timed out>",
+   "mg": "https://dadosabertos.almg.gov.br/api/v2/legislacao/mineira/pesquisa/direcionada?tp=100&p=1&ass=MEIO+AMBIENTE&resumido=true&formato=json: <urlopen error timed out>"
   }
  },
  "municipios": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 108,
   "erro": null,
   "falhas": {}
  },
  "unidades": {
-  "tentativa": "2026-12-28T19:45:59Z",
-  "sucesso": "2026-12-28T19:45:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 3576,
   "erro": null,
   "referencia": "2026-07"
  },
  "especies": {
-  "tentativa": "2026-12-28T19:45:59Z",
-  "sucesso": "2026-12-28T19:45:59Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 5034,
   "erro": null
  },
  "unidades_atos": {
-  "tentativa": "2026-12-28T20:55:04Z",
-  "sucesso": "2026-12-28T20:55:04Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 3663,
   "erro": null,
-  "falhas": 0
+  "falhas": 277
  },
  "estados_atos": {
-  "tentativa": "2026-12-28T21:19:36Z",
-  "sucesso": "2026-12-28T21:19:36Z",
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
   "total": 111,
   "erro": null,
   "falhas": 0
+ },
+ "municipios_atos": {
+  "tentativa": "2026-12-28T22:58:42Z",
+  "sucesso": "2026-12-28T22:58:42Z",
+  "total": 260,
+  "erro": null,
+  "falhas": 14
  }
 }
