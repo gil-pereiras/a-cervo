@@ -1,7 +1,7 @@
 {
  "mma": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 9251,
   "erro": null,
   "arquivo": "Painel de Legislação",
@@ -10,90 +10,90 @@
   "aviso": null
  },
  "conama": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 716,
   "erro": null
  },
  "ana": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 564,
   "erro": null,
   "endereco": "https://www.gov.br/ana/pt-br/legislacao/resolucoes/resolucoes-regulatorias"
  },
  "anm": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 299,
   "erro": null
  },
  "anvisa": {
-  "tentativa": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
   "erro": null,
-  "sucesso": "2026-12-28T13:46:57Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 237,
   "lidas": 1160
  },
  "tocantins": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 97,
   "erro": null,
-  "lidas": 5287
+  "lidas": 504
  },
  "cnrh": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 211,
   "erro": null
  },
  "senado": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 1572,
   "erro": null,
   "sem_resposta": 0
  },
  "projetos_senado": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 301,
   "erro": null
  },
  "projetos_camara": {
-  "tentativa": "2026-12-28T13:55:59Z",
-  "sucesso": "2026-12-28T13:55:59Z",
-  "total": 3553,
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
+  "total": 3554,
   "erro": null,
-  "lidas": 76,
+  "lidas": 52,
   "sem_resposta": 0
  },
  "projetos_palmas": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 23,
   "erro": null,
   "lidas": 1272
  },
  "projetos_tocantins": {
-  "tentativa": "2026-12-28T13:46:57Z",
-  "sucesso": "2026-12-28T13:46:57Z",
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
   "total": 19,
   "erro": null,
   "lidas": 539
  },
  "naturatins": {
-  "tentativa": "2026-12-28T15:05:39Z",
+  "tentativa": "2026-12-28T15:51:59Z",
   "sucesso": "2026-12-28T03:23:46Z",
   "total": 176,
-  "erro": "https://www.to.gov.br/naturatins: <urlopen error [Errno 104] Connection reset by peer>"
+  "erro": "https://www.to.gov.br/naturatins: <urlopen error timed out>"
  },
  "semarh": {
-  "tentativa": "2026-12-28T15:05:39Z",
+  "tentativa": "2026-12-28T15:51:59Z",
   "sucesso": "2026-12-28T03:23:59Z",
   "total": 442,
-  "erro": "https://www.to.gov.br/semarh: <urlopen error [Errno 104] Connection reset by peer>"
+  "erro": "https://www.to.gov.br/semarh: <urlopen error timed out>"
  },
  "estados": {
   "tentativa": "2026-12-28T15:07:07Z",
@@ -105,13 +105,10 @@
   }
  },
  "municipios": {
-  "tentativa": "2026-12-28T14:50:30Z",
-  "sucesso": "2026-12-28T14:50:30Z",
-  "total": 106,
+  "tentativa": "2026-12-28T15:51:59Z",
+  "sucesso": "2026-12-28T15:51:59Z",
+  "total": 108,
   "erro": null,
-  "falhas": {
-   "duere": "https://acessoainformacao.duere.to.gov.br/api/leis: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
-   "xambioa": "https://acessoainformacao.xambioa.to.gov.br/api/leis: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-  }
+  "falhas": {}
  }
 }
