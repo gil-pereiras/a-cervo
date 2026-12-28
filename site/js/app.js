@@ -290,6 +290,7 @@ function avisarMunicipio() {
   if (!m) return;
   const casa = /\.gov\.br/.test(m.link) ? "prefeitura" : "câmara";
   alvo.innerHTML = municipio === "palmas" ? "<p><b>Palmas:</b> as normas foram incluídas à mão e não são a lista completa, porque os sistemas do município não aceitam consulta automática.</p>"
+    : m.total && !m.lido ? `<p><b>${e(m.nome)}:</b> as normas foram incluídas à mão e não são a lista completa, porque o portal do município ainda não foi lido.</p><p class="acoes"><a href="${e(m.link)}">Abrir o portal da ${casa}<span class="so-leitor"> de ${e(m.nome)}</span></a></p>`
     : m.total == null ? `<p><b>${e(m.nome)}:</b> ainda não reunimos as leis deste município. O portal oficial recusa a consulta automática, está fora do ar, não traz as leis em lista ou ainda não foi lido.</p><p class="acoes"><a class="botao" href="${e(m.link)}">Abrir o portal da ${casa}<span class="so-leitor"> de ${e(m.nome)}</span></a></p>`
     : `<p><b>${e(m.nome)}:</b> ${m.total ? "normas lidas" : "nenhuma lei ambiental encontrada"} no portal da ${casa}${m.lido ? ` em ${dataHora(m.lido)}` : ""}. Pode faltar norma que não foi cadastrada nele.</p><p class="acoes"><a href="${e(m.link)}">Pesquisar no portal da ${casa}<span class="so-leitor"> de ${e(m.nome)}</span></a></p>`;
 }

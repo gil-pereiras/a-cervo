@@ -54,7 +54,7 @@ Os botões "Reportar erro" abrem um e-mail pronto, com o código da norma. Depoi
 
 Ministério do Meio Ambiente (Painel de Legislação; se ele falhar, a planilha anual de dados abertos), Senado Federal, CONAMA, CNRH, ANA, ANM, Anvisa, Assembleia Legislativa do Tocantins, Semarh do Tocantins (com as resoluções do COEMA e do CERH) e Naturatins. Os limites de cada uma estão na página **Sobre os dados** da plataforma.
 
-As normas de Palmas são incluídas à mão em `dados/curadoria/outras.json`, porque os sites da Prefeitura, do Diário Oficial e da Câmara recusam consulta automática. Elas **não** entram na atualização semanal. O mesmo arquivo guarda resumos de algumas normas estaduais; quando a norma também vem da coleta, prevalecem a ementa e o link oficiais.
+As normas de Palmas são incluídas à mão em `dados/curadoria/outras.json`, porque os sites da Prefeitura, do Diário Oficial e da Câmara recusam consulta automática. Elas **não** entram na atualização semanal. O mesmo arquivo guarda nove atos que criaram unidades de conservação do Tocantins e resumos de algumas normas estaduais; quando a norma também vem da coleta, prevalecem a ementa e o link oficiais.
 
 ### Municípios do Tocantins e outros estados
 
@@ -68,7 +68,7 @@ A coleta lê devagar, porque os sistemas limitam as consultas. Toda semana, os p
 
 ### Unidades de conservação e espécies ameaçadas
 
-Vêm dos dados abertos do Ministério do Meio Ambiente, com licença Creative Commons Atribuição, e ficam nas páginas `#unidades` e `#especies`. Não entram na contagem das normas. Cada unidade é ligada ao ato que a criou pelo número, pela data e pelo nome; os decretos sem número que criaram unidades federais são trazidos do Senado só por causa dela.
+Vêm dos dados abertos do Ministério do Meio Ambiente, com licença Creative Commons Atribuição, e ficam nas páginas `#unidades` e `#especies`. Não entram na contagem das normas. Cada unidade é ligada ao ato que a criou pelo número, pela data e pelo nome; os decretos sem número que criaram unidades federais são trazidos do Senado só por causa dela. Quando o cadastro traz o ato errado, a correção fica em `dados/curadoria/unidades.json`.
 
 As listas de espécies só trazem nomes científicos. Os nomes populares e a portaria de cada lista estão em `dados/curadoria/especies.json`. Quando sai uma lista nova, a execução em **Actions** avisa que falta conferir a portaria.
 

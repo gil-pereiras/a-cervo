@@ -49,9 +49,10 @@ class Natureza(unittest.TestCase):
         self.assertEqual(len({u[0] for u in dados["itens"]}), len(dados["itens"]))
         federais = [u for u in dados["itens"] if u[4] == 0]
         self.assertGreater(sum(bool(u[7]) for u in federais), 0.8 * len(federais))
+        self.assertGreaterEqual(sum(bool(u[7]) for u in dados["itens"] if "TO" in u[3]), 35)  # todas as do Tocantins em dezembro de 2026
         for u in dados["itens"]:
             self.assertTrue(u[1] and u[6] and u[8] and u[13] and 0 <= u[2] < len(dados["categorias"]) and 1900 < u[5] < 2100, u)
-            if u[7] and "--" not in u[7]:
+            if u[7] and u[7] in normas:
                 self.assertIn("u", normas[u[7]][14], u)
 
     def test_especies_publicadas(self):

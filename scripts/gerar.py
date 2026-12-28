@@ -929,6 +929,10 @@ def main():
     municipios, estados = ficha(MUNICIPIOS, fora["municipios"], "TO"), ficha(ESTADOS, fora["estados"], "")
     de_palmas = [n for n in publicas if n["esfera"] == "municipal" and n["orgao"] == "Prefeitura de Palmas"]
     municipios["palmas"] = {"nome": "Palmas", "uf": "TO", "capital": "", "link": "", "total": len(de_palmas), "lido": "", "ate": ""}
+    for n in publicas:  # incluídas à mão em municípios cujo portal não aceita consulta
+        lugar = municipios.get(n["id"].split("--")[0])
+        if lugar and n["fonte"] == "Curadoria" and "--" in n["id"]:
+            lugar["total"] = (lugar["total"] or 0) + 1
     fixos = {i: linha(por_id[i]) for i in dict.fromkeys(citados)}
     em_discussao = projetos(por_id)
     gravar_json(SITE_DADOS / "resumo.json", {

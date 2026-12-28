@@ -634,6 +634,141 @@
     "agua",
     "saneamento"
    ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "IBAMA",
+   "tipo": "Portaria",
+   "numero": "106",
+   "data": "2000-12-27",
+   "titulo": "Portaria IBAMA nº 106, de 27 de dezembro de 2000",
+   "ementa": "Reconhece a Reserva Particular do Patrimônio Natural (RPPN) Água Bonita, em Abreulândia, Tocantins.",
+   "descricao": true,
+   "nota": "O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "ICMBio",
+   "tipo": "Portaria",
+   "numero": "42",
+   "data": "2009-06-04",
+   "titulo": "Portaria ICMBio nº 42, de 4 de junho de 2009",
+   "ementa": "Cria a Reserva Particular do Patrimônio Natural (RPPN) Fazenda Calixto, em Dianópolis, Tocantins.",
+   "descricao": true,
+   "nota": "Saiu no Diário Oficial da União de 5 de junho de 2009. O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "ICMBio",
+   "tipo": "Portaria",
+   "numero": "44",
+   "data": "2010-06-08",
+   "titulo": "Portaria ICMBio nº 44, de 8 de junho de 2010",
+   "ementa": "Cria a Reserva Particular do Patrimônio Natural (RPPN) Sonhada, em Pium, Tocantins.",
+   "descricao": true,
+   "nota": "O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "federal",
+   "orgao": "ICMBio",
+   "tipo": "Portaria",
+   "numero": "58",
+   "data": "2010-07-27",
+   "titulo": "Portaria ICMBio nº 58, de 27 de julho de 2010",
+   "ementa": "Cria a Reserva Particular do Patrimônio Natural (RPPN) Catedral do Jalapão, em São Félix do Tocantins.",
+   "descricao": true,
+   "nota": "O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Governo do Tocantins",
+   "tipo": "Decreto",
+   "numero": "1444",
+   "data": "2002-03-18",
+   "titulo": "Decreto Estadual nº 1.444, de 18 de março de 2002",
+   "ementa": "Cria a Área de Proteção Ambiental (APA) Lago de Peixe/Angical, em Paranã, Peixe e São Salvador do Tocantins.",
+   "descricao": true,
+   "nota": "O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Governo do Tocantins",
+   "tipo": "Decreto",
+   "numero": "1558",
+   "data": "2002-08-01",
+   "titulo": "Decreto Estadual nº 1.558, de 1º de agosto de 2002",
+   "ementa": "Institui a Área de Proteção Ambiental (APA) Lago de Santa Isabel, em Ananás, Araguanã, Riachinho e Xambioá.",
+   "descricao": true,
+   "nota": "O Decreto nº 5.879, de 12 de novembro de 2018, revogou este decreto. Em julho de 2021, o Tribunal de Justiça do Tocantins declarou essa revogação inconstitucional, segundo o portal Conexão Tocantins. A unidade continua no cadastro nacional. O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "estadual",
+   "orgao": "Governo do Tocantins",
+   "tipo": "Decreto",
+   "numero": "1559",
+   "data": "2002-08-01",
+   "titulo": "Decreto Estadual nº 1.559, de 1º de agosto de 2002",
+   "ementa": "Institui a Área de Proteção Ambiental (APA) Lago de São Salvador do Tocantins, Paranã e Palmeirópolis.",
+   "descricao": true,
+   "nota": "O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ]
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de São Félix do Tocantins",
+   "tipo": "Decreto",
+   "numero": "34",
+   "data": "2012-07-02",
+   "titulo": "Decreto Municipal nº 34, de 2 de julho de 2012 (São Félix do Tocantins, TO)",
+   "ementa": "Cria o Monumento Natural Canyons e Corredeiras do Rio Sono.",
+   "descricao": true,
+   "nota": "O texto está em PDF, na página da Naturatins com os documentos de criação das unidades.",
+   "link": "https://www.to.gov.br/naturatins/confira-aqui-os-documentos-de-criacao-das-unidades-de-conservacao-no-tocantins/1bzra1b26r7j",
+   "temas": [
+    "uc"
+   ],
+   "id": "saofelixdotocantins--decreto-municipal-34-2012"
+  },
+  {
+   "esfera": "municipal",
+   "orgao": "Prefeitura de Palmas",
+   "tipo": "Decreto",
+   "numero": "2522",
+   "data": "2024-06-07",
+   "titulo": "Decreto Municipal nº 2.522, de 7 de junho de 2024",
+   "ementa": "Cria o Parque Natural Municipal Papagaio Galego, primeira unidade de conservação de Palmas.",
+   "descricao": true,
+   "link": "https://legislativo.palmas.to.gov.br/media/leis/decreto-2.522-2024-06-07-10-6-2024-15-40-0.pdf",
+   "temas": [
+    "uc"
+   ]
   }
  ]
 }
