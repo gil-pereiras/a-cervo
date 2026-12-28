@@ -172,7 +172,7 @@ export const ESTADOS = { AC: "Acre", AL: "Alagoas", AM: "Amazonas", AP: "Amapá"
   PA: "Pará", PB: "Paraíba", PE: "Pernambuco", PI: "Piauí", PR: "Paraná", RJ: "Rio de Janeiro", RN: "Rio Grande do Norte", RO: "Rondônia", RR: "Roraima", RS: "Rio Grande do Sul", SC: "Santa Catarina", SE: "Sergipe", SP: "São Paulo", TO: "Tocantins" };
 export const ESFERAS_UC = ["Federal", "Estadual", "Municipal"];
 export const RISCOS = [["VU", "Vulnerável"], ["EN", "Em perigo"], ["CR", "Criticamente em perigo"], ["CR (PE)", "Possivelmente extinta"], ["EW", "Extinta na natureza"]];
-const COLUNAS_UNIDADE = ["codigo", "nome", "categoria", "ufs", "esfera", "ano", "ato", "norma", "municipios", "plano", "conselho", "orgao", "area", "bioma"];
+const COLUNAS_UNIDADE = ["codigo", "nome", "categoria", "ufs", "esfera", "ano", "ato", "norma", "municipios", "plano", "conselho", "orgao", "area", "bioma", "copia"];
 const COLUNAS_ESPECIE = ["nome", "popular", "grupo", "familia", "ordemBio", "risco", "lista"];
 const comColunas = (linha, colunas) => Object.fromEntries(colunas.map((c, i) => [c, linha[i]]));
 // A busca trata hífen e apóstrofo como espaço: "onca pintada" encontra "onça-pintada".
@@ -181,6 +181,8 @@ const pesquisavel = t => ` ${normalizar(t).replace(/[-'’´/(),]+/g, " ")} `;
 export function paraUnidade(linha, categorias) {
   const u = comColunas(linha, COLUNAS_UNIDADE);
   [u.tipo, u.grupo] = categorias[u.categoria];
+  // Um número é a cópia do ato guardada no cadastro nacional; um texto é o endereço informado pelo órgão gestor.
+  u.link = typeof u.copia === "number" ? `https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/${u.copia}` : u.copia || "";
   u._tudo = pesquisavel(`${u.nome} ${u.tipo} ${u.municipios} ${u.ufs.map(x => ESTADOS[x]).join(" ")} ${u.ato} ${u.bioma} ${u.orgao}`);
   // O nome sem a categoria, para a ordem alfabética não juntar todos os parques.
   u._ordem = normalizar(u.nome).replace(/^(reserva particular do patrimonio natural|area de protecao ambiental|area de relevante interesse ecologico|refugio de vida silvestre|reserva de desenvolvimento sustentavel|estacao ecologica|reserva (biologica|extrativista)|monumento natural|parque|floresta)\s+((nacional|estadual|municipal|natural)\s+)*((d[aeo]s?|e)\s+)?/, "");

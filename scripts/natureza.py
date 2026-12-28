@@ -7,10 +7,15 @@ import csv
 import io
 import json
 import re
+import urllib.error
+import urllib.request
 from collections import defaultdict
+from datetime import date, timedelta
 
-from comum import BRUTOS, CURADORIA, baixar, ler_json, limpar, normalizar
+from comum import AGENTE, BRUTOS, CURADORIA, baixar, em_paralelo, ler_json, limpar, normalizar
 
+CNUC = "https://cnuc-backend.mma.gov.br/api/v1"
+FICHAS_POR_VEZ = 900  # a cada semana, um quarto do cadastro: em um mês, todas as fichas são relidas
 CATALOGO = "https://dados.mma.gov.br/api/3/action/package_show?id="
 LISTAS = {"aquaticos": "aquatic", "flora": "flora", "fungos": "fung", "fauna": "fauna"}  # a ordem importa: a lista de peixes também cita a fauna
 CATEGORIAS_RISCO = ("VU", "EN", "CR", "CR (PE)", "EW")
@@ -44,6 +49,49 @@ def unidades(completo):
     itens = [{c: l[nome] for c, nome in campos.items()} for l in _tabela(recurso["url"], *campos.values())]
     mes = re.search(r"(20\d\d)_(0[1-9]|1[0-2])\b", recurso["name"])
     return sorted(itens, key=lambda i: i["codigo"]), {"referencia": f"{mes[1]}-{mes[2]}" if mes else recurso["created"][:7]}
+
+
+def _tem_copia(documento):
+    """O cadastro guarda uma cópia de muitos atos. Só vale quando é um documento: às vezes, há uma página solta no lugar."""
+    pedido = urllib.request.Request(f"{CNUC}/anexo/atolegal/{documento}", method="HEAD", headers={"User-Agent": AGENTE})
+    try:
+        with urllib.request.urlopen(pedido, timeout=40) as r:
+            return not r.headers.get("Content-Type", "").startswith(("text/", "application/json"))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404):  # é assim que o cadastro responde quando não há arquivo
+            return False
+        raise
+
+
+def ler_ficha(ficha):
+    """Da ficha da unidade ficam só o código do ato de criação e o endereço informado; telefones e e-mails não interessam."""
+    atos = [a for a in ficha.get("atos_legais") or [] if a.get("tipo") == "criacao"]
+    if not atos:
+        return 0, ""
+    ato = next((a for a in atos if limpar(a.get("docleg_link"))), atos[0])
+    link = limpar(ato.get("docleg_link"))
+    return ato["docleg_id"], link if re.match(r"(https?://|www\.)", link, re.I) else ""  # há fichas com o caminho de um arquivo no computador de quem preencheu
+
+
+def unidades_atos(completo):
+    """Onde ler o ato que criou cada unidade, segundo a ficha pública do CNUC: a cópia guardada no cadastro ou o endereço informado pelo órgão gestor."""
+    codigos = {u["uc_cod_cnuc"]: u["uc_id"] for u in json.loads(baixar(f"{CNUC}/ucsToPublic?situation=1", espera=120)) if u.get("uc_cod_cnuc")}
+    lidas = {i["codigo"]: i for i in (ler_json(BRUTOS / "unidades_atos.json") or {}).get("itens", []) if i["codigo"] in codigos}
+    fila = sorted(codigos, key=lambda c: (lidas.get(c, {}).get("lido", ""), c))
+    hoje, falhas = date.today().isoformat(), []
+
+    def ler(codigo):
+        try:
+            documento, link = ler_ficha(json.loads(baixar(f"{CNUC}/uc/{codigos[codigo]}", 2, 60)))
+            return {"codigo": codigo, "copia": documento if documento and _tem_copia(documento) else 0, "link": link, "lido": hoje}
+        except Exception as e:  # uma ficha fora do ar fica para a próxima vez
+            falhas.append(e)
+            return lidas.get(codigo)
+    pedidas = fila if completo else fila[:FICHAS_POR_VEZ]
+    lidas.update({i["codigo"]: i for i in em_paralelo(ler, pedidas, 4) if i})
+    if len(falhas) > len(pedidas) / 2:
+        raise RuntimeError(f"{len(falhas)} de {len(pedidas)} fichas não abriram: {falhas[0]}")
+    return sorted(lidas.values(), key=lambda i: i["codigo"]), {"falhas": len(falhas)}
 
 
 def especies(completo):
@@ -110,6 +158,7 @@ def achar_ato(unidade, indice):
     if not ato:
         return None
     tipo, numero, data = ato
+    seguinte = (date.fromisoformat(data) + timedelta(days=1)).isoformat()
     esfera = normalizar(unidade["esfera"])
     if "TO" in unidade["uf"].split(", ") or esfera == "federal":
         lugar = ""
@@ -118,11 +167,14 @@ def achar_ato(unidade, indice):
     else:
         return None
     melhores = []
-    for n in indice.get((lugar, esfera, tipo, numero), []):
-        nome, mesma_data = semelhanca(unidade["nome"], n["ementa"]), n["data"] == data
-        proxima = abs(int(n["ano"] or 0) - int(data[:4])) <= 1
+    candidatas = indice.get((lugar, esfera, tipo, numero), [])
+    if tipo in ("Lei", "Decreto") and numero:  # há lei que o cadastro chama de decreto, e o contrário: aí, a data precisa ser a mesma
+        candidatas = candidatas + [n for n in indice.get((lugar, esfera, {"Lei": "Decreto", "Decreto": "Lei"}[tipo], numero), []) if n["data"] == data]
+    for n in candidatas:
+        nome, mesma_data = semelhanca(unidade["nome"], n["ementa"]), n["data"] == data or bool(numero) and n.get("publicada") in (data, seguinte)
+        proxima = not n["ano"] or abs(int(n["ano"]) - int(data[:4])) <= 1
         if nome >= 0.5 and (mesma_data or numero and proxima) or mesma_data and numero and (tipo != "Portaria" or CRIA.search(normalizar(n["ementa"]))):
-            melhores.append((mesma_data, nome, n["id"], n))
+            melhores.append((n["data"] == data, nome, n["id"], n))
     return max(melhores, key=lambda x: x[:3])[3] if melhores else None
 
 
@@ -172,6 +224,19 @@ def texto_do_ato(ato):
     return f"{corpo[:1].upper()}{corpo[1:]}, de {m[2]}"
 
 
+# Páginas de busca ou de lista, que não levam ao ato.
+GENERICAS = re.compile(r"/Consulta\.do$|NucleoRPPN/conteudo\.asp$|p=LEGISLA$|/areas-protegidas-estaduais$|transparencia/index\.php\?t=1$", re.I)
+
+
+def onde_ler(ato):
+    """O número da cópia guardada no cadastro ou, sem ela, o endereço informado pelo órgão gestor. Uma página inicial não serve de link."""
+    if not ato:
+        return ""
+    link = ato["link"].split()[0] if ato["link"] else ""
+    link = f"https://{link}" if link.startswith("www.") else link
+    return ato["copia"] or (link if re.match(r"https?://[\w.-]+\.\w+(:\d+)?/[^\s]*[\w=/&-]{4}", link, re.I) and not GENERICAS.search(link) else "")
+
+
 def hectares(texto):
     try:
         return round(float(texto.replace(".", "").replace(",", ".")))
@@ -188,23 +253,28 @@ def montar_unidades(normas, estados, por_id):
     indice = indexar(normas)
     for uf, lista in estados.items():
         indice.update(indexar(lista, uf))
+    criaram = {n["criou"]: n for lista in estados.values() for n in lista if n.get("criou")}  # procuradas uma a uma em criacao.py
+    por_id = {**{n["id"]: n for lista in estados.values() for n in lista}, **por_id}
     certos = ler_json(CURADORIA / "unidades.json")["atos"]
     itens = ler_json(BRUTOS / "unidades.json", {"itens": []})["itens"]
+    atos = {i["codigo"]: i for i in ler_json(BRUTOS / "unidades_atos.json", {"itens": []})["itens"]}
     categorias = sorted({(i["grupo"], i["categoria"]) for i in itens})
     linhas = []
     for i in itens:
-        norma, ato = achar_ato(i, indice) or por_id.get(certos.get(i["codigo"], [""])[0]), texto_do_ato(i["ato"])
+        lido, ato = ler_ato(i["ato"]), texto_do_ato(i["ato"])
+        citado = " ".join((i["uf"].lower(), *lido)) if lido and i["esfera"] == "Estadual" else ""
+        norma = por_id.get(certos.get(i["codigo"], [""])[0]) or achar_ato(i, indice) or criaram.get(citado)
         if norma:
             norma["natureza"] = "u"
-            lido = ler_ato(i["ato"])
-            if norma["data"] != lido[2] or norma["numero"].replace(".", "") != lido[1]:  # o cadastro errou: vale o texto oficial
+            tipo = norma["tipo"].split()[0].removesuffix("-Lei")
+            if norma["data"] and (norma["data"] != lido[2] or norma["numero"].replace(".", "") != lido[1] or tipo in ("Lei", "Decreto") and tipo != lido[0]):  # o cadastro errou: vale o texto oficial
                 ato = norma["titulo"].split(" (")[0]
         ufs = i["uf"].split(", ")
         municipios = [nome_proprio(re.sub(r"\s*\((\w\w)\)$", "", m)) + (f" ({m[-3:-1]})" if len(ufs) > 1 and m.endswith(")") else "")
                       for m in re.findall(r"[^\s,\-][^()]*\(\w\w\)", i["municipios"])]
         linhas.append([i["codigo"], nome_proprio(i["nome"]), categorias.index((i["grupo"], i["categoria"])), ufs, ESFERAS.index(i["esfera"]), int(i["ano"] or 0),
                        ato, norma["id"] if norma else "", ", ".join(municipios), int(i["plano"] == "Sim"), int(i["conselho"] == "Sim"),
-                       nome_proprio(re.sub(r"\s*[-/]\s*[A-Z]{2}$", "", i["orgao"])), hectares(i["area"]), i["bioma"]])
+                       nome_proprio(re.sub(r"\s*[-/]\s*[A-Z]{2}$", "", i["orgao"])), hectares(i["area"]), i["bioma"], "" if norma else onde_ler(atos.get(i["codigo"]))])
     return {"categorias": [[c, g] for g, c in categorias], "itens": linhas}
 
 

@@ -144,26 +144,37 @@ def rio_de_janeiro(lugar, desde):
     return _ambientais(normas), {"lidas": lidas}
 
 
-def pernambuco(lugar, desde):
-    """Uma lista por ano; escolher o ano é enviar o formulário da página. Só leis: a lista de decretos passa de 7 MB por ano."""
-    normas, lidas = [], 0
+def _ano_a_ano(codigo, tipo):
+    """Os anos da lista de um tipo de norma e a função que lê cada um; escolher o ano é enviar o formulário da página."""
+    url = f"https://legis.alepe.pe.gov.br/lista.aspx?tiponorma={codigo}"
+    inicial = _html(url)
+    campos = {m[0]: unescape(m[1]) for m in re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', inicial)}
 
-    def linhas(pagina, tipo):
+    def linhas(pagina):
         return [_norma(c, tipo, re.sub(r"\D", "", n), d[-4:], _dia(d), e, f"https://legis.alepe.pe.gov.br/texto.aspx?id={c}&tipo=")
                 for c, n, d, e in re.findall(r"(?s)nome-norma\"><a href='texto\.aspx\?id=(\d+)[^>]*>[^<]*?n°\s*([\d.]+)[^<]*</a>.*?DOE\s*(\d\d/\d\d/\d{4}).*?</ul>.*?<td[^>]*>(.*?)</td>", pagina)]
-    for codigo, tipo in ((1, "Lei"), (2, "Lei Complementar")):
-        url = f"https://legis.alepe.pe.gov.br/lista.aspx?tiponorma={codigo}"
-        inicial = _html(url)
-        campos = {m[0]: unescape(m[1]) for m in re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', inicial)}
-        anos = re.findall(r'<option[^>]*value="(\d{4})"', inicial)
 
-        def do_ano(ano):
-            corpo = urlencode({**campos, "__EVENTTARGET": "ctl00$conteudo$ddlAno", "ctl00$conteudo$ddlAno": ano}).encode()
-            return linhas(_html(url, corpo=corpo), tipo)
-        achadas = [n for parte in em_paralelo(do_ano, anos[1:2] if desde else anos[1:], 3) for n in parte] + linhas(inicial, tipo)
+    def do_ano(ano):
+        corpo = urlencode({**campos, "__EVENTTARGET": "ctl00$conteudo$ddlAno", "ctl00$conteudo$ddlAno": ano}).encode()
+        return linhas(_html(url, corpo=corpo))
+    return re.findall(r'<option[^>]*value="(\d{4})"', inicial), do_ano, linhas(inicial)
+
+
+def pernambuco(lugar, desde):
+    """Uma lista por ano. Só leis: a lista de decretos passa de 7 MB por ano."""
+    normas, lidas = [], 0
+    for codigo, tipo in ((1, "Lei"), (2, "Lei Complementar")):
+        anos, do_ano, atual = _ano_a_ano(codigo, tipo)
+        achadas = [n for parte in em_paralelo(do_ano, anos[1:2] if desde else anos[1:], 3) for n in parte] + atual
         lidas += len(achadas)
         normas += achadas
     return _ambientais(normas), {"lidas": lidas}
+
+
+def decretos_pernambuco():
+    """Por ano, a função que lê os decretos: só servem para achar os que criaram unidades de conservação."""
+    anos, do_ano, _ = _ano_a_ano(6, "Decreto")
+    return {ano: lambda ano=ano: do_ano(ano) for ano in anos}
 
 
 def bahia(lugar, desde):
@@ -259,31 +270,36 @@ def santa_catarina(lugar, desde):
     return _varrer(pagina, [(parte, f'"{p}"' if " " in p else p) for parte in ("legislativo", "executivo") for p in palavras], None)
 
 
-def parana(lugar, desde):
-    """Busca por palavra na súmula. O portal exige uma sessão, aberta com a página de pesquisa."""
-    base = "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do"
-    navegador = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-    navegador.addheaders = [("User-Agent", AGENTE)]
+PARANA = "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do"
+_parana, _vez_parana = [], threading.Lock()
 
+
+def pesquisar_parana(palavra, ano_inicial, ano_final):
+    """Leis e decretos com a palavra na súmula. O portal exige uma sessão, aberta com a página de pesquisa."""
     def abrir(url, corpo=None):
         for n in range(3):
             try:
-                return navegador.open(url, corpo, timeout=90).read().decode("utf-8", "replace")
+                return _parana[0].open(url, corpo, timeout=90).read().decode("utf-8", "replace")
             except OSError:
                 if n == 2:
                     raise
                 time.sleep(5 * (n + 1))
-    abrir(f"{base}?action=iniciarProcesso&retiraLista=true&site=1")
-    hoje, normas = date.today().year, []
-    for palavra in PALAVRAS:
-        campos = [("pesquisou", ""), ("opcaoAno", 2), ("opcaoNro", 1), ("optTexto", 1), ("texto", palavra), ("anoInicialAto", hoje - 1 if desde else 1947), ("anoFinalAto", hoje),
+    with _vez_parana:
+        if not _parana:
+            _parana.append(urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())))
+            _parana[0].addheaders = [("User-Agent", AGENTE)]
+            abrir(f"{PARANA}?action=iniciarProcesso&retiraLista=true&site=1")
+        campos = [("pesquisou", ""), ("opcaoAno", 2), ("opcaoNro", 1), ("optTexto", 1), ("texto", palavra), ("anoInicialAto", ano_inicial), ("anoFinalAto", ano_final),
                   ("nroInicialAto", ""), ("nroFinalAto", ""), ("tiposAto", 1), ("tiposAto", 3), ("tiposAto", 11), ("site", 1)]  # leis, leis complementares e decretos
-        texto = abrir(f"{base}?action=listar&opt=t&site=1", urlencode(campos, encoding="cp1252").encode())
-        for id_, titulo, ementa in re.findall(r'(?s)<div id="(\d+)_epigrafeAto">(.*?)</div>.*?_descricaoItemAto">(.*?)</div>', texto):
-            t = _titulo(titulo)
-            if t:
-                normas.append(_norma(id_, *t, ementa, f"{base}?action=exibir&codAto={id_}"))
+        texto = abrir(f"{PARANA}?action=listar&opt=t&site=1", urlencode(campos, encoding="cp1252", errors="replace").encode())
         time.sleep(1)
+    return [_norma(id_, *t, ementa, f"{PARANA}?action=exibir&codAto={id_}")
+            for id_, titulo, ementa in re.findall(r'(?s)<div id="(\d+)_epigrafeAto">(.*?)</div>.*?_descricaoItemAto">(.*?)</div>', texto) if (t := _titulo(titulo))]
+
+
+def parana(lugar, desde):
+    hoje = date.today().year
+    normas = [n for palavra in PALAVRAS for n in pesquisar_parana(palavra, hoje - 1 if desde else 1947, hoje)]
     return _ambientais(normas), {"lidas": len(normas)}
 
 

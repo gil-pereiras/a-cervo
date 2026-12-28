@@ -227,6 +227,7 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
     await q.click("#u-filtros summary"); await q.click("#u-limpar"); await tem(total); assert.equal(new URL(q.url()).search, "");
     await q.selectOption("#u-categoria", "Reserva de Fauna"); await q.waitForFunction(t => +document.querySelector("#u-contagem").textContent.replace(/\D/g, "") < t, total);
     const [arq] = await Promise.all([q.waitForEvent("download"), q.click("#u-csv")]); assert.equal(arq.suggestedFilename(), "a-cervo-unidades.csv"); assert.equal(fs.readFileSync(await arq.path(), "utf8").split("\r\n").length, await conta() + 1);
+    await q.goto(base + "?u-uf=AL#unidades"); await q.waitForSelector('#u-lista a[href^="https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/"]'); assert.match(await q.textContent("#u-lista"), /cópia guardada no cadastro nacional/);
     await q.goto(base + "?u-uf=XX&u-norma=nada#unidades"); await q.waitForFunction(() => /Nenhuma/.test(document.querySelector("#u-contagem").textContent)); assert.equal(await q.inputValue("#u-uf"), "");
     await q.click("#voltar-unidades a"); await q.waitForSelector("#v-painel:not([hidden])"); await c.close();
   });

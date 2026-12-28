@@ -64,7 +64,7 @@ ADMINISTRATIVO = re.compile(
     r"calendario d(e|as) reuni|composicao da camara|recondu(z|cao)|mandato d[eo]s? (membros|conselheiros)|"
     r"licenca para (capacitacao|tratar)|plano anual de contratac|desenvolvimento de pessoas|teletrabalho|"
     r"comissao permanente de avaliacao de documentos|comite interno|competencias das diretorias|ajuda de custo|"
-    r"passagens|diarias|estagi(o|arios) |ponto eletronico|boletim de servico|avaliacao de desempenho|uso de veiculos oficiais")
+    r"(?<!sete )passagens|diarias|estagi(o|arios) |ponto eletronico|boletim de servico|avaliacao de desempenho|uso de veiculos oficiais")
 
 CRIA_ORGAO = re.compile(r"\bcria(cao d)?\W*[oa] (instituto (brasileiro d[oe] (meio ambiente|desenvolvimento florestal)|chico mendes)|agencia nacional de aguas)")
 
@@ -795,7 +795,10 @@ def limpar_para(ementa):
 
 def de_fora():
     """Os municípios do Tocantins entram no acervo; os outros estados ficam em arquivos próprios, para uma busca à parte."""
-    grupos = {}
+    grupos, criaram = {}, defaultdict(list)
+    for achado in ler_json(BRUTOS / "estados_atos.json", {"itens": []})["itens"]:
+        for i in achado["normas"]:
+            criaram[achado["lugar"]].append({**i, "procura": achado["procura"]})
     for nome, lugares, esfera in (("municipios", MUNICIPIOS, "municipal"), ("estados", ESTADOS, "estadual")):
         grupos[nome] = []
         for l in ler_json(BRUTOS / f"{nome}.json", {"itens": []})["itens"]:
@@ -803,18 +806,23 @@ def de_fora():
             casa = "Câmara Municipal" if esfera == "municipal" else "Assembleia Legislativa"
             onde = f"{lugar['nome']}, TO" if esfera == "municipal" else lugar["nome"]
             vistas = {}
-            for i in sorted(l["itens"], key=lambda i: i["id"]):
+            # Primeiro a leitura geral, depois as que o cadastro de unidades cita: estas entram mesmo que a ementa não fale de ambiente.
+            for i in sorted(l["itens"], key=lambda i: i["id"]) + (criaram[chave] if nome == "estados" else []):
+                criou = i.get("procura")
                 ementa, data_lida, nota = limpar_para(i["ementa"]) if chave == "pa" else (i["ementa"], "", "")
                 ementa = re.sub(r"^Leis? Sancionadas? n\W*[\d.]+-\d+\W*", "", ementa, flags=re.I)
                 ementa = sem_caixa_alta(ementa).strip(' "“”')
                 if ementa != i["ementa"]:  # estava em maiúsculas: devolve a inicial e o nome do lugar
                     ementa = re.sub(rf"\b(d[aeo]|em) {lugar['nome']}\b", lambda m: f"{m[1].lower()} {lugar['nome']}", ementa, flags=re.I)
                 ementa = ementa[:1].upper() + ementa[1:]
-                if not TIPOS_LOCAIS.match(normalizar(i["tipo"])) or not materia_ambiental(re.sub("Floresta do Araguaia|Nova Floresta", "", ementa, flags=re.I)) or FORA_DO_ASSUNTO.search(normalizar(ementa)) or ato_de_pessoal(ementa):
+                if not criou and (not TIPOS_LOCAIS.match(normalizar(i["tipo"])) or not materia_ambiental(re.sub("Floresta do Araguaia|Nova Floresta", "", ementa, flags=re.I)) or FORA_DO_ASSUNTO.search(normalizar(ementa)) or ato_de_pessoal(ementa)):
                     continue
                 tipo, numero, ano = tipo_de(i["tipo"]), numero_limpo(i["numero"]), i["ano"]
                 data = i["data"] or data_lida
                 data = data if data[:4] == ano else ""
+                publicada = data if chave == "pe" else ""  # o portal de Pernambuco só informa o dia da publicação, que não é o da norma
+                if publicada:
+                    data = criou.split()[-1] if criou else ""
                 nome_tipo = i["tipo"] if tipo == "Outros atos" else tipo
                 if tipo != "Outros atos" and tipo != "Constituição":
                     nome_tipo += {"municipal": " Municipal", "estadual": " Distrital" if chave == "df" else " Estadual"}[esfera]
@@ -823,9 +831,12 @@ def de_fora():
                          i["situacao"] if i["situacao"] in SITUACOES else "revogada" if normalizar(i["situacao"]).startswith("revogad") else "nao_informada",
                          i["link"], lugar.get("fonte", f"{casa} de {lugar['nome']} (SAPL)"), esfera=esfera, ano=ano)
                 classificar(n)
+                n["publicada"] = publicada
+                if criou:
+                    n["temas"], n["criou"] = (["uc"] + [x for x in n["temas"] if x not in ("uc", "outros")])[:3], criou
                 if n["temas"] == ["outros"] and GESTAO_LOCAL.search(normalizar(ementa)):
                     n["temas"] = ["politica"]
-                n["admin"] = n["admin"] or bool(INTERNO_LOCAL.search(normalizar(ementa)))
+                n["admin"] = not criou and (n["admin"] or bool(INTERNO_LOCAL.search(normalizar(ementa))))
                 if n["admin"] and esfera == "estadual":
                     continue
                 if n["situacao"] == "revogada" and "sapl" in lugar:

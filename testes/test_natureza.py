@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import criacao
 import natureza
 from comum import materia_ambiental
 
@@ -38,6 +39,28 @@ class Natureza(unittest.TestCase):
         self.assertEqual(achar("PARQUE NACIONAL DO JAÚ", "Decreto Nº 85.200 de 24/09/1980"), "c")  # um dia de diferença, mas o nome confirma
         self.assertIsNone(achar("RESERVA PARTICULAR DO PATRIMÔNIO NATURAL SOSSEGO", "Portaria 9 de 03/02/2001"))
 
+    def test_escolhe_a_norma_procurada(self):
+        cria = norma("a", "Decreto", "45472", "2010-09-21", "CRIA O MONUMENTO NATURAL ESTADUAL DA SERRA DA MOEDA.")
+        lei = norma("b", "Lei", "1292", "1953-10-12", "Cria, nas terras denominadas Vila Velha e Lagoa Dourada, um parque.")
+        cargos = [norma(i, "Decreto", "21363", "1952-04-29", "Dispõe sobre relotação de cargo.") for i in "cd"]
+        achar = lambda nome, ato, *normas: [n["id"] for n in criacao.escolher({nome}, ato, normas)]
+        self.assertEqual(achar("Monumento Natural Estadual Serra da Moeda", ("Decreto", "45472", "2010-10-21"), cargos[0], cria), ["a"])  # o mês errado não impede
+        self.assertEqual(achar("Parque Estadual de Vila Velha", ("Decreto", "1292", "1953-10-12"), lei), ["b"])
+        self.assertEqual(achar("Estação Ecológica de Bauru", ("Decreto", "21363", "1952-04-29"), *cargos), [])  # duas iguais: não dá para saber
+        self.assertEqual(achar("Estação Ecológica de Bauru", ("Decreto", "21363", "1952-04-29"), cargos[0]), ["c"])
+        self.assertEqual(achar("Estação Ecológica de Bauru", ("Decreto", "21363", "1987-01-01"), cargos[0]), [])
+
+    def test_onde_ler_o_ato(self):
+        ler_ficha = lambda *atos: natureza.ler_ficha({"atos_legais": [{"tipo": t, "docleg_id": i, "docleg_link": l} for t, i, l in atos]})
+        self.assertEqual(ler_ficha(("ampliacao", 1, "x"), ("criacao", 2, None), ("criacao", 3, " https://a.br/b ")), (3, "https://a.br/b"))
+        self.assertEqual(ler_ficha(), (0, ""))
+        self.assertEqual(ler_ficha(("criacao", 4, "file:///C:/ato.pdf")), (4, ""))
+        onde = lambda link, copia=0: natureza.onde_ler({"copia": copia, "link": link})
+        self.assertEqual(onde("https://www.sema.ce.gov.br/decreto.pdf", 77), 77)
+        self.assertEqual(onde("www.sema.ce.gov.br/decreto.pdf"), "https://www.sema.ce.gov.br/decreto.pdf")
+        for ruim in ("", "http://www.inea.rj.gov.br/NucleoRPPN/conteudo.asp", "www.ilheus.ba.gov.br", "http://www.siam.mg.gov.br/sla/action/Consulta.do", "javascript:alert(1)//abcd", "Diário Oficial de 1998"):
+            self.assertEqual(onde(ruim), "", ruim)
+
     def test_monumento_natural_e_materia_ambiental(self):
         self.assertTrue(materia_ambiental("Cria, na área que especifica, o Monumento Natural das Árvores Fossilizadas do Estado do Tocantins."))
 
@@ -50,8 +73,11 @@ class Natureza(unittest.TestCase):
         federais = [u for u in dados["itens"] if u[4] == 0]
         self.assertGreater(sum(bool(u[7]) for u in federais), 0.8 * len(federais))
         self.assertGreaterEqual(sum(bool(u[7]) for u in dados["itens"] if "TO" in u[3]), 35)  # todas as do Tocantins em dezembro de 2026
+        estaduais = [u for u in dados["itens"] if u[4] == 1]
+        self.assertGreater(sum(bool(u[7] or u[14]) for u in estaduais), 0.7 * len(estaduais))
         for u in dados["itens"]:
             self.assertTrue(u[1] and u[6] and u[8] and u[13] and 0 <= u[2] < len(dados["categorias"]) and 1900 < u[5] < 2100, u)
+            self.assertTrue(u[14] == "" or not u[7] and (isinstance(u[14], int) or u[14].startswith(("https://", "http://"))), u)
             if u[7] and u[7] in normas:
                 self.assertIn("u", normas[u[7]][14], u)
 

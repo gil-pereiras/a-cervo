@@ -70,6 +70,11 @@ A coleta lê devagar, porque os sistemas limitam as consultas. Toda semana, os p
 
 Vêm dos dados abertos do Ministério do Meio Ambiente, com licença Creative Commons Atribuição, e ficam nas páginas `#unidades` e `#especies`. Não entram na contagem das normas. Cada unidade é ligada ao ato que a criou pelo número, pela data e pelo nome; os decretos sem número que criaram unidades federais são trazidos do Senado só por causa dela. Quando o cadastro traz o ato errado, a correção fica em `dados/curadoria/unidades.json`.
 
+O ato que não está no acervo é procurado em dois lugares:
+
+- `estados_atos` (em `scripts/criacao.py`) pergunta pelo número da lei ou do decreto aos portais de Alagoas, Distrito Federal, Minas Gerais, Paraná, Pernambuco e São Paulo. O que é achado entra na busca de outros estados.
+- `unidades_atos` (em `scripts/natureza.py`) lê a ficha pública de cada unidade no cadastro e guarda onde está a cópia do ato ou o endereço informado pelo órgão gestor. A cada semana são relidas 900 fichas.
+
 As listas de espécies só trazem nomes científicos. Os nomes populares e a portaria de cada lista estão em `dados/curadoria/especies.json`. Quando sai uma lista nova, a execução em **Actions** avisa que falta conferir a portaria.
 
 ## O que continua manual

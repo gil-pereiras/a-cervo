@@ -19,6 +19,7 @@ import traceback
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import unquote
 
+import criacao
 import locais
 import natureza
 from comum import (BRUTOS, RAIZ, SEMPRE, baixar, data_por_extenso, em_paralelo, gravar_json, ler_json,
@@ -568,7 +569,7 @@ FONTES = {"mma": mma, "senado": senado, "conama": conama, "cnrh": cnrh, "ana": a
           "anvisa": anvisa, "tocantins": tocantins, "semarh": semarh, "naturatins": naturatins, "projetos_camara": projetos_camara, "projetos_senado": projetos_senado,
           "projetos_tocantins": projetos_tocantins, "projetos_palmas": projetos_palmas,
           "municipios": locais.municipios, "estados": locais.estados,
-          "unidades": natureza.unidades, "especies": natureza.especies}
+          "unidades": natureza.unidades, "unidades_atos": natureza.unidades_atos, "estados_atos": criacao.estados_atos, "especies": natureza.especies}
 # No fim de cada legislatura, muitos projetos são arquivados de uma vez: a queda é esperada.
 QUEDA_ACEITA = {"projetos_camara": 0.1, "projetos_senado": 0.1, "projetos_tocantins": 0, "projetos_palmas": 0}
 

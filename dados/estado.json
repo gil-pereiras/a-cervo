@@ -123,5 +123,19 @@
   "sucesso": "2026-12-28T19:45:59Z",
   "total": 5034,
   "erro": null
+ },
+ "unidades_atos": {
+  "tentativa": "2026-12-28T20:55:04Z",
+  "sucesso": "2026-12-28T20:55:04Z",
+  "total": 3663,
+  "erro": null,
+  "falhas": 0
+ },
+ "estados_atos": {
+  "tentativa": "2026-12-28T21:19:36Z",
+  "sucesso": "2026-12-28T21:19:36Z",
+  "total": 111,
+  "erro": null,
+  "falhas": 0
  }
 }
