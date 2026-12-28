@@ -208,4 +208,4 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(640px,calc(100vw - 24p
 #ajuda #ajuda-voltar{border-color:var(--areia)}#ajuda #ajuda-sair{text-decoration:underline;text-underline-offset:.18em;margin-left:auto}
 /* Municípios e outros estados. */
 select:disabled{opacity:.55}#lugar,#e-aviso{display:grid;gap:8px}.fora{margin-top:14px;width:fit-content;max-width:100%;padding:10px 16px;border-radius:8px;background:var(--creme);color:var(--cafe)}.fora a{color:inherit;font-weight:700}@media(min-width:761px){.fora{white-space:nowrap;font-size:clamp(.875rem,1.85vw,1rem)}}
-#filtros-estados{margin-bottom:22px}#e-limpar,#p-limpar{align-self:end;justify-self:start;padding-block:7.5px}.lugares{list-style:none;padding:0;margin:10px 0 0}.lugares li{padding:5px 0}.lugares span{color:var(--oliva)}.colunado{columns:2;column-gap:28px}
+#filtros-estados{margin-bottom:22px}#e-limpar,#p-limpar{align-self:end;justify-self:start;padding-block:7.5px}.lugares{list-style:none;padding:0;margin:10px 0 0}.lugares li{padding:6px 0;break-inside:avoid}.lugares span{display:block;color:var(--oliva);font-size:.82rem;line-height:1.35}.colunado{columns:2;column-gap:28px}

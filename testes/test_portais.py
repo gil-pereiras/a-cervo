@@ -24,6 +24,18 @@ class Portais(unittest.TestCase):
     def test_titulo_abreviado(self):
         self.assertEqual(portais._titulo("Lei Ord. nº 10.142, de 19/12/2016"), ("Lei Ordinária", "10142", "2016", "2016-12-19"))
 
+    def test_acento_em_codigo_maiusculo(self):
+        self.assertEqual(portais.limpar("SANEAMENTO B&AACUTE;SICO &amp; A&CCEDIL;&ATILDE;O"), "SANEAMENTO BÁSICO & AÇÃO")
+
+    def test_bahia_para_no_limite_e_nao_faz_a_busca_ampla(self):
+        pedidos = []
+        item = '<b class="clearfix"><a href="/documentos/lei-1">LEI Nº 14.034 DE 20 DE DEZEMBRO DE 2018</a></b></a>Altera a Política Estadual de Meio Ambiente</span><td>Leis Ordinárias</td>'
+        self.assertEqual([n["numero"] for n in ler("bahia", lambda url: pedidos.append(url) or item)], ["14034"])
+        self.assertFalse([u for u in pedidos if "parque+estadual" in u])
+        relogio = iter([0, *[31 * 60] * 99])
+        with mock.patch.object(portais.time, "monotonic", lambda: next(relogio)), self.assertRaisesRegex(RuntimeError, "30 minutos"):
+            ler("bahia", item)
+
     def test_tabela_da_prefeitura(self):
         linha = "<tr><td>{}</td><td>11/06/2026</td><td>ADM</td><td>{}</td><td>{}</td></tr>"
         pagina = '<div id="tabelaExportLegislacao"><table>' + linha.format("971/2026", "Lei Municipal", "Institui a Política Municipal de Meio Ambiente") + linha.format("5/2026", "Portaria", "Licença ambiental") + linha.format("7/2026", "Lei Municipal", "Denomina rua") + "</table></div>"

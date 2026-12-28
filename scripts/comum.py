@@ -47,10 +47,16 @@ def em_paralelo(funcao, itens, trabalhadores=5):
         return list(grupo.map(funcao, itens))
 
 
+def _acento(m):
+    """Há portais que passam a ementa toda para maiúsculas, com os códigos juntos: "B&AACUTE;SICO"."""
+    certo = f"&{m[1][0]}{m[1][1:].lower()};"
+    return certo if html.unescape(certo) != certo else m[0].lower()
+
+
 def limpar(texto):
     """Remove marcação HTML e espaços repetidos."""
     texto = re.sub(r"<(script|style)\b.*?</\1>", " ", texto or "", flags=re.S | re.I)
-    texto = html.unescape(re.sub(r"<[^>]+>", " ", texto)).replace("\xa0", " ")
+    texto = html.unescape(re.sub(r"&([A-Z]{3,7});", _acento, re.sub(r"<[^>]+>", " ", texto))).replace("\xa0", " ")
     texto = " ".join(texto.split())
     return re.sub(r"\s+([,.;:)])", r"\1", texto).strip()
 
@@ -113,7 +119,10 @@ CPF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
 def gravar_json(caminho, dados, compacto=False):
     Path(caminho).parent.mkdir(parents=True, exist_ok=True)
     opcoes = {"separators": (",", ":")} if compacto else {"indent": 1}
-    Path(caminho).write_text(CPF.sub("[CPF oculto]", json.dumps(dados, ensure_ascii=False, **opcoes)) + "\n", encoding="utf-8")
+    # Grava ao lado e só depois troca: se a coleta for interrompida no meio, o arquivo antigo continua inteiro.
+    novo = Path(f"{caminho}.novo")
+    novo.write_text(CPF.sub("[CPF oculto]", json.dumps(dados, ensure_ascii=False, **opcoes)) + "\n", encoding="utf-8")
+    novo.replace(caminho)
 
 
 # Palavras que indicam matéria ambiental em ementas de fontes gerais

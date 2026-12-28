@@ -170,9 +170,14 @@ def bahia(lugar, desde):
     # O servidor só aceita uma cifra que o Python deixa de fora por padrão. O certificado continua sendo conferido.
     base, contexto = "https://www.legislabahia.ba.gov.br", ssl.create_default_context()
     contexto.set_ciphers("ECDHE+AESGCM:AES256-GCM-SHA384")
+    # "parque estadual" e "abastecimento de água" trariam milhares de normas de outros assuntos, em mais de cem páginas.
+    curtas = {"parque estadual": "parque", "abastecimento de água": "abastecimento"}
+    limite = time.monotonic() + 30 * 60  # um portal instável não pode segurar a atualização inteira
 
     def pagina(palavra, p):
-        texto = _calma("bahia", f"{base}/documentos?{urlencode({'ementa': palavra, 'page': p - 1})}", 1.5, tentativas=12, contexto=contexto)  # o servidor falha em boa parte dos pedidos
+        if time.monotonic() > limite:
+            raise RuntimeError("a leitura passou de 30 minutos")
+        texto = _calma("bahia", f"{base}/documentos?{urlencode({'ementa': palavra, 'page': p - 1})}", 1.5, 40, tentativas=8, contexto=contexto)  # o servidor falha em boa parte dos pedidos
         normas = []
         for caminho, titulo, ementa, categoria in re.findall(r'(?s)<b class="clearfix"><a href="(/documentos/[^"]+)"[^>]*>(.*?)</a></b></a>(.*?)</span>.*?<td[^>]*>(.*?)</td>', texto):
             t = _titulo(titulo)
@@ -180,7 +185,7 @@ def bahia(lugar, desde):
                 normas.append(_norma(caminho.rsplit("/", 1)[1], *t, ementa, base + caminho))
         total = re.search(r"\d+ - \d+ de (\d+)", texto)
         return normas, -(-int(total[1]) // 20) if total else 1
-    return _varrer(pagina, PALAVRAS, desde, 1)  # com dois pedidos ao mesmo tempo, o servidor responde com erro
+    return _varrer(pagina, [curtas.get(p, p) for p in PALAVRAS], desde, 1)  # com dois pedidos ao mesmo tempo, o servidor responde com erro
 
 
 def rondonia(lugar, desde):
