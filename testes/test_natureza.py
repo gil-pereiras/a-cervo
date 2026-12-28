@@ -50,6 +50,42 @@ class Natureza(unittest.TestCase):
         self.assertEqual(achar("Estação Ecológica de Bauru", ("Decreto", "21363", "1952-04-29"), cargos[0]), ["c"])
         self.assertEqual(achar("Estação Ecológica de Bauru", ("Decreto", "21363", "1987-01-01"), cargos[0]), [])
 
+    def test_escolhe_o_ato_municipal(self):
+        def achar(nome, ato, *normas):
+            return criacao.escolher_municipal(nome, ato, [dict(zip(("numero", "data", "ementa", "link"), n)) for n in normas])
+        cria, exonera = ("208A", "2019-12-12", "CRIA O PARQUE NATURAL MUNICIPAL DO CÓRREGO MIMOSO", "a"), ("208", "2019-09-16", "NOMEIA SERVIDOR PÚBLICO", "b")
+        ato = ("Decreto", "208", "2019-12-12")
+        self.assertEqual(achar("PARQUE NATURAL MUNICIPAL DO CÓRREGO MIMOSO", ato, exonera, cria), "a")
+        self.assertEqual(achar("PARQUE NATURAL MUNICIPAL DO CÓRREGO MIMOSO", ato, exonera), "")
+        self.assertEqual(achar("PARQUE NATURAL MUNICIPAL DO CÓRREGO MIMOSO", ("Decreto", "208", "2019-11-12"), cria), "a")  # o mês errado não impede se o nome confirma
+        self.assertEqual(achar("PARQUE DAS ORQUÍDEAS", ("Decreto", "208", "2019-11-12"), cria), "")
+        self.assertEqual(achar("PARQUE NATURAL MUNICIPAL DO CÓRREGO MIMOSO", ("Decreto", "208", "2018-12-12"), cria), "")
+        self.assertEqual(achar("PARQUE DAS ORQUÍDEAS", ato, cria, (*cria[:3], "c")), "")  # duas iguais: não dá para saber
+        self.assertEqual(achar("PARQUE DAS ORQUÍDEAS", ato, ("208", "2019-12-12", "Institui a semana da criança", "d")), "")
+        self.assertEqual(criacao.apelidos("PETROLINA DE GOIÁS", "go"), ["petrolinadegoias", "petrolina"])
+        self.assertEqual(criacao.apelidos("SÃO JOSÉ DO VALE DO RIO PRETO", "rj"), ["saojosedovaledoriopreto"])
+
+    def test_portal_ausente_ou_fechado(self):
+        original, pedidos = criacao.baixar, []
+        def falso(url, *_, **__):
+            pedidos.append(url)
+            if "ausente" in url:
+                raise RuntimeError(f"{url}: <urlopen error [Errno -2] Name or service not known>")
+            if "fora" in url:
+                raise RuntimeError(f"{url}: timed out")
+            if "sem-regras" in url:
+                raise RuntimeError(f"{url}: HTTP Error 404: Not Found")
+            return b"User-agent: *\nDisallow: /api/" if "fechado" in url else b"User-agent: *\nDisallow: /admin/"
+        criacao.baixar = falso
+        try:
+            self.assertEqual([criacao._aceita(f"https://{x}.br") for x in ("ausente", "fechado", "sem-regras", "aberto")], [False, False, True, True])
+            for _ in range(2):  # a falha é lembrada: o portal não é procurado duas vezes
+                self.assertRaises(RuntimeError, criacao._aceita, "https://fora.br")
+            self.assertEqual(sum("fora" in p for p in pedidos), 1)
+        finally:
+            criacao.baixar = original
+            criacao._aberto.cache_clear()
+
     def test_onde_ler_o_ato(self):
         ler_ficha = lambda *atos: natureza.ler_ficha({"atos_legais": [{"tipo": t, "docleg_id": i, "docleg_link": l} for t, i, l in atos]})
         self.assertEqual(ler_ficha(("ampliacao", 1, "x"), ("criacao", 2, None), ("criacao", 3, " https://a.br/b ")), (3, "https://a.br/b"))
@@ -70,6 +106,11 @@ class Natureza(unittest.TestCase):
         self.assertGreater(len(dados["itens"]), 3400)
         self.assertEqual(resumo["natureza"]["unidades"], len(dados["itens"]))
         self.assertEqual(len({u[0] for u in dados["itens"]}), len(dados["itens"]))
+        oficiais = [u for u in dados["itens"] if str(u[14]).startswith("=")]
+        self.assertGreaterEqual(len(oficiais), 40)
+        for u in oficiais:
+            self.assertRegex(u[14], r"^=https?://[^/ ]+\.br/\S+$")
+            self.assertEqual((u[4], u[7]), (2, ""), u[1])
         federais = [u for u in dados["itens"] if u[4] == 0]
         self.assertGreater(sum(bool(u[7]) for u in federais), 0.8 * len(federais))
         self.assertGreaterEqual(sum(bool(u[7]) for u in dados["itens"] if "TO" in u[3]), 35)  # todas as do Tocantins em dezembro de 2026
@@ -77,7 +118,7 @@ class Natureza(unittest.TestCase):
         self.assertGreater(sum(bool(u[7] or u[14]) for u in estaduais), 0.7 * len(estaduais))
         for u in dados["itens"]:
             self.assertTrue(u[1] and u[6] and u[8] and u[13] and 0 <= u[2] < len(dados["categorias"]) and 1900 < u[5] < 2100, u)
-            self.assertTrue(u[14] == "" or not u[7] and (isinstance(u[14], int) or u[14].startswith(("https://", "http://"))), u)
+            self.assertTrue(u[14] == "" or not u[7] and (isinstance(u[14], int) or u[14].removeprefix("=").startswith(("https://", "http://"))), u)
             if u[7] and u[7] in normas:
                 self.assertIn("u", normas[u[7]][14], u)
 

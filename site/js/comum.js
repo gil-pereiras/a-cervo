@@ -181,8 +181,9 @@ const pesquisavel = t => ` ${normalizar(t).replace(/[-'’´/(),]+/g, " ")} `;
 export function paraUnidade(linha, categorias) {
   const u = comColunas(linha, COLUNAS_UNIDADE);
   [u.tipo, u.grupo] = categorias[u.categoria];
-  // Um número é a cópia do ato guardada no cadastro nacional; um texto é o endereço informado pelo órgão gestor.
-  u.link = typeof u.copia === "number" ? `https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/${u.copia}` : u.copia || "";
+  // Um número é a cópia do ato guardada no cadastro nacional; um texto é o endereço informado pelo órgão gestor ou, com "=" na frente, o do portal oficial da cidade.
+  u.link = typeof u.copia === "number" ? `https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/${u.copia}` : (u.copia || "").replace(/^=/, "");
+  u.origem = !u.link ? "" : typeof u.copia === "number" ? "cópia guardada no cadastro nacional" : u.copia[0] === "=" ? "portal oficial do município" : "endereço informado no cadastro nacional";
   u._tudo = pesquisavel(`${u.nome} ${u.tipo} ${u.municipios} ${u.ufs.map(x => ESTADOS[x]).join(" ")} ${u.ato} ${u.bioma} ${u.orgao}`);
   // O nome sem a categoria, para a ordem alfabética não juntar todos os parques.
   u._ordem = normalizar(u.nome).replace(/^(reserva particular do patrimonio natural|area de protecao ambiental|area de relevante interesse ecologico|refugio de vida silvestre|reserva de desenvolvimento sustentavel|estacao ecologica|reserva (biologica|extrativista)|monumento natural|parque|floresta)\s+((nacional|estadual|municipal|natural)\s+)*((d[aeo]s?|e)\s+)?/, "");

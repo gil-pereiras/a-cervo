@@ -1,5 +1,5 @@
 {
- "sobre": "Unidades que a ligação automática não resolve: o cadastro nacional traz o ato de criação com número ou data errada, ou o nome é comum demais. Código no CNUC, a norma certa e o nome, só para leitura. Conferido em dezembro de 2026.",
+ "sobre": "Unidades que a ligação automática não resolve: o cadastro nacional traz o ato de criação com número ou data errada, ou o nome é comum demais. Código no CNUC, a norma certa e o nome, só para leitura. Conferido em dezembro de 2026. Em \"enderecos\", a página oficial com o ato de unidades municipais, conferida uma a uma.",
  "atos": {
   "0000.00.0010": ["decreto-87561-1982", "ÁREA DE PROTEÇÃO AMBIENTAL DA REGIÃO SERRANA DE PETRÓPOLIS"],
   "0000.00.0068": ["decreto-86061-1981", "ESTAÇÃO ECOLÓGICA RIO ACRE"],
@@ -9,5 +9,32 @@
   "0000.00.3077": ["icmbio-portaria-108-2012", "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL CENTRO DE PESQUISA ESPELIOLÓGICO - AURORA NATURA"],
   "0000.00.5550": ["icmbio-portaria-585-2024", "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL SERRA"],
   "0000.35.1720": ["sp--lei-estadual-5598-1987", "ÁREA DE PROTEÇÃO AMBIENTAL VÁRZEA DO RIO TIETÊ"]
+ },
+ "enderecos": {
+  "0110.23.2873": "https://sapl.aracati.ce.leg.br/norma/751",
+  "0410.26.2060": "https://sapl.caruaru.pe.leg.br/norma/6788",
+  "0040.12.3217": "https://portalcgm.riobranco.ac.gov.br/lai/wp-content/uploads/2012/05/DECRETO-N%C2%BA-500-2005-Cria-a-APARIS.pdf",
+  "0130.32.2600": "https://cariacica.legislacaocompilada.com.br/Arquivo/Documents/legislacao/html/D312007.html",
+  "0350.33.1871": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.588%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20Rio%20D%27Ouro.pdf",
+  "0350.33.1872": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.591%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20Guand%C3%BA-A%C3%A7u.pdf",
+  "0350.33.1873": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.593%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20Retiro.pdf",
+  "0350.33.1875": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.594%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20Morro%20Agudo.pdf",
+  "0350.33.1876": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.586%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20Tinguazinho.pdf",
+  "0350.33.1878": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.592%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20Jaceruba.pdf",
+  "0350.33.1879": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2000-2009/Lei%20n%C2%B0%203.587%20de%2007.07.2004%20-%20Disp%C3%B5e%20sobre%20a%20cria%C3%A7%C3%A3o%20da%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental%20de%20Tingu%C3%A1.pdf",
+  "0350.33.2749": "https://pgm.novaiguacu.rj.gov.br/Documentos/LeisOrdinarias/Leis-Ordinarias-2010-2019/Lei%20n%C2%B0%204.172,%20de%2004.05.2012%20-%20Cria%20a%20%C3%81rea%20de%20Prote%C3%A7%C3%A3o%20Ambiental..pdf",
+  "0455.33.1764": "https://aplicnt.camara.rj.gov.br/APL/Legislativos/contlei.nsf/1e3f11b4dc9faaaf03257960006a1e48/9af19ddc4f3f5249032576ac00733917?OpenDocument",
+  "0455.33.1766": "https://mail.camara.rj.gov.br/APL/Legislativos/contlei.nsf/b24a2da5a077847c032564f4005d4bf2/c8c22e1a6054f88b032576ac00733918?OpenDocument",
+  "0455.33.1769": "https://mail.camara.rj.gov.br/APL/Legislativos/contlei.nsf/e9589b9aabd9cac8032564fe0065abb4/f1fa357f67c4772a032576ac007335ac?OpenDocument",
+  "0455.33.1777": "https://e.camara.rj.gov.br/Arquivo/Documents/legislacao/html/L12081988.html",
+  "0455.33.1782": "https://e.camara.rj.gov.br/legislacao/norma.aspx?id=4356",
+  "0455.33.1789": "https://e.camara.rj.gov.br/Arquivo/Documents/legislacao/html/L611978.html",
+  "0455.33.1793": "https://mail.camara.rj.gov.br/APL/Legislativos/contlei.nsf/d38566aa34930b4d03257960005fdc91/dd35f2a978ea32d2032576ac0073895b?OpenDocument",
+  "0455.33.1824": "https://mail.camara.rj.gov.br/APL/Legislativos/contlei.nsf/d38566aa34930b4d03257960005fdc91/c80d915a8194b009032576ac0073362c?OpenDocument",
+  "0455.33.1826": "https://e.camara.rj.gov.br/Arquivo/Documents/legislacao/html/L36932003.html",
+  "1480.52.3787": "https://novaaurora.go.gov.br/decreto-no-051-2018-cria-area-de-protecao-ambiental-do-corrego-capao-grande/",
+  "4990.35.2587": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Leis/2010/LE_2010_00008195.pdf",
+  "4990.35.2727": "https://servicos.sjc.sp.gov.br/Legislacao/Arquivos/Leis/2012/LE_2012_00008756.pdf",
+  "5030.35.1959": "https://legislacao.prefeitura.sp.gov.br/lei-13136-de-9-de-junho-de-2001"
  }
 }

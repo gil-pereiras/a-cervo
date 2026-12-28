@@ -255,9 +255,11 @@ def montar_unidades(normas, estados, por_id):
         indice.update(indexar(lista, uf))
     criaram = {n["criou"]: n for lista in estados.values() for n in lista if n.get("criou")}  # procuradas uma a uma em criacao.py
     por_id = {**{n["id"]: n for lista in estados.values() for n in lista}, **por_id}
-    certos = ler_json(CURADORIA / "unidades.json")["atos"]
+    curadoria = ler_json(CURADORIA / "unidades.json")
+    certos = curadoria["atos"]
     itens = ler_json(BRUTOS / "unidades.json", {"itens": []})["itens"]
     atos = {i["codigo"]: i for i in ler_json(BRUTOS / "unidades_atos.json", {"itens": []})["itens"]}
+    portais = {**{i["codigo"]: i["link"] for i in ler_json(BRUTOS / "municipios_atos.json", {"itens": []})["itens"] if i["link"]}, **curadoria["enderecos"]}
     categorias = sorted({(i["grupo"], i["categoria"]) for i in itens})
     linhas = []
     for i in itens:
@@ -274,7 +276,7 @@ def montar_unidades(normas, estados, por_id):
                       for m in re.findall(r"[^\s,\-][^()]*\(\w\w\)", i["municipios"])]
         linhas.append([i["codigo"], nome_proprio(i["nome"]), categorias.index((i["grupo"], i["categoria"])), ufs, ESFERAS.index(i["esfera"]), int(i["ano"] or 0),
                        ato, norma["id"] if norma else "", ", ".join(municipios), int(i["plano"] == "Sim"), int(i["conselho"] == "Sim"),
-                       nome_proprio(re.sub(r"\s*[-/]\s*[A-Z]{2}$", "", i["orgao"])), hectares(i["area"]), i["bioma"], "" if norma else onde_ler(atos.get(i["codigo"]))])
+                       nome_proprio(re.sub(r"\s*[-/]\s*[A-Z]{2}$", "", i["orgao"])), hectares(i["area"]), i["bioma"], "" if norma else onde_ler(atos.get(i["codigo"])) or (f"={portais[i['codigo']]}" if i["codigo"] in portais else "")])  # com "=", o endereço é de um portal oficial
     return {"categorias": [[c, g] for g, c in categorias], "itens": linhas}
 
 

@@ -105,6 +105,9 @@ test("unidades de conservação e espécies: busca sem acento nem hífen, filtro
   const u = [["1", "Parque Estadual do Cantão", 0, ["TO"], 1, 1998, "Lei nº 996, de 14/07/1998", "to-lei-996-1998", "Caseara, Pium", 1, 1, "Naturatins", 90000, "Amazônia"],
     ["2", "Área de Proteção Ambiental Serra da Tabatinga", 1, ["MA", "TO"], 0, 1990, "Decreto nº 99.278, de 06/06/1990", "", "Ponte Alta (TO)", 0, 0, "ICMBio", 60000, "Cerrado", 38891],
     ["3", "Parque Nacional do Abismo", 0, ["GO"], 0, 1990, "Decreto s/nº, de 05/06/1990", "", "Goiás", 0, 0, "ICMBio", 99000, "Cerrado", "http://a.br/ato.pdf"]].map(l => paraUnidade(l, cat));
+  const oficial = paraUnidade(["4", "Parque Municipal", 0, ["GO"], 2, 2021, "Decreto nº 63", "", "Davinópolis", 0, 0, "", 1, "Cerrado", "=https://a.go.gov.br/1"], cat);
+  assert.deepEqual([oficial.link, oficial.origem], ["https://a.go.gov.br/1", "portal oficial do município"]);
+  assert.deepEqual(u.map(x => x.origem), ["", "cópia guardada no cadastro nacional", "endereço informado no cadastro nacional"]);
   assert.deepEqual(u.map(x => x.link), ["", "https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/38891", "http://a.br/ato.pdf"]);
   const ids = f => filtrarUnidades(u, f).map(x => x.codigo);
   assert.deepEqual(ids({}), ["1", "3", "2"]);
