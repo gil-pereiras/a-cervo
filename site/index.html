@@ -71,6 +71,7 @@
       <section aria-labelledby="h-sit"><h2 id="h-sit"></h2><div id="g-situacao"></div></section>
       <section aria-labelledby="h-esf"><h2 id="h-esf">Por esfera de governo</h2><div id="g-esfera" class="esferas"></div><p class="fora">Procura uma norma de outro estado? <a href="#estados">Busque em outros estados</a>, numa página à parte.</p></section>
       <section aria-labelledby="h-proj" class="chamada"><h2 id="h-proj">Projetos de lei em discussão</h2><p id="t-proj"></p><p class="acoes"><a class="botao" href="#projetos">Ver projetos e participar</a></p></section>
+      <section aria-labelledby="h-nat"><h2 id="h-nat">Áreas protegidas e espécies ameaçadas</h2><div id="g-natureza" class="esferas pares"></div></section>
       <div class="duas">
         <section aria-labelledby="h-tipo"><h2 id="h-tipo">Por tipo de norma</h2><div id="g-tipo"></div></section>
         <section aria-labelledby="h-orgao"><h2 id="h-orgao">Por órgão</h2><div id="g-orgao"></div></section>
@@ -139,6 +140,65 @@
     <div id="e-aviso" class="quadro" hidden></div>
     <ol id="lista-estados" class="lista"></ol>
     <div class="acoes"><button type="button" id="mais-estados" hidden>Mostrar mais 20</button><button type="button" id="csv-estados" class="leve" hidden>Baixar resultado em planilha (CSV)</button></div>
+  </section>
+
+  <section id="v-unidades" class="faixa" hidden>
+    <p id="voltar-unidades"></p>
+    <h1 id="t-unidades" tabindex="-1">Unidades de conservação</h1>
+    <p class="intro">Parques, reservas e outras áreas protegidas do cadastro nacional, com o ato que criou cada uma. Elas não são normas e não entram na contagem do acervo.</p>
+    <ul class="chaves" aria-label="Atalhos"><li><a href="?u-uf=TO#unidades">Só as do Tocantins</a></li></ul>
+    <form id="u-form" class="filtros" role="search">
+      <div class="campo-busca"><label for="u-q">Nome da unidade, município ou número do ato</label>
+        <div class="campo"><input id="u-q" type="search" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></div></div>
+      <details id="u-filtros"><summary>Filtros <span id="u-ativos"></span></summary>
+      <div class="grade">
+        <div><label for="u-uf">Estado</label><select id="u-uf"></select></div>
+        <div><label for="u-categoria">Categoria</label><select id="u-categoria"></select></div>
+        <div><label for="u-grupo">Grupo</label><select id="u-grupo"></select></div>
+        <div><label for="u-bioma">Bioma</label><select id="u-bioma"></select></div>
+        <div><label for="u-esfera">Esfera</label><select id="u-esfera"></select></div>
+        <button type="button" id="u-limpar" class="leve limpar">Limpar tudo</button>
+      </div>
+      </details>
+      <p id="u-norma" hidden></p>
+    </form>
+    <details class="explica"><summary>O que é cada categoria</summary>
+      <p>As categorias vêm da <a href="#norma-lei-9985-2000">Lei nº 9.985/2000</a>, que criou o Sistema Nacional de Unidades de Conservação (SNUC).</p>
+      <h2>Proteção integral</h2><p>O objetivo é preservar a natureza. Os recursos só podem ser usados de forma indireta, salvo os casos previstos na lei.</p>
+      <dl><dt>Estação Ecológica</dt><dd>Preserva a natureza e serve à pesquisa científica. Visita, só com objetivo educacional.</dd><dt>Reserva Biológica</dt><dd>Preserva toda a vida e o ambiente, sem interferência humana direta. Visita, só com objetivo educacional.</dd><dt>Parque</dt><dd>Protege ecossistemas de grande relevância e beleza. Aceita pesquisa, educação ambiental e turismo ecológico.</dd><dt>Monumento Natural</dt><dd>Protege sítios naturais raros, singulares ou de grande beleza.</dd><dt>Refúgio de Vida Silvestre</dt><dd>Protege ambientes onde a flora local e a fauna residente ou migratória vivem ou se reproduzem.</dd></dl>
+      <h2>Uso sustentável</h2><p>O objetivo é conciliar a conservação com o uso de parte dos recursos naturais.</p>
+      <dl><dt>Área de Proteção Ambiental (APA)</dt><dd>Área em geral extensa, com alguma ocupação humana, em que o uso da terra é ordenado.</dd><dt>Área de Relevante Interesse Ecológico</dt><dd>Área em geral pequena, com pouca ou nenhuma ocupação e características naturais extraordinárias ou espécies raras.</dd><dt>Floresta</dt><dd>Área com cobertura de espécies na maioria nativas, para uso múltiplo sustentável e pesquisa.</dd><dt>Reserva Extrativista</dt><dd>Protege os meios de vida e a cultura de populações extrativistas tradicionais.</dd><dt>Reserva de Fauna</dt><dd>Área com animais nativos, para estudos sobre o manejo econômico sustentável.</dd><dt>Reserva de Desenvolvimento Sustentável</dt><dd>Abriga populações tradicionais cujo modo de usar os recursos foi desenvolvido por gerações.</dd><dt>Reserva Particular do Patrimônio Natural (RPPN)</dt><dd>Área privada, gravada para sempre com o objetivo de conservar a diversidade biológica.</dd></dl>
+    </details>
+    <div class="barra"><p id="u-contagem" role="status" aria-live="polite"></p>
+      <div class="ordem"><label for="u-ordem">Ordenar por</label><select id="u-ordem"><option value="recentes">Criação mais recente</option><option value="nome">Nome</option><option value="maiores">Maior área</option></select></div></div>
+    <ol id="u-lista" class="lista"></ol>
+    <div class="acoes"><button type="button" id="u-mais" hidden>Mostrar mais 20</button><button type="button" id="u-csv" class="leve" hidden>Baixar resultado em planilha (CSV)</button></div>
+    <p class="nota">Fonte: Ministério do Meio Ambiente, <a href="https://dados.mma.gov.br/dataset/unidadesdeconservacao">Cadastro Nacional de Unidades de Conservação</a><span id="u-referencia"></span>, licença Creative Commons Atribuição. Quando o ato não tem link, ainda não o encontramos nas fontes do acervo.</p>
+  </section>
+
+  <section id="v-especies" class="faixa" hidden>
+    <p id="voltar-especies"></p>
+    <h1 id="t-especies" tabindex="-1">Espécies ameaçadas de extinção</h1>
+    <p class="intro">As listas nacionais oficiais em vigor, com a categoria de risco e a portaria de cada uma. Espécie que não aparece aqui ainda pode estar na lista de um estado.</p>
+    <form id="s-form" class="filtros" role="search">
+      <div class="campo-busca"><label for="s-q">Nome científico, família ou nome popular</label>
+        <div class="campo"><input id="s-q" type="search" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></div></div>
+      <details id="s-filtros"><summary>Filtros <span id="s-ativos"></span></summary>
+      <div class="grade">
+        <div><label for="s-grupo">Grupo</label><select id="s-grupo"></select></div>
+        <div><label for="s-risco">Categoria de risco</label><select id="s-risco"></select></div>
+        <button type="button" id="s-limpar" class="leve limpar">Limpar tudo</button>
+      </div>
+      </details>
+      <p id="s-norma" hidden></p>
+    </form>
+    <details class="explica"><summary>O que é cada categoria de risco</summary>
+      <dl><dt>Vulnerável (VU)</dt><dd>Risco alto de extinção na natureza.</dd><dt>Em perigo (EN)</dt><dd>Risco muito alto de extinção na natureza.</dd><dt>Criticamente em perigo (CR)</dt><dd>Risco extremamente alto de extinção na natureza.</dd><dt>Possivelmente extinta, CR (PE)</dt><dd>Criticamente em perigo e, provavelmente, já extinta, mas ainda sem confirmação.</dd><dt>Extinta na natureza (EW)</dt><dd>Só sobrevive em cultivo, em cativeiro ou fora da área onde vivia.</dd></dl>
+    </details>
+    <div class="barra"><p id="s-contagem" role="status" aria-live="polite"></p></div>
+    <ol id="s-lista" class="lista"></ol>
+    <div class="acoes"><button type="button" id="s-mais" hidden>Mostrar mais 20</button><button type="button" id="s-csv" class="leve" hidden>Baixar resultado em planilha (CSV)</button></div>
+    <p class="nota">Fonte: Ministério do Meio Ambiente, <a href="https://dados.mma.gov.br/dataset/especies-ameacadas">listas de 2026</a>, licença Creative Commons Atribuição. As listas só trazem o nome científico; os nomes populares são uma seleção do <span class="nome">a-Cervo</span> e cobrem poucas espécies.</p>
   </section>
 
   <section id="v-favoritos" class="faixa" hidden>
@@ -267,6 +327,8 @@
       <li><strong>Palmas:</strong> as normas municipais foram incluídas à mão e não são a lista completa. Os sites da Prefeitura, do Diário Oficial e da Câmara recusam a consulta automática às leis em vigor.</li>
       <li><strong>Outros municípios do Tocantins:</strong> as normas vêm do portal da câmara ou, quando ela não oferece as leis para consulta, do portal da prefeitura. A escolha é feita por palavras da ementa. Pode faltar norma que não foi cadastrada, e a situação quase nunca é informada. Os municípios cujos portais recusam a consulta automática ou estão fora do ar aparecem na lista só com o link oficial.</li>
       <li><strong>Outros estados:</strong> ficam em uma <a href="#estados">busca à parte</a>, fora da contagem do acervo. Vêm leis e decretos dos portais oficiais que aceitam consulta automática. Só Bahia, Goiás, Minas Gerais, Pará, Paraná, Rondônia, Santa Catarina e São Paulo trazem também decretos; dos outros com busca, entram só as leis. Nos estados sem busca, a página mostra o link do portal oficial.</li>
+      <li><strong>Unidades de conservação:</strong> vêm do <a href="#unidades">cadastro nacional</a>, que o Ministério do Meio Ambiente atualiza cerca de duas vezes por ano. A ligação com o ato de criação é automática, pelo número, pela data e pelo nome. Se o cadastro e o texto oficial divergem no número ou na data, vale o texto oficial. Onde não há link, o ato não foi encontrado nas fontes do acervo.</li>
+      <li><strong>Espécies ameaçadas:</strong> são as <a href="#especies">listas nacionais</a> de 2026, só com nomes científicos. Os nomes populares das mais conhecidas foram incluídos à mão. Estados podem ter listas próprias, que não estão aqui.</li>
       <li><strong>ANA:</strong> entram as resoluções regulatórias da página pública. O sistema ANAlegis exige login e ficou de fora.</li>
       <li><strong>Anvisa:</strong> entram só as normas em vigor com assunto ambiental, como resíduos de saúde e agrotóxicos.</li>
       <li><strong>Decretos anteriores a 1981:</strong> aparecem apenas os que constam da base do Ministério do Meio Ambiente, além de uma seleção de normas históricas do Arquivo do Senado.</li>
@@ -280,7 +342,7 @@
     <h2>Encontrou um erro?</h2>
     <p>Pode haver erro nosso ou informação que a fonte não confirma. Use “Reportar erro” na página da norma ou aqui. Cada aviso é conferido em fonte oficial antes de qualquer mudança. <button type="button" class="texto reportar" data-reportar="" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4m0 0h12.500l-2.500 4.500 2.500 4.500H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Reportar erro</button></p>
     <h2>Licença dos dados</h2>
-    <p>A maior parte vem do <a href="https://www.gov.br/mma/pt-br/centrais-de-conteudo/legislacao">Painel de Legislação</a> do Ministério do Meio Ambiente. A mesma base é publicada uma vez por ano em <a href="https://dados.mma.gov.br/dataset/legislacao-ambiental-brasileira">dados abertos</a>, com licença Creative Commons Atribuição. Textos de leis e atos oficiais não têm direito autoral.</p>
+    <p>A maior parte vem do <a href="https://www.gov.br/mma/pt-br/centrais-de-conteudo/legislacao">Painel de Legislação</a> do Ministério do Meio Ambiente. A mesma base é publicada uma vez por ano em <a href="https://dados.mma.gov.br/dataset/legislacao-ambiental-brasileira">dados abertos</a>, com licença Creative Commons Atribuição. As unidades de conservação e as espécies ameaçadas vêm do mesmo portal, com a mesma licença. Textos de leis e atos oficiais não têm direito autoral.</p>
     <h2>Créditos e uso</h2>
     <p>A ideia do <span class="nome">a-Cervo</span> é de Gil Pereira, acadêmico de Engenharia Ambiental da Universidade Federal do Tocantins (UFT). Dúvidas, correções e sugestões: <a href="mailto:gilvan.pereira@uft.edu.br">gilvan.pereira@uft.edu.br</a>.</p>
     <p>O conteúdo é público e você pode usá-lo. Pedimos apenas que mencione a ferramenta, por exemplo: “Fonte: <span class="nome">a-Cervo Ambiental</span>, idealizado por Gil Pereira (UFT)”.</p>

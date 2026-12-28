@@ -10,7 +10,7 @@ const servidor = http.createServer((q, r) => {
   if (!q.url.startsWith("/acervo/") || !arq.startsWith(SITE) || !fs.existsSync(arq)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { "content-type": TIPOS[path.extname(arq)] || "text/plain" }); fs.createReadStream(arq).pipe(r);
 });
-const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma-lei-12305-2010", "norma-conama-resolucao-302-2002", "estados", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre"];
+const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma-lei-12305-2010", "norma-conama-resolucao-302-2002", "estados", "unidades", "especies", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre"];
 const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os passos cujo nome combina com esta expressão
 
 (async () => {
@@ -212,9 +212,38 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
     assert.ok(await p.evaluate(() => { const d = document.querySelector("#dica").getBoundingClientRect(), i = document.querySelector("#ir-favoritos").getBoundingClientRect(); return d.top > (i.top + i.bottom) / 2 && d.right <= innerWidth; }));
     await p.click("#ir-favoritos"); await p.waitForSelector("#v-favoritos:not([hidden])"); assert.equal(await p.getAttribute("#ir-favoritos", "aria-current"), "page");
   });
+  await passo("unidades de conservação: atalho, busca, filtros, norma e volta", async () => {
+    const c = await contexto({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" }), q = await c.newPage(), conta = async () => +(await q.textContent("#u-contagem")).replace(/\D/g, "");
+    const tem = n => q.waitForFunction(n => document.querySelector("#u-contagem").textContent.replace(/\D/g, "") === String(n), n);
+    await q.goto(base); await q.click('#g-natureza a[href="#unidades"]'); await q.waitForSelector("#u-lista li");
+    const total = await conta(); assert.ok(total > 3400); assert.equal(await q.locator("#u-lista li").count(), 20); assert.equal(await q.locator("#u-filtros").getAttribute("open"), null);
+    await q.click("#u-mais"); assert.equal(await q.locator("#u-lista li").count(), 40);
+    await q.click('#v-unidades a[href="?u-uf=TO#unidades"]'); await q.waitForFunction(t => +document.querySelector("#u-contagem").textContent.replace(/\D/g, "") < t, total);
+    const to = await conta(); assert.ok(to >= 30 && to < 100); assert.match(await q.textContent("#u-ativos"), /1 em uso/); assert.match(await q.textContent("#u-lista li"), /Tocantins/);
+    await q.fill("#u-q", "jalapao parque"); await tem(1); assert.match(await q.textContent("#u-lista h2"), /Parque Estadual do Jalapão/);
+    await q.click('#u-lista a[href="#norma-to-lei-1203-2001"]'); await q.waitForSelector("#v-norma h1"); assert.match(await q.textContent("#v-norma h1"), /1\.203/);
+    await q.click("text=Ver a unidade"); await q.waitForSelector("#u-norma:not([hidden])"); await tem(1); assert.equal(await q.inputValue("#u-q"), "");
+    await q.goBack(); await q.waitForSelector("#v-norma h1"); await q.goBack(); await q.waitForSelector("#u-lista li"); assert.equal(await q.inputValue("#u-q"), "jalapao parque"); await tem(1);
+    await q.click("#u-filtros summary"); await q.click("#u-limpar"); await tem(total); assert.equal(new URL(q.url()).search, "");
+    await q.selectOption("#u-categoria", "Reserva de Fauna"); await q.waitForFunction(t => +document.querySelector("#u-contagem").textContent.replace(/\D/g, "") < t, total);
+    const [arq] = await Promise.all([q.waitForEvent("download"), q.click("#u-csv")]); assert.equal(arq.suggestedFilename(), "a-cervo-unidades.csv"); assert.equal(fs.readFileSync(await arq.path(), "utf8").split("\r\n").length, await conta() + 1);
+    await q.goto(base + "?u-uf=XX&u-norma=nada#unidades"); await q.waitForFunction(() => /Nenhuma/.test(document.querySelector("#u-contagem").textContent)); assert.equal(await q.inputValue("#u-uf"), "");
+    await q.click("#voltar-unidades a"); await q.waitForSelector("#v-painel:not([hidden])"); await c.close();
+  });
+  await passo("espécies ameaçadas: nome popular, filtros, portaria e volta", async () => {
+    const c = await contexto({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" }), q = await c.newPage(), numero = () => q.textContent("#s-contagem").then(t => +t.replace(/\D/g, ""));
+    await q.goto(base); await q.click('#g-natureza a[href="#especies"]'); await q.waitForSelector("#s-lista li"); const total = await numero(); assert.ok(total > 4500);
+    await q.fill("#s-q", "onca pintada"); await q.waitForFunction(() => /^1 espécie /.test(document.querySelector("#s-contagem").textContent));
+    assert.match(await q.textContent("#s-lista li"), /Panthera onca.*Onça-pintada.*Vulnerável/s);
+    await q.click("#s-lista .acoes a"); await q.waitForSelector("#v-norma h1"); await q.click("text=Ver as espécies da lista"); await q.waitForSelector("#s-norma:not([hidden])");
+    await q.waitForFunction(t => { const n = +document.querySelector("#s-contagem").textContent.replace(/\D/g, ""); return n > 1 && n < t; }, total); assert.equal(await q.locator("#s-filtros").getAttribute("open"), null);
+    await q.click("#s-norma button"); await q.waitForFunction(t => +document.querySelector("#s-contagem").textContent.replace(/\D/g, "") === t, total); assert.ok(await q.isHidden("#s-norma"));
+    await q.click("#s-filtros summary"); await q.selectOption("#s-risco", "CR (PE)"); await q.selectOption("#s-grupo", "Aves"); await q.waitForFunction(() => /2 em uso/.test(document.querySelector("#s-ativos").textContent));
+    const n = await numero(); assert.ok(n > 0 && n < 200); assert.match(await q.textContent("#s-lista li"), /Possivelmente extinta.*Aves/s); await c.close();
+  });
   await passo("coluna do conteúdo: mesma distância dos dois lados em todas as páginas", async () => {
     const c = await contexto({ reducedMotion: "reduce" }), q = await c.newPage();
-    for (const v of ["painel", "buscar", "estados", "favoritos", "projetos", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre", "norma-lei-12305-2010"]) {
+    for (const v of ["painel", "buscar", "estados", "unidades", "especies", "favoritos", "projetos", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre", "norma-lei-12305-2010"]) {
       await q.goto(base + "#" + v); await q.waitForFunction(v => [...document.querySelectorAll("main>[id^=v-]")].some(x => x.offsetHeight && x.id === "v-" + v.split("-")[0]), v);
       for (const width of [390, 820, 1280, 1920]) {
         await q.setViewportSize({ width, height: 900 });
@@ -337,9 +366,9 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
   });
   await passo("a norma e a busca levam aos projetos relacionados", async () => {
     // Palavras-chave: abrem a busca já feita, inclusive nas normas de outro estado.
-    await p.goto(base + "#norma-decreto-6514-2008"); await p.waitForSelector(".chaves a"); assert.equal(await p.locator(".chaves a").count(), 4);
-    await p.click(".chaves a >> nth=1"); await p.waitForSelector("#resultados li"); assert.equal(await p.inputValue("#q"), "sanções administrativas");
-    await p.goto(base + "?e-uf=go#estados"); await p.locator("#lista-estados li h2 a").first().click(); await p.waitForSelector(".chaves a"); await p.click(".chaves a >> nth=0"); await p.waitForSelector("#lista-estados li"); assert.match(p.url(), /e-uf=go&e-(q|tema)=/);
+    await p.goto(base + "#norma-decreto-6514-2008"); await p.waitForSelector("#v-norma .chaves a"); assert.equal(await p.locator("#v-norma .chaves a").count(), 4);
+    await p.click("#v-norma .chaves a >> nth=1"); await p.waitForSelector("#resultados li"); assert.equal(await p.inputValue("#q"), "sanções administrativas");
+    await p.goto(base + "?e-uf=go#estados"); await p.locator("#lista-estados li h2 a").first().click(); await p.waitForSelector("#v-norma .chaves a"); await p.click("#v-norma .chaves a >> nth=0"); await p.waitForSelector("#lista-estados li"); assert.match(p.url(), /e-uf=go&e-(q|tema)=/);
     await p.goto(base + "?e-uf=al#estados"); await p.waitForSelector("#lista-estados li"); assert.match(await p.textContent("#e-aviso"), /Alagoas: só leis/); await p.goto(base + "?e-uf=go#estados"); await p.waitForSelector("#lista-estados li"); assert.match(await p.textContent("#e-aviso"), /leis e decretos/);
     await p.click("#mais-filtros-estados summary"); await p.click("#e-limpar"); await p.waitForSelector("#e-escolha:not([hidden])"); assert.equal(await p.inputValue("#e-uf"), "");
     await p.goto(base + "?z=1#estados"); await p.fill("#e-q", "outorga"); await p.click("#filtros-estados [type=submit]"); await p.waitForSelector("#e-uf"); assert.ok(await p.isVisible("#e-uf")); assert.match(await p.textContent("#n-estados"), /Escolha um estado/);

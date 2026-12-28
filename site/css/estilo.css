@@ -101,7 +101,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--linha);text-align:left;vert
 summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"";width:9px;height:9px;border:solid var(--link);border-width:0 2.500px 2.500px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
 details[open]>summary::before{transform:rotate(45deg)}
 
-#filtros,#filtros-estados,#filtros-projetos{display:grid;gap:10px;background:var(--painel);padding:18px;border-radius:12px}
+#filtros,#filtros-estados,#filtros-projetos,.filtros{display:grid;gap:10px;background:var(--painel);padding:18px;border-radius:12px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:8px 12px}.anos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .barra{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}.barra p{font-weight:650}
 .ordem{display:flex;align-items:center;gap:8px}.ordem label{margin:0;flex:none;white-space:nowrap;font-weight:500}
@@ -190,7 +190,7 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(640px,calc(100vw - 24p
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.segmentos a,.linhas i,.colunas i{forced-color-adjust:none}}
-@media print{main{border:0}.topo,.acoes,footer,#filtros,#filtros-estados,#filtros-projetos{display:none}}
+@media print{main{border:0}.topo,.acoes,footer,#filtros,#filtros-estados,#filtros-projetos,.filtros{display:none}}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .reportar{display:inline-flex;align-items:center;gap:6px}.convite{color:var(--suave)}.convite .reportar{vertical-align:middle}footer .reportar{color:inherit}/* O ponto final não se separa do botão na quebra de linha. */.com-ponto{display:inline-flex;align-items:center;white-space:nowrap;font-size:.97rem;vertical-align:middle}
 /* Na página Sobre, o mesmo destaque do e-mail do rodapé, com as cores invertidas. A área de toque continua com 44px. */
@@ -208,4 +208,7 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(640px,calc(100vw - 24p
 #ajuda #ajuda-voltar{border-color:var(--areia)}#ajuda #ajuda-sair{text-decoration:underline;text-underline-offset:.18em;margin-left:auto}
 /* Municípios e outros estados. */
 select:disabled{opacity:.55}#lugar,#e-aviso{display:grid;gap:8px}.fora{margin-top:14px;width:fit-content;max-width:100%;padding:10px 16px;border-radius:8px;background:var(--creme);color:var(--cafe)}.fora a{color:inherit;font-weight:700}@media(min-width:761px){.fora{white-space:nowrap;font-size:clamp(.875rem,1.85vw,1rem)}}
-#filtros-estados{margin-bottom:22px}#e-limpar,#p-limpar{align-self:end;justify-self:start;padding-block:7.5px}.lugares{list-style:none;padding:0;margin:10px 0 0}.lugares li{padding:6px 0;break-inside:avoid}.lugares span{display:block;color:var(--oliva);font-size:.82rem;line-height:1.35}.colunado{columns:2;column-gap:28px}
+#filtros-estados{margin-bottom:22px}#e-limpar,#p-limpar,.limpar{align-self:end;justify-self:start;padding-block:7.5px}.lugares{list-style:none;padding:0;margin:10px 0 0}.lugares li{padding:6px 0;break-inside:avoid}.lugares span{display:block;color:var(--oliva);font-size:.82rem;line-height:1.35}.colunado{columns:2;column-gap:28px}
+/* Unidades de conservação e espécies ameaçadas. */
+.pares{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros{margin-bottom:8px}.filtros .texto{min-height:0}.explica dl{display:grid;gap:4px;margin:8px 0 14px}.explica dt{font-weight:700}.explica dd{margin:0 0 8px}.explica h2{font-size:1.12rem;margin-top:12px}
+.lista .nota{display:inline}

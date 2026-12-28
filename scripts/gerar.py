@@ -8,6 +8,7 @@ import zlib
 from collections import Counter, defaultdict
 from datetime import date
 
+import natureza
 from comum import (BRUTOS, CURADORIA, MESES, RAIZ, SEMPRE, SITE_DADOS, data_por_extenso, gravar_json, ler_json,
                    limpar, materia_ambiental, normalizar, numero_limpo, sem_caixa_alta, ato_de_pessoal)
 from lugares import ESTADOS, MUNICIPIOS
@@ -209,14 +210,14 @@ def do_mma():
 
 def do_senado():
     nomes = {"LEI": "Lei", "LCP": "Lei Complementar", "DEC": "Decreto", "DEL": "Decreto-Lei",
-             "DPL": "Decreto", "DLG": "Decreto Legislativo"}
+             "DPL": "Decreto", "DSN": "Decreto", "DLG": "Decreto Legislativo"}
     for i in ler_json(BRUTOS / "senado.json", {"itens": []})["itens"]:
         tipo = nomes[i["tipo"]]
         n = nova(tipo, "Congresso Nacional" if tipo.startswith("Lei") or i["tipo"] in ("DPL", "DLG") else "Presidência da República",
-                 numero_limpo(i["numero"]), data_por_extenso(i["data"]), i["titulo"], i["ementa"],
+                 numero_limpo(i["numero"]), data_por_extenso(i["data"]), i["titulo"] if i["tipo"] != "DSN" else f"Decreto s/nº, de {extenso(data_por_extenso(i['data']))}", i["ementa"],
                  "revogada" if i["situacao"] == "R" else "sem_revogacao", i["link"], "Senado")
         n["relacoes"] = [(r, None, nome) for r, nome in i["relacoes"]]
-        n["_ambiental"] = (i["tipo"], n["numero"], i["ano"]) in SEMPRE or materia_ambiental(i["ementa"] + " " + i["apelido"])
+        n["_ambiental"] = i["tipo"] == "DSN" or (i["tipo"], n["numero"], i["ano"]) in SEMPRE or materia_ambiental(i["ementa"] + " " + i["apelido"])
         yield n
 
 
@@ -711,7 +712,7 @@ COLUNAS = ["id", "titulo", "ementa", "tipo", "orgao", "esfera", "numero", "data"
 
 
 def linha(n):
-    marcas = ("d" if n.get("descricao") else "") + ("i" if n.get("inferida") else "")
+    marcas = ("d" if n.get("descricao") else "") + ("i" if n.get("inferida") else "") + n.get("natureza", "")  # "u": criou uma unidade de conservação; "e": publicou uma lista de espécies
     return [n["id"], n["titulo"], n["ementa"], n["tipo"], n["orgao"], n["esfera"], com_ponto(n["numero"]),
             n["data"] or n["ano"], SITUACOES.index(n["situacao"]), n["temas"], n["link"],
             [[r, i or "", "" if i else t] for r, i, t in n["relacoes"]], n["detalhe"], n["fonte"], marcas]
@@ -906,6 +907,8 @@ def main():
 
     fora = de_fora()
     normas += [n for _, _, normas_ in fora["municipios"] for n in normas_]
+    unidades = natureza.montar_unidades(normas, {chave: normas_ for chave, _, normas_ in fora["estados"]}, por_id)
+    especies = natureza.montar_especies(por_id)
     publicas, internas = [n for n in normas if not n["admin"]], [n for n in normas if n["admin"]]
     estado = ler_json(RAIZ / "dados" / "estado.json", {})
     sucessos = [f["sucesso"] for f in estado.values() if f.get("sucesso")]
@@ -933,11 +936,15 @@ def main():
         "temas": TEMAS, "autorias": AUTORIAS, "colunas": COLUNAS, "publicas": resumir(publicas), "todas": resumir(normas),
         "apelidos": apelidos, "municipios": municipios, "estados": estados, "relacoes": ligacoes, "ajustadas": ajustadas, "fontes": estado,
         "curadas": sum(n["fonte"] == "Curadoria" for n in normas),
+        "natureza": {"unidades": len(unidades["itens"]), "tocantins": sum("TO" in u[3] for u in unidades["itens"]),
+                     "referencia": estado.get("unidades", {}).get("referencia", ""), "especies": len(especies["itens"])},
         "projetos": {"total": len(em_discussao), "casas": dict(Counter(l[1] for l in em_discussao))}}, compacto=True)
     gravar_json(SITE_DADOS / "estudo.json", {
         "trilha": trilha, "disciplinas": disciplinas, "linha": linha_do_tempo, "glossario": glossario,
         "abnt": ler_json(CURADORIA / "abnt.json"), "documentos": documentos, "normas": fixos}, compacto=True)
     gravar_json(SITE_DADOS / "projetos.json", em_discussao, compacto=True)
+    gravar_json(SITE_DADOS / "unidades.json", unidades, compacto=True)
+    gravar_json(SITE_DADOS / "especies.json", especies, compacto=True)
     gravar_json(SITE_DADOS / "normas.json", [linha(n) for n in publicas], compacto=True)
     gravar_json(SITE_DADOS / "normas-admin.json", [linha(n) for n in internas], compacto=True)
     print(f"{len(normas)} normas ({len(publicas)} públicas, {len(internas)} administrativas), "

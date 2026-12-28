@@ -33,6 +33,7 @@ Abra `http://localhost:8000`. Abrir o `index.html` direto da pasta não funciona
 |---|---|
 | `scripts/coletar.py` | Lê as fontes oficiais e grava em `dados/brutos/`. Se uma fonte falha, mantém os dados anteriores. |
 | `scripts/lugares.py`, `scripts/locais.py` | Municípios do Tocantins e outros estados: a lista dos lugares, com o portal oficial de cada um, e a leitura deles. |
+| `scripts/natureza.py` | Unidades de conservação e espécies ameaçadas: a leitura dos dados abertos e a ligação com as normas. |
 | `scripts/gerar.py` | Junta as repetidas, liga as normas entre si, classifica por tema e grava `site/dados/`. |
 | `dados/curadoria/` | O que é escrito à mão: trilha, glossário, linha do tempo, disciplinas, apelidos, normas da ABNT, tratados e documentos (`documentos.json`) e normas sem fonte automática. |
 | `site/` | A plataforma, em HTML, CSS e JavaScript puros. Não há etapa de compilação. |
@@ -65,16 +66,22 @@ As normas de **outros estados** ficam na página `#estados`, em busca à parte, 
 
 A coleta lê devagar, porque os sistemas limitam as consultas. Toda semana, os portais que não ordenam por alteração têm só as páginas mais recentes relidas, e a leitura completa se repete a cada 28 dias. Se um lugar recusar, os dados anteriores dele são mantidos e a próxima atualização tenta de novo.
 
+### Unidades de conservação e espécies ameaçadas
+
+Vêm dos dados abertos do Ministério do Meio Ambiente, com licença Creative Commons Atribuição, e ficam nas páginas `#unidades` e `#especies`. Não entram na contagem das normas. Cada unidade é ligada ao ato que a criou pelo número, pela data e pelo nome; os decretos sem número que criaram unidades federais são trazidos do Senado só por causa dela.
+
+As listas de espécies só trazem nomes científicos. Os nomes populares e a portaria de cada lista estão em `dados/curadoria/especies.json`. Quando sai uma lista nova, a execução em **Actions** avisa que falta conferir a portaria.
+
 ## O que continua manual
 
-Estes arquivos de `dados/curadoria/` não mudam sozinhos e pedem revisão de tempos em tempos: `outras.json` (Palmas e casos avulsos), `abnt.json`, `documentos.json`, `linha.json`, `trilha.json`, `disciplinas.json`, `glossario.json` e `apelidos.json`. As correções vindas de "Reportar erro" vão em `correcoes.json`.
+Estes arquivos de `dados/curadoria/` não mudam sozinhos e pedem revisão de tempos em tempos: `outras.json` (Palmas e casos avulsos), `abnt.json`, `documentos.json`, `linha.json`, `trilha.json`, `disciplinas.json`, `glossario.json`, `especies.json` e `apelidos.json`. As correções vindas de "Reportar erro" vão em `correcoes.json`.
 
 Os projetos de lei vêm da Câmara dos Deputados (tema Meio Ambiente), do Senado, da Assembleia Legislativa do Tocantins e da Câmara Municipal de Palmas, e são atualizados toda semana. Ficam em página própria e não entram na contagem das normas. A plataforma não toma posição sobre nenhum deles.
 
 ## Testes
 
 ```bash
-python3 -m unittest testes/test_dados.py testes/test_portais.py
+python3 -m unittest testes/test_dados.py testes/test_portais.py testes/test_natureza.py
 ```
 
 ```bash

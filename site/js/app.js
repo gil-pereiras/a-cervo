@@ -1,9 +1,9 @@
-import { SITUACOES, ESFERAS, localDe, esferaDe, paraNorma, escapar as e, numero, ano, normalizar, porExtenso, termosDe, indexar, filtrar, citar, csv, conferirTermo, DEFINICAO, CASAS, FASES, paraProjeto, enderecos, filtrarProjetos, paraModal, palavrasChave } from "./comum.js";
+import { SITUACOES, ESFERAS, localDe, esferaDe, paraNorma, escapar as e, numero, ano, normalizar, porExtenso, termosDe, indexar, filtrar, citar, csv, conferirTermo, DEFINICAO, CASAS, FASES, paraProjeto, enderecos, filtrarProjetos, paraModal, palavrasChave, planilha, ESTADOS, ESFERAS_UC, RISCOS, paraUnidade, filtrarUnidades, paraEspecie, filtrarEspecies } from "./comum.js";
 
 import { comecar, convidar, ligarAjuda } from "./ajuda.js";
 
 const $ = id => document.getElementById(id);
-const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma", "estados", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre"];
+const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma", "estados", "unidades", "especies", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre"];
 const CAMPOS = ["q", "esfera", "municipio", "situacao", "tipo", "orgao", "tema", "de", "ate"];
 const estado = { filtros: { ordem: "relevancia" }, admin: false, mostrar: 20, achados: [], modulo: 0 };
 let resumo, estudo, publicas, internas, normas = new Map();
@@ -194,6 +194,9 @@ function pintarPainel() {
     <ul class="legenda">${r.situacao.map((q, i) => `<li style="--ini:${Math.min(.85, soma(r.situacao.slice(0, i)) / r.total).toFixed(3)}"><a href="${destino({ situacao: SITUACOES[i].chave })}" ${dicaSituacao(q, i)}><b>${icone(i)}${numero(q)}</b><span>${SITUACOES[i].nome}</span></a></li>`).join("")}</ul>`;
   $("g-esfera").innerHTML = Object.keys(ESFERAS).map(k => `<a href="${destino({ esfera: k })}"><b>${numero(soma(r.esfera[k] || [0]))}</b><span>${{ federal: "Federal", estadual: "Tocantins", municipal: "Municípios" }[k]}</span><small>${{ federal: "União", estadual: "Leis e atos estaduais", municipal: `Palmas e outros ${Object.values(resumo.municipios).filter(m => m.total).length - 1} do Tocantins` }[k]}</small></a>`).join("");
   const c = resumo.projetos.casas;
+  const nat = resumo.natureza;
+  if (nat.referencia) $("u-referencia").textContent = `, lista de ${porExtenso(nat.referencia + "-01").slice(6)}`;
+  $("g-natureza").innerHTML = `<a href="#unidades"><b>${numero(nat.unidades)}</b><span>Unidades de conservação</span><small>${numero(nat.tocantins)} no Tocantins, com o ato que criou cada uma</small></a><a href="#especies"><b>${numero(nat.especies)}</b><span>Espécies ameaçadas</span><small>Animais, plantas e fungos das listas oficiais</small></a>`;
   $("t-proj").textContent = `${numero(resumo.projetos.total)} projetos sobre meio ambiente estão em debate: ${Object.keys(CASAS).filter(k => c[k]).map(k => `${numero(c[k])} ${k === "senado" ? "no" : "na"} ${CASAS[k]}`).join("; ")}. Ainda não são leis, e você pode opinar.`;
   barras($("g-tipo"), r.tipo, "tipo");
   barras($("g-orgao"), r.orgao, "orgao");
@@ -266,8 +269,9 @@ async function pesquisar() {
   estado.mostrar = 20;
   listar();
 }
-function baixarCsv(lista, nome) {
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv(lista, resumo.temas)], { type: "text/csv" })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+const baixarCsv = (lista, nome) => baixarPlanilha(csv(lista, resumo.temas), nome);
+function baixarPlanilha(texto, nome) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv" })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function listar() {
   const total = estado.achados.length, termos = termosDe(estado.filtros.q || "");
@@ -413,6 +417,87 @@ async function projetosDaNorma(id) {
   alvo.hidden = false;
 }
 
+// ------------------------------------------------------------ unidades de conservação e espécies ameaçadas
+// Duas listas com o mesmo funcionamento. Os campos da tela têm o prefixo da lista ("u-" ou "s-"), e o endereço da página usa os mesmos nomes.
+function criarLista({ vista, prefixo, campos, padrao, um, muitos, vazio, carregar, filtrar, opcoesDe, item, coluna }) {
+  const l = { f: {}, achados: [], mostrar: 20, dados: null }, el = c => $(prefixo + c), todos = ["q", ...campos, "ordem"].filter(c => el(c));
+  const abrir = f => "?" + new URLSearchParams(Object.entries(f).filter(([, v]) => v).map(([k, v]) => [prefixo + k, v])) + "#" + vista;
+  const listar = () => {
+    const total = l.achados.length;
+    el("contagem").textContent = total ? `${numero(total)} ${total === 1 ? um : muitos}` : vazio;
+    const ativos = campos.filter(c => l.f[c]).length;
+    el("ativos").textContent = ativos ? `(${ativos} em uso)` : "";
+    el("lista").innerHTML = l.achados.slice(0, l.mostrar).map(x => item(x, termosDe(l.f.q))).join("");
+    el("mais").hidden = total <= l.mostrar; el("csv").hidden = !total;
+  };
+  const buscar = () => {
+    l.mostrar = 20; l.achados = filtrar(l.dados, l.f);
+    const n = l.f.norma && norma(l.f.norma);
+    el("norma").hidden = !n; el("norma").innerHTML = n ? `Só o que está ligado a: ${linkNorma(n.id)}. <button type="button" class="texto">Ver todas</button>` : "";
+    listar();
+  };
+  const mudou = () => {
+    for (const c of todos) l.f[c] = el(c).value.trim();
+    if (l.f.ordem === padrao) l.f.ordem = "";
+    try { history.replaceState(null, "", abrir(l.f)); } catch { /* sem histórico: segue sem link próprio */ }
+    l.endereco = location.search;
+    if (l.dados) buscar();
+  };
+  const limpar = () => { for (const c of ["q", ...campos]) if (el(c)) el(c).value = ""; l.f.norma = ""; mudou(); el("q").focus(); };
+  return {
+    abrir, /* a lista na tela é a do endereço atual? */ get pronta() { return l.achados.length > 0 && l.endereco === location.search; }, get estado() { return l; },
+    async pintar() {
+      el("contagem").textContent = "Carregando…";
+      const p = new URLSearchParams(location.search); l.endereco = location.search;
+      // A norma só é necessária para dizer o nome dela quando a lista vem filtrada por uma.
+      try { await Promise.all([l.dados ? 0 : carregar().then(d => { l.dados = d; }), p.get(prefixo + "norma") ? Promise.all([carregarPublicas(), carregarDeFora([p.get(prefixo + "norma")])]) : 0]); }
+      catch { el("contagem").textContent = "Não foi possível carregar a lista. Verifique a conexão e tente de novo."; return; }
+      for (const [c, [itens, rotulo]] of Object.entries(opcoesDe(l.dados))) if (!el(c).options.length) opcoes(prefixo + c, itens, rotulo);
+      for (const c of [...campos, "q", "ordem"]) l.f[c] = p.get(prefixo + c) || "";
+      for (const c of todos) { el(c).value = l.f[c] || (c === "ordem" ? padrao : ""); if (el(c).value !== l.f[c]) l.f[c] = ""; } // um valor inventado no endereço é ignorado
+      buscar();
+    },
+    ligar() {
+      let espera;
+      el("q").oninput = () => { clearTimeout(espera); espera = setTimeout(mudou, 250); };
+      el("form").onsubmit = ev => { ev.preventDefault(); clearTimeout(espera); mudou(); };
+      for (const c of todos) if (c !== "q") el(c).onchange = mudou;
+      el("limpar").onclick = () => { clearTimeout(espera); limpar(); };
+      el("norma").onclick = ev => { if (ev.target.closest("button")) limpar(); };
+      el("mais").onclick = () => { const de = l.mostrar; l.mostrar += 20; listar(); const h = el("lista").children[de]?.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus(); } };
+      el("csv").onclick = () => baixarPlanilha(planilha(coluna.map(x => x[0]), l.achados.map(x => coluna.map(c => c[1](x)))), `a-cervo-${vista}.csv`);
+    },
+  };
+}
+const emOrdem = l => [...new Set(l)].sort((a, b) => a.localeCompare(b, "pt-BR")).map(x => [x, x]), simNao = x => x ? "sim" : "não";
+const nomesUf = u => u.ufs.map(x => ESTADOS[x] || x).join(", ");
+const area = u => u.area ? `${numero(u.area)} ha` : "não informada";
+const unidades = criarLista({
+  vista: "unidades", prefixo: "u-", campos: ["uf", "categoria", "grupo", "bioma", "esfera", "norma"], padrao: "recentes", um: "unidade encontrada", muitos: "unidades encontradas",
+  vazio: "Nenhuma unidade encontrada. Tente menos palavras ou retire algum filtro.",
+  carregar: () => buscarJson("unidades").then(d => d.itens.map(x => paraUnidade(x, d.categorias))), filtrar: filtrarUnidades,
+  opcoesDe: l => ({ uf: [Object.entries(ESTADOS).sort((a, b) => a[1].localeCompare(b[1], "pt-BR")), "Todos"], categoria: [emOrdem(l.map(u => u.tipo)), "Todas"], grupo: [emOrdem(l.map(u => u.grupo)), "Todos"],
+    bioma: [emOrdem(l.map(u => u.bioma)), "Todos"], esfera: [ESFERAS_UC.map(x => [x, x]), "Todas"] }),
+  item: (u, termos) => `<li><h2>${destacar(u.nome, termos)}</h2>
+    <p class="meta"><span><b>${e(u.tipo)}</b></span><span>${e(u.grupo)}</span><span>${e(nomesUf(u))}</span><span>${ESFERAS_UC[u.esfera]}</span><span>${e(u.bioma)}</span><span>Área: ${area(u)}</span></p>
+    <p>${u.municipios.includes(",") ? "Municípios" : "Município"}: ${destacar(cortar(u.municipios, 220), termos)}</p>
+    <p>Ato de criação: ${u.norma ? `<a href="#norma-${e(u.norma)}">${e(u.ato)}</a>` : `${destacar(u.ato, termos)} <span class="nota">(texto fora do acervo)</span>`}</p>
+    <p class="meta"><span>Plano de manejo: ${simNao(u.plano)}</span><span>Conselho gestor: ${simNao(u.conselho)}</span><span>Gestão: ${e(u.orgao)}</span></p></li>`,
+  coluna: [["Unidade", u => u.nome], ["Categoria", u => u.tipo], ["Grupo", u => u.grupo], ["Estado", u => u.ufs.join(", ")], ["Municípios", u => u.municipios], ["Esfera", u => ESFERAS_UC[u.esfera]], ["Bioma", u => u.bioma],
+    ["Área (ha)", u => u.area || ""], ["Ano de criação", u => u.ano || ""], ["Ato de criação", u => u.ato], ["Plano de manejo", u => simNao(u.plano)], ["Conselho gestor", u => simNao(u.conselho)], ["Órgão gestor", u => u.orgao], ["Código no CNUC", u => u.codigo]],
+});
+const especies = criarLista({
+  vista: "especies", prefixo: "s-", campos: ["grupo", "risco", "norma"], um: "espécie encontrada", muitos: "espécies encontradas",
+  vazio: "Nenhuma espécie encontrada. Se você usou o nome popular, tente o científico: é o único que as listas oficiais trazem.",
+  carregar: () => buscarJson("especies").then(d => d.itens.map(x => paraEspecie(x, d))), filtrar: filtrarEspecies,
+  opcoesDe: l => ({ grupo: [emOrdem(l.map(x => x.grupo)), "Todos"], risco: [RISCOS, "Todas"] }),
+  item: (x, termos) => `<li><h2><i lang="la">${destacar(x.nome, termos)}</i></h2>${x.popular ? `<p class="apelido">${destacar(x.popular[0].toUpperCase() + x.popular.slice(1), termos)}</p>` : ""}
+    <p class="meta"><span><b>${RISCOS[x.risco][1]}</b> (${RISCOS[x.risco][0]})</span><span>${e(x.grupo)}</span><span>Família: ${destacar(x.familia, termos)}</span>${x.ordemBio ? `<span>Ordem: ${destacar(x.ordemBio, termos)}</span>` : ""}</p>
+    ${x.norma ? `<p class="acoes"><a href="#norma-${e(x.norma)}">Ver a portaria da lista<span class="so-leitor">: ${e(x.nome)}</span></a></p>` : ""}</li>`,
+  coluna: [["Espécie", x => x.nome], ["Nome popular", x => x.popular], ["Grupo", x => x.grupo], ["Ordem", x => x.ordemBio], ["Família", x => x.familia], ["Categoria de risco", x => `${RISCOS[x.risco][1]} (${RISCOS[x.risco][0]})`], ["Ano da lista", x => x.anoLista]],
+});
+const LISTAS = { unidades, especies };
+
 // ------------------------------------------------------------ página da norma
 const RELACOES = { "revoga": "Esta norma revoga", "revoga em parte": "Esta norma revoga em parte", "altera": "Esta norma altera", "regulamenta": "Esta norma regulamenta",
   "revogada por": "Revogada por", "revogada em parte por": "Revogada em parte por", "alterada por": "Alterada por", "regulamentada por": "Regulamentada por" };
@@ -450,6 +535,8 @@ async function abrirNorma(id) {
     ${licao ? `<div class="quadro"><h2>Para começar a estudar</h2><p>${e(licao.resumo)}</p><p><b>O que observar:</b> ${e(licao.observe)}</p><p class="nota">Resumo introdutório, sem revisão. Leia o texto da norma.</p></div>` : ""}
     <h2>Relações com outras normas</h2>
     ${grupos.length ? grupos.map(([r, lista]) => `<div><h3>${RELACOES[r]}</h3><ul class="relacoes">${lista.map(x => { const o = x[1] && norma(x[1]); return `<li>${o ? linkNorma(x[1]) + `<span class="sit">${icone(o.situacao)}${SITUACOES[o.situacao].nome}</span>` : e(x[2] || x[1])}</li>`; }).join("")}</ul></div>`).join("") : "<p>Nenhuma relação registrada neste acervo. Isso não garante que não existam alterações.</p>"}
+    ${n.marcas.includes("u") ? `<div class="quadro"><h2>Unidade de conservação</h2><p>Esta norma criou uma ou mais unidades do cadastro nacional.</p><p class="acoes"><a class="botao leve" href="${e(unidades.abrir({ norma: id }))}">Ver a unidade</a></p></div>` : ""}
+    ${n.marcas.includes("e") ? `<div class="quadro"><h2>Lista de espécies ameaçadas</h2><p>Esta portaria traz uma das listas nacionais em vigor.</p><p class="acoes"><a class="botao leve" href="${e(especies.abrir({ norma: id }))}">Ver as espécies da lista</a></p></div>` : ""}
     <div id="projetos-da-norma" class="quadro" hidden></div>
     <h2>Ficha</h2><dl class="ficha"><dt>Tipo</dt><dd>${e(n.tipo)}</dd><dt>Órgão</dt><dd>${e(n.orgao)}</dd><dt>Esfera</dt><dd>${e(esferaDe(n))}</dd><dt>Data</dt><dd>${n.data ? porExtenso(n.data) : "Não informada"}</dd><dt>Temas</dt><dd>${n.temas.map(t => `<a href="${e(deOutroEstado(id) ? destinoEstados({ uf: localDe(id), tema: t }) : destino({ tema: t }))}">${e(resumo.temas[t])}</a>`).join(", ")}</dd><dt>Fonte dos dados</dt><dd>${e(n.fonte)}</dd></dl>`;
   document.title = `${n.titulo} | a-Cervo`;
@@ -555,7 +642,8 @@ function pintarTecnicas() {
 const FONTES = { mma: ["Ministério do Meio Ambiente, Painel de Legislação", "https://www.gov.br/mma/pt-br/centrais-de-conteudo/legislacao"], senado: ["Senado Federal, leis e decretos", "https://legis.senado.leg.br/dadosabertos/docs/"], conama: ["CONAMA", "https://conama.mma.gov.br/"], cnrh: ["Conselho Nacional de Recursos Hídricos", "https://www.gov.br/mdr/pt-br/assuntos/seguranca-hidrica/cnrh"], ana: ["ANA, resoluções regulatórias", "https://www.gov.br/ana/pt-br/legislacao/resolucoes/resolucoes-regulatorias"], anm: ["Agência Nacional de Mineração", "https://anmlegis.datalegis.net/"], anvisa: ["Anvisa", "https://anvisalegis.datalegis.net/"], tocantins: ["Assembleia Legislativa do Tocantins", "https://www.al.to.leg.br/legislacaoEstadual"],
   semarh: ["Semarh do Tocantins, com as resoluções do COEMA e do CERH", "https://www.to.gov.br/semarh/conselhos"], municipios: ["Câmaras e prefeituras do Tocantins"], naturatins: ["Naturatins, portarias e instruções normativas", "https://www.to.gov.br/naturatins"],
   projetos_camara: ["Câmara dos Deputados, projetos em discussão", "https://dadosabertos.camara.leg.br/"], projetos_senado: ["Senado Federal, projetos em discussão", "https://legis.senado.leg.br/dadosabertos/docs/"],
-  projetos_tocantins: ["Assembleia do Tocantins, projetos em discussão", "https://sapl.al.to.leg.br/"], projetos_palmas: ["Câmara de Palmas, projetos em discussão", "https://palmas.nexlegis.com.br/materias"] };
+  projetos_tocantins: ["Assembleia do Tocantins, projetos em discussão", "https://sapl.al.to.leg.br/"], projetos_palmas: ["Câmara de Palmas, projetos em discussão", "https://palmas.nexlegis.com.br/materias"],
+  unidades: ["Cadastro Nacional de Unidades de Conservação", "https://dados.mma.gov.br/dataset/unidadesdeconservacao"], especies: ["Ministério do Meio Ambiente, espécies ameaçadas", "https://dados.mma.gov.br/dataset/especies-ameacadas"] };
 function pintarSobre() {
   $("fontes").innerHTML = `<div class="rolagem" tabindex="0" role="region" aria-label="Fontes e última atualização"><table><thead><tr><th scope="col">Fonte</th><th scope="col" class="n">Itens</th><th scope="col">Atualizada em</th></tr></thead><tbody>${Object.entries(FONTES).map(([k, [nome, url]]) => { const f = resumo.fontes[k] || {}; return `<tr><th scope="row">${url ? `<a href="${url}">${nome}</a>` : nome}</th><td class="n">${numero(f.total || 0)}</td><td>${f.sucesso ? dataHora(f.sucesso) : "Ainda não coletada"}${f.erro ? "<br><small>A última tentativa falhou. Os dados anteriores foram mantidos.</small>" : ""}</td></tr>`; }).join("")}<tr><th scope="row">Seleção manual (Palmas e casos avulsos)</th><td class="n">${resumo.curadas}</td><td>dezembro de 2026</td></tr></tbody></table></div><p class="nota">A mesma norma pode estar em mais de uma fonte. Depois de juntar as repetidas, o acervo tem ${numero(resumo.todas.total)} normas.</p>`;
   const tabela = (alvo, titulo, nome, lugares) => { $(alvo).innerHTML = `<div class="rolagem" tabindex="0" role="region" aria-label="${titulo}"><table><caption>${titulo}</caption><thead><tr><th scope="col">${nome}</th><th scope="col" class="n">Normas</th><th scope="col">Última leitura</th></tr></thead><tbody>${Object.values(lugares).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")).map(l => `<tr><th scope="row">${l.link ? `<a href="${e(l.link)}">${e(l.nome)}</a>` : e(l.nome)}</th><td class="n">${l.total == null ? "Só link" : numero(l.total)}</td><td>${l.lido ? dataHora(l.lido) : l.total ? "Seleção manual" : "Sem coleta"}</td></tr>`).join("")}</tbody></table></div>`; };
@@ -631,7 +719,8 @@ function abrirCitacao(id) {
 // ------------------------------------------------------------ navegação
 const DADOS = { trilha: pintarTrilha, disciplinas: pintarDisciplinas, linha: pintarLinha, glossario: pintarGlossario, documentos: pintarDocumentos, tecnicas: pintarTecnicas };
 let primeira = true;
-const origem = { buscar: "painel", estados: "painel", norma: "" };
+const origem = { buscar: "painel", estados: "painel", unidades: "painel", especies: "painel", norma: "" };
+const RECOLHER = { buscar: "mais-filtros", estados: "mais-filtros-estados", unidades: "u-filtros", especies: "s-filtros" };
 const voltar = v => `<a class="realce" href="#${v}">← Voltar<span class="so-leitor">: ${v === "painel" ? "Página inicial" : $("t-" + v).textContent}</span></a>`;
 async function navegar() {
   const alvo = decodeURIComponent(location.hash.slice(1)), id = alvo.startsWith("norma-") ? alvo.slice(6) : "";
@@ -648,15 +737,15 @@ async function navegar() {
   const anterior = VISTAS.find(v => !$("v-" + v).hidden);
   if (vista in origem && anterior && ![vista, "norma"].includes(anterior) && !(vista === "buscar" && anterior === "estados")) {
     origem[vista] = anterior;
-    $(vista === "buscar" ? "mais-filtros" : "mais-filtros-estados").open = false; // cada busca nova começa com os filtros recolhidos
+    if (RECOLHER[vista]) $(RECOLHER[vista]).open = false; // cada busca nova começa com os filtros recolhidos
   }
   if (vista === "projetos" && anterior && ![vista, "norma"].includes(anterior)) $("mais-filtros-projetos").open = false;
-  if (vista === "buscar" || vista === "estados") $("voltar-" + vista).innerHTML = voltar(origem[vista]);
+  if (RECOLHER[vista]) $("voltar-" + vista).innerHTML = voltar(origem[vista]);
   for (const v of VISTAS) $("v-" + v).hidden = v !== vista;
   // A busca começa no Painel: nos resultados e na página de uma norma, é o logo, que leva a ele, que fica marcado.
-  const naBusca = (id && !estado.deFavoritos) || ["buscar", "estados"].includes(vista), marcada = naBusca ? "painel" : id ? "favoritos" : vista;
+  const naBusca = (id && !estado.deFavoritos) || vista in RECOLHER, marcada = naBusca ? "painel" : id ? "favoritos" : vista;
   for (const a of document.querySelectorAll(".marca, #navegacao a, #ir-favoritos")) a.getAttribute("href") === "#" + marcada ? a.setAttribute("aria-current", marcada === vista ? "page" : "true") : a.removeAttribute("aria-current");
-  if (focar) scrollTo(0, vista === "buscar" ? navegar.rolagem || 0 : vista === "estados" && voltaDaNorma ? navegar.rolagemEstados || 0 : 0);
+  if (focar) scrollTo(0, vista === "buscar" ? navegar.rolagem || 0 : vista === "estados" && voltaDaNorma ? navegar.rolagemEstados || 0 : LISTAS[vista]?.pronta && voltaDaNorma && !navegar.nova ? LISTAS[vista].estado.rolagem || 0 : 0);
   if (id) return abrirNorma(id);
   const titulo = $("t-" + vista);
   document.title = vista === "painel" ? "a-Cervo" : `${titulo.textContent} | a-Cervo`;
@@ -665,6 +754,8 @@ async function navegar() {
   if (vista === "projetos") await pintarProjetos();
   // Ao voltar de uma norma, a lista continua como estava.
   if (vista === "estados" && !(voltaDaNorma && filtroEstado.achados.length)) await pintarEstados();
+  if (LISTAS[vista] && !(voltaDaNorma && LISTAS[vista].pronta && !navegar.nova)) await LISTAS[vista].pintar();
+  navegar.nova = false;
   if (vista === "favoritos") await pintarFavoritos();
   if (vista === "buscar") { mostrarFiltros(); if (!estado.achados.length || navegar.refazer) await pesquisar(); else gravarEndereco(); navegar.refazer = false; }
   if (DADOS[vista]) {
@@ -690,7 +781,7 @@ function irParaBusca(filtros, admin) {
 function ligar() {
   // Ao voltar de um link com filtros, alguns navegadores avisam só por popstate; o segundo aviso é ignorado.
   for (const aviso of ["hashchange", "popstate"]) addEventListener(aviso, () => { if (location.hash !== navegar.hash) navegar(); });
-  addEventListener("scroll", () => { if (!$("v-buscar").hidden) navegar.rolagem = scrollY; if (!$("v-estados").hidden) navegar.rolagemEstados = scrollY; }, { passive: true });
+  addEventListener("scroll", () => { if (!$("v-buscar").hidden) navegar.rolagem = scrollY; if (!$("v-estados").hidden) navegar.rolagemEstados = scrollY; for (const [v, l] of Object.entries(LISTAS)) if (!$("v-" + v).hidden) l.estado.rolagem = scrollY; }, { passive: true });
   for (const aviso of ["scroll", "resize"]) addEventListener(aviso, acompanharGraficos, { passive: true });
   for (const g of GRAFICOS) $(g.id).addEventListener("focusin", () => avancar(g, 1));
   $("menu").onclick = () => { const aberto = $("navegacao").classList.toggle("aberto"); $("menu").setAttribute("aria-expanded", aberto); };
@@ -704,7 +795,7 @@ function ligar() {
     const a = ev.target.closest('a[href^="?"]');
     if (a && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
       ev.preventDefault();
-      if (a.hash === "#projetos" || a.hash === "#estados") { history.pushState(null, "", a.getAttribute("href")); navegar(); scrollTo(0, 0); return; }
+      if (["#projetos", "#estados", "#unidades", "#especies"].includes(a.hash)) { navegar.nova = true; history.pushState(null, "", a.getAttribute("href")); navegar(); scrollTo(0, 0); return; }
       const p = new URLSearchParams(a.getAttribute("href").split("#")[0]);
       irParaBusca(Object.fromEntries(CAMPOS.map(k => [k, p.get(k) || ""])), p.get("admin") === "1");
     }
@@ -737,6 +828,7 @@ function ligar() {
   $("e-limpar").onclick = () => { clearTimeout(esperaEstados); for (const c of ["q", "uf", "tema", "situacao", "de", "ate"]) $("e-" + c).value = ""; mudarEstados(); $("e-q").focus(); };
   $("mais-estados").onclick = () => { const de = filtroEstado.mostrar; filtroEstado.mostrar += 20; listarEstado(); $("lista-estados").children[de]?.querySelector("a").focus(); };
   $("csv-estados").onclick = () => baixarCsv(filtroEstado.achados, `a-cervo-${filtroEstado.uf}.csv`);
+  for (const l of Object.values(LISTAS)) l.ligar();
   $("limpar").onclick = () => { estado.filtros = { ordem: "relevancia" }; estado.admin = false; mostrarFiltros(); pesquisar(); $("q").focus(); };
   $("ordem").onchange = ev => { estado.filtros.ordem = ev.target.value; pesquisar(); };
   $("mais").onclick = () => { const de = estado.mostrar; estado.mostrar += 20; listar(); $("resultados").children[de]?.querySelector("a").focus(); };

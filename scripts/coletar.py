@@ -20,6 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import unquote
 
 import locais
+import natureza
 from comum import (BRUTOS, RAIZ, SEMPRE, baixar, data_por_extenso, em_paralelo, gravar_json, ler_json,
                    limpar, materia_ambiental, normalizar, sem_caixa_alta, numero_limpo)
 
@@ -133,10 +134,11 @@ def _senado_lista(par):
     dados = json.loads(baixar(f"{SENADO}/lista.json?tipo={tipo}&ano={ano}" + (f"&numero={numero[0]}" if numero else ""), espera=60))
     docs = ((dados.get("ListaDocumento") or {}).get("documentos") or {}).get("documento") or []
     docs = docs if isinstance(docs, list) else [docs]
-    return [{"id": d["id"], "tipo": tipo, "numero": d.get("numero", ""), "ano": d["anoassinatura"],
+    # "DSN" é o decreto sem número: só interessa o que criou uma unidade de conservação.
+    return [{"id": d["id"], "tipo": tipo if d.get("numero") else "DSN", "numero": d.get("numero", ""), "ano": d["anoassinatura"],
              "titulo": d["normaNome"], "ementa": " ".join((d.get("ementa") or "").split()),
-             "apelido": d.get("apelido", "")}
-            for d in docs if d.get("numero") and not d["tipo"].endswith("-sn")]
+             "apelido": d.get("apelido", ""), "data": d.get("dataassinatura", "")}
+            for d in docs if (d.get("numero") and not d["tipo"].endswith("-sn")) or tipo == "DEC"]
 
 
 RELACOES_SENADO = [("Revogação Permanente da Norma no Todo", "revogada_por"),
@@ -183,10 +185,13 @@ def senado(completo):
     tipos = {"LEI": "LEI", "DECRETO": "DEC", "DECRETO-LEI": "DEL"}
     do_mma = {(tipos[i["documento"]], numero_limpo(i["numero"]), i["ano"])
               for i in anteriores("mma") if i["documento"] in tipos}
-    achados = dict(antigos)
+    achados, sem_numero = dict(antigos), natureza.decretos_sem_numero()
     for lista in em_paralelo(_senado_lista, pares, 6):
         for d in lista:
-            if materia_ambiental(d["ementa"] + " " + d["apelido"]) or (d["tipo"], numero_limpo(d["numero"]), d["ano"]) in do_mma:
+            if d["tipo"] == "DSN":
+                if any(natureza.semelhanca(nome, d["ementa"]) >= 0.5 for nome in sem_numero.get("-".join(reversed(d["data"].split("/"))), [])):
+                    achados[d["id"]] = {**antigos.get(d["id"], {}), **d}
+            elif materia_ambiental(d["ementa"] + " " + d["apelido"]) or (d["tipo"], numero_limpo(d["numero"]), d["ano"]) in do_mma:
                 achados[d["id"]] = {**antigos.get(d["id"], {}), **d}
     for tipo, numero, ano in SEMPRE:
         if not any((i["tipo"], numero_limpo(i["numero"]), i["ano"]) == (tipo, numero, ano) for i in achados.values()):
@@ -562,7 +567,8 @@ def projetos_palmas(completo):
 FONTES = {"mma": mma, "senado": senado, "conama": conama, "cnrh": cnrh, "ana": ana, "anm": anm,
           "anvisa": anvisa, "tocantins": tocantins, "semarh": semarh, "naturatins": naturatins, "projetos_camara": projetos_camara, "projetos_senado": projetos_senado,
           "projetos_tocantins": projetos_tocantins, "projetos_palmas": projetos_palmas,
-          "municipios": locais.municipios, "estados": locais.estados}
+          "municipios": locais.municipios, "estados": locais.estados,
+          "unidades": natureza.unidades, "especies": natureza.especies}
 # No fim de cada legislatura, muitos projetos são arquivados de uma vez: a queda é esperada.
 QUEDA_ACEITA = {"projetos_camara": 0.1, "projetos_senado": 0.1, "projetos_tocantins": 0, "projetos_palmas": 0}
 

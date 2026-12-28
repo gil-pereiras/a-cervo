@@ -36,11 +36,11 @@
   "lidas": 1160
  },
  "tocantins": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
-  "total": 97,
+  "tentativa": "2026-12-28T19:46:27Z",
+  "sucesso": "2026-12-28T19:46:27Z",
+  "total": 99,
   "erro": null,
-  "lidas": 504
+  "lidas": 5287
  },
  "cnrh": {
   "tentativa": "2026-12-28T15:51:59Z",
@@ -49,9 +49,9 @@
   "erro": null
  },
  "senado": {
-  "tentativa": "2026-12-28T15:51:59Z",
-  "sucesso": "2026-12-28T15:51:59Z",
-  "total": 1572,
+  "tentativa": "2026-12-28T19:46:27Z",
+  "sucesso": "2026-12-28T19:46:27Z",
+  "total": 1738,
   "erro": null,
   "sem_resposta": 0
  },
@@ -110,5 +110,18 @@
   "total": 108,
   "erro": null,
   "falhas": {}
+ },
+ "unidades": {
+  "tentativa": "2026-12-28T19:45:59Z",
+  "sucesso": "2026-12-28T19:45:59Z",
+  "total": 3576,
+  "erro": null,
+  "referencia": "2026-07"
+ },
+ "especies": {
+  "tentativa": "2026-12-28T19:45:59Z",
+  "sucesso": "2026-12-28T19:45:59Z",
+  "total": 5034,
+  "erro": null
  }
 }

@@ -21,7 +21,8 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
 
 # Normas da planilha "Legislação Ambiental" do Arquivo do Senado que ficam fora dos anos ou das palavras procuradas.
 SEMPRE = [("LEI", "601", "1850"), ("LEI", "3311", "1886"), ("DEC", "8843", "1911"), ("DPL", "4421", "1921"), ("DEC", "23672", "1934"),
-          ("DEC", "1713", "1937"), ("LEI", "6453", "1977"), ("LEI", "7803", "1989"), ("DLG", "2", "1994")]
+          ("DEC", "1713", "1937"), ("LEI", "6453", "1977"), ("LEI", "7803", "1989"), ("DLG", "2", "1994"),
+          ("DEC", "45954", "1959"), ("DEC", "73684", "1974"), ("DEC", "84019", "1979")]  # estes três criaram unidades de conservação
 
 
 def baixar(url, tentativas=3, espera=40, corpo=None, cabecalhos=None, contexto=None):
@@ -130,7 +131,7 @@ def gravar_json(caminho, dados, compacto=False):
 AMBIENTAL = re.compile(
     r"meio ambiente|ambienta(l|is)\b|ecolog|florest|\bfauna\b|\bflora\b|silvestre|biodiversidade|"
     r"diversidade biologica|unidades? de conservacao|parques? (naciona|estadua|natura|ecolog)|"
-    r"reservas? (biologic|extrativist|particular|natura)|estac(ao|oes) ecologic|"
+    r"reservas? (biologic|extrativist|particular|natura)|monumentos? natura(l|is)|estac(ao|oes) ecologic|"
     r"areas? de (protecao|preservacao|relevante interesse)|\bapa\b|\bpesca|pesqueir|aquicultura|"
     r"recursos hidricos|codigo de aguas|aguas subterraneas|bacias? hidrografic|seguranca de barragens|"
     r"saneamento|abastecimento de agua|esgot(o|amento sanitario)|residuos|\blixo|reciclag|logistica reversa|agrotoxic|"

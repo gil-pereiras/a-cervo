@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { paraNorma, esferaDe, indexar, filtrar, citar, csv, escapar, normalizar, conferirTermo, paraProjeto, filtrarProjetos, enderecos, paraModal, palavrasChave } from "../site/js/comum.js";
+import { paraNorma, esferaDe, indexar, filtrar, citar, csv, escapar, normalizar, conferirTermo, paraProjeto, filtrarProjetos, enderecos, paraModal, palavrasChave, paraUnidade, filtrarUnidades, paraEspecie, filtrarEspecies, planilha } from "../site/js/comum.js";
 
 const ler = n => JSON.parse(readFileSync(new URL(`../site/dados/${n}.json`, import.meta.url)));
 const resumo = ler("resumo");
@@ -98,4 +98,21 @@ test("municípios e outros estados: filtro por município e citação com o esta
   assert.match(c[1].texto, /^GURUPI \(TO\)\. Lei Municipal nº 1.* Gurupi: Prefeitura Municipal, 2020\./);
   assert.match(c[2].texto, /^DISTRITO FEDERAL\. .* Brasília, DF: Governo do Distrito Federal, 2020\./);
   assert.deepEqual(c.map(x => x.chamada), ["(Goiás, 2020)", "(Gurupi, 2020)", "(Distrito Federal, 2020)"]);
+});
+
+test("unidades de conservação e espécies: busca sem acento nem hífen, filtros e ordem", () => {
+  const cat = [["Parque", "Proteção Integral"], ["Área de Proteção Ambiental", "Uso Sustentável"]];
+  const u = [["1", "Parque Estadual do Cantão", 0, ["TO"], 1, 1998, "Lei nº 996, de 14/07/1998", "to-lei-996-1998", "Caseara, Pium", 1, 1, "Naturatins", 90000, "Amazônia"],
+    ["2", "Área de Proteção Ambiental Serra da Tabatinga", 1, ["MA", "TO"], 0, 1990, "Decreto nº 99.278, de 06/06/1990", "", "Ponte Alta (TO)", 0, 0, "ICMBio", 60000, "Cerrado"],
+    ["3", "Parque Nacional do Abismo", 0, ["GO"], 0, 1990, "Decreto s/nº, de 05/06/1990", "", "Goiás", 0, 0, "ICMBio", 99000, "Cerrado"]].map(l => paraUnidade(l, cat));
+  const ids = f => filtrarUnidades(u, f).map(x => x.codigo);
+  assert.deepEqual(ids({}), ["1", "3", "2"]);
+  assert.deepEqual(ids({ ordem: "nome" }), ["3", "1", "2"]); // Abismo, Cantão, Serra: a categoria não conta
+  assert.deepEqual(ids({ ordem: "maiores" }), ["3", "1", "2"]);
+  assert.deepEqual([ids({ q: "cantao" }), ids({ q: "tocantins" }), ids({ q: "996" }), ids({ q: "99278" }), ids({ q: "99" })], [["1"], ["1", "2"], ["1"], ["2"], []]);
+  assert.deepEqual([ids({ uf: "TO", grupo: "Uso Sustentável" }), ids({ esfera: "Federal", categoria: "Parque" }), ids({ bioma: "Amazônia" }), ids({ norma: "to-lei-996-1998" })], [["2"], ["3"], ["1"], ["1"]]);
+  const e = [["Panthera onca", "onça-pintada", 0, "Felidae", "Carnivora", 0, 0], ["Araucaria angustifolia", "araucária", 1, "Araucariaceae", "", 1, 1]].map(l => paraEspecie(l, { grupos: ["Mamíferos", "Plantas"], listas: [["Outros animais", "2026", "a"], ["Plantas", "2026", ""]] }));
+  const nomes = f => filtrarEspecies(e, f).map(x => x.nome);
+  assert.deepEqual([nomes({}), nomes({ q: "Onca pintada" }), nomes({ q: "onça-pintada" }), nomes({ risco: "EN" }), nomes({ norma: "a" })], [["Araucaria angustifolia", "Panthera onca"], ["Panthera onca"], ["Panthera onca"], ["Araucaria angustifolia"], ["Panthera onca"]]);
+  assert.equal(planilha(["A"], [["=1"], ['b"c']]), '\ufeff"A"\r\n"\'=1"\r\n"b""c"');
 });

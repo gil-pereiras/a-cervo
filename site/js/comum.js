@@ -116,13 +116,13 @@ export function citar(n, autorias, hoje = new Date()) {
     semEmenta: !ementa && n.tipo !== "Constituição" };
 }
 
-export function csv(normas, temas) {
+export function planilha(cabecalho, linhas) {
   // Células que começam com = + - @ seriam lidas como fórmula pela planilha.
   const c = v => `"${String(v ?? "").replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
-  const linhas = normas.map(n => [n.titulo, n.tipo, n.orgao, esferaDe(n), n.data, SITUACOES[n.situacao].nome,
-    n.temas.map(t => temas[t]).join("; "), n.ementa, n.link, n.fonte].map(c).join(";"));
-  return "\ufeff" + [["Norma", "Tipo", "Órgão", "Esfera", "Data", "Situação", "Temas", "Ementa", "Link", "Fonte"].map(c).join(";"), ...linhas].join("\r\n");
+  return "\ufeff" + [cabecalho, ...linhas].map(l => l.map(c).join(";")).join("\r\n");
 }
+export const csv = (normas, temas) => planilha(["Norma", "Tipo", "Órgão", "Esfera", "Data", "Situação", "Temas", "Ementa", "Link", "Fonte"],
+  normas.map(n => [n.titulo, n.tipo, n.orgao, esferaDe(n), n.data, SITUACOES[n.situacao].nome, n.temas.map(t => temas[t]).join("; "), n.ementa, n.link, n.fonte]));
 
 // ------------------------------------------------------------ projetos de lei
 export const CASAS = { camara: "Câmara dos Deputados", senado: "Senado Federal", tocantins: "Assembleia do Tocantins", palmas: "Câmara de Palmas" };
@@ -156,11 +156,52 @@ export function paraModal(endereco) {
   u.protocol = "https:"; // uma página segura não mostra documento por endereço http
   return { url: u.href, pdf: ABRE_NO_MODAL[u.hostname] };
 }
+/** Confere se todas as palavras da consulta estão no texto. Números precisam bater inteiros. */
+function procura(consulta) {
+  const termos = termosDe(consulta || "").map(t => /^\d+$/.test(t) ? new RegExp(`(^|\\D)${t}(\\D|$)`) : t.length > 5 ? t.replace(/(oes|ais|eis|ens|es|s)$/, "") : ` ${t}`);
+  return texto => termos.every(t => t instanceof RegExp ? t.test(texto) : texto.includes(t));
+}
 export function filtrarProjetos(projetos, f) {
-  const termos = termosDe(f.q || "").map(t => /^\d+$/.test(t) ? new RegExp(`(^|\\D)${t}(\\D|$)`) : t.length > 5 ? t.replace(/(oes|ais|eis|ens|es|s)$/, "") : ` ${t}`);
-  const saida = projetos.filter(p => (!f.casa || p.casa === f.casa) && (!f.fase || p.fase === +f.fase) && (!f.tema || p.temas.includes(f.tema)) &&
-    (!f.muda || p.muda.includes(f.muda)) && termos.every(t => t instanceof RegExp ? t.test(p._tudo) : p._tudo.includes(t)));
+  const serve = procura(f.q), saida = projetos.filter(p => (!f.casa || p.casa === f.casa) && (!f.fase || p.fase === +f.fase) && (!f.tema || p.temas.includes(f.tema)) &&
+    (!f.muda || p.muda.includes(f.muda)) && serve(p._tudo));
   return f.ordem === "novos" ? saida.sort((a, b) => b.data.localeCompare(a.data)) : saida;
+}
+
+// ------------------------------------------------------------ unidades de conservação e espécies ameaçadas
+export const ESTADOS = { AC: "Acre", AL: "Alagoas", AM: "Amazonas", AP: "Amapá", BA: "Bahia", CE: "Ceará", DF: "Distrito Federal", ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MG: "Minas Gerais", MS: "Mato Grosso do Sul", MT: "Mato Grosso",
+  PA: "Pará", PB: "Paraíba", PE: "Pernambuco", PI: "Piauí", PR: "Paraná", RJ: "Rio de Janeiro", RN: "Rio Grande do Norte", RO: "Rondônia", RR: "Roraima", RS: "Rio Grande do Sul", SC: "Santa Catarina", SE: "Sergipe", SP: "São Paulo", TO: "Tocantins" };
+export const ESFERAS_UC = ["Federal", "Estadual", "Municipal"];
+export const RISCOS = [["VU", "Vulnerável"], ["EN", "Em perigo"], ["CR", "Criticamente em perigo"], ["CR (PE)", "Possivelmente extinta"], ["EW", "Extinta na natureza"]];
+const COLUNAS_UNIDADE = ["codigo", "nome", "categoria", "ufs", "esfera", "ano", "ato", "norma", "municipios", "plano", "conselho", "orgao", "area", "bioma"];
+const COLUNAS_ESPECIE = ["nome", "popular", "grupo", "familia", "ordemBio", "risco", "lista"];
+const comColunas = (linha, colunas) => Object.fromEntries(colunas.map((c, i) => [c, linha[i]]));
+// A busca trata hífen e apóstrofo como espaço: "onca pintada" encontra "onça-pintada".
+const pesquisavel = t => ` ${normalizar(t).replace(/[-'’´/(),]+/g, " ")} `;
+
+export function paraUnidade(linha, categorias) {
+  const u = comColunas(linha, COLUNAS_UNIDADE);
+  [u.tipo, u.grupo] = categorias[u.categoria];
+  u._tudo = pesquisavel(`${u.nome} ${u.tipo} ${u.municipios} ${u.ufs.map(x => ESTADOS[x]).join(" ")} ${u.ato} ${u.bioma} ${u.orgao}`);
+  // O nome sem a categoria, para a ordem alfabética não juntar todos os parques.
+  u._ordem = normalizar(u.nome).replace(/^(reserva particular do patrimonio natural|area de protecao ambiental|area de relevante interesse ecologico|refugio de vida silvestre|reserva de desenvolvimento sustentavel|estacao ecologica|reserva (biologica|extrativista)|monumento natural|parque|floresta)\s+((nacional|estadual|municipal|natural)\s+)*((d[aeo]s?|e)\s+)?/, "");
+  return u;
+}
+export function filtrarUnidades(unidades, f) {
+  const serve = procura(f.q), saida = unidades.filter(u => (!f.uf || u.ufs.includes(f.uf)) && (!f.categoria || u.tipo === f.categoria) && (!f.grupo || u.grupo === f.grupo) &&
+    (!f.bioma || u.bioma === f.bioma) && (!f.esfera || ESFERAS_UC[u.esfera] === f.esfera) && (!f.norma || u.norma === f.norma) && serve(u._tudo));
+  const nome = (a, b) => a._ordem.localeCompare(b._ordem);
+  return saida.sort(f.ordem === "nome" ? nome : f.ordem === "maiores" ? (a, b) => b.area - a.area || nome(a, b) : (a, b) => b.ano - a.ano || nome(a, b));
+}
+export function paraEspecie(linha, { grupos, listas }) {
+  const x = comColunas(linha, COLUNAS_ESPECIE);
+  x.grupo = grupos[x.grupo]; [x.nomeLista, x.anoLista, x.norma] = listas[x.lista];
+  x._tudo = pesquisavel(`${x.nome} ${x.popular} ${x.grupo} ${x.familia} ${x.ordemBio}`);
+  return x;
+}
+export function filtrarEspecies(especies, f) {
+  const serve = procura(f.q);
+  return especies.filter(x => (!f.grupo || x.grupo === f.grupo) && (!f.risco || RISCOS[x.risco][0] === f.risco) && (!f.norma || x.norma === f.norma) && serve(x._tudo))
+    .sort((a, b) => a.nome.localeCompare(b.nome));
 }
 
 // ------------------------------------------------------------ glossário
