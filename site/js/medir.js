@@ -3,7 +3,7 @@
 import { normalizar } from "./comum.js";
 
 /** O nome escolhido no GoatCounter (o começo de https://NOME.goatcounter.com). Vazio, nada é contado. */
-export const CODIGO = "";
+export const CODIGO = "a-cervo";
 /** Só o endereço publicado conta: cópias, testes e a versão aberta dentro de outra página ficam de fora. */
 const ENDERECO = "gil-pereiras.github.io";
 const RECUSA = "nao-medir", ESPERA = 2500;
