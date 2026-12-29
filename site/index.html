@@ -339,6 +339,18 @@
       <li><strong>Tratados e documentos:</strong> a lista é uma seleção do a-Cervo, feita à mão, e não muda na atualização semanal. Os resumos foram escritos com ajuda de inteligência artificial. Links de fora do governo brasileiro vieram de pesquisa na internet e podem ter mudado.</li>
       <li><strong>Relações entre normas:</strong> parte foi identificada pela leitura automática das ementas. Quando a situação de uma norma mudou por esse motivo, a página dela avisa.</li>
     </ul>
+    <div id="medicao" hidden>
+      <h2 id="h-medicao" tabindex="-1">Como medimos o uso</h2>
+      <p>Para saber se a plataforma está sendo útil e o que falta nela, contamos as visitas com o <a href="https://www.goatcounter.com/">GoatCounter</a>, um contador que não usa cookies. São contados:</p>
+      <ul>
+        <li>as páginas e os documentos abertos, as palavras buscadas e os filtros usados;</li>
+        <li>quantas vezes cada norma foi favoritada ou citada, as planilhas baixadas e os avisos de erro iniciados, sem o texto deles;</li>
+        <li>o site de onde a visita veio, o país e o estado, o idioma, o navegador, o sistema e o tamanho da tela.</li>
+      </ul>
+      <p>Ficam guardados só os totais: eles não mostram quem fez cada busca. O endereço de internet (IP) serve apenas para não contar a mesma visita duas vezes: fica até oito horas na memória e não é gravado. Buscas com e-mail, link ou número longo, como CPF, não são enviadas. Mesmo assim, evite digitar dados pessoais. Os totais ficam em servidores na Finlândia e na Alemanha.</p>
+      <p><label class="chave"><input type="checkbox" id="nao-medir"> <span>Não contar minhas visitas neste navegador</span></label></p>
+      <p id="aviso-medir" role="status" aria-live="polite"></p>
+    </div>
     <h2>Encontrou um erro?</h2>
     <p>Pode haver erro nosso ou informação que a fonte não confirma. Use “Reportar erro” na página da norma ou aqui. Cada aviso é conferido em fonte oficial antes de qualquer mudança. <button type="button" class="texto reportar" data-reportar="" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4m0 0h12.500l-2.500 4.500 2.500 4.500H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Reportar erro</button></p>
     <h2>Licença dos dados</h2>
@@ -356,6 +368,7 @@
   <p>Idealizado por: <strong>Gil Pereira</strong>, acadêmico de Engenharia Ambiental da UFT.<br>Contato: <a href="mailto:gilvan.pereira@uft.edu.br">gilvan.pereira@uft.edu.br</a><br><span class="com-ponto"><button type="button" class="texto reportar" data-reportar="" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4m0 0h12.500l-2.500 4.500 2.500 4.500H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Reportar erro</button>.</span></p>
   <p>Esta plataforma não é um instrumento oficial da Universidade Federal do Tocantins.<br>O conteúdo é público e pode ser usado; ao usar, mencione o <span class="nome">a-Cervo</span>.</p>
   <p id="rodape-data"></p>
+  <p id="rodape-medicao" hidden>Contamos as visitas sem cookies. <a href="#sobre" id="ver-medicao">Saiba mais</a></p>
 </div></footer>
 
 <dialog id="ajuda" aria-labelledby="ajuda-titulo" aria-describedby="ajuda-texto">

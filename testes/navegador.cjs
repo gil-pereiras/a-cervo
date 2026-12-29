@@ -427,6 +427,31 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
     await p.goto(base + "?e-uf=ac#estados"); await p.waitForSelector("#lista-estados li"); assert.match(await p.textContent("#e-aviso"), /mais nova nesse sistema é de 2008/);
     await p.goto(base + "?e-uf=constructor#estados"); await p.waitForSelector("#e-com li"); assert.ok(await p.isHidden("#e-aviso"));
   });
+  await passo("medição de uso: só no endereço publicado, com totais, e com opção de recusar", async () => {
+    // O endereço publicado é imitado com os arquivos daqui, e o que iria para o contador é só anotado.
+    const montar = async (codigo, referer) => {
+      const c = await contexto({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" }), q = await c.newPage(), conta = [];
+      await c.route("https://gil-pereiras.github.io/a-cervo/**", r => { const nome = new URL(r.request().url()).pathname.slice(9) || "index.html", arq = path.join(SITE, nome); let corpo = fs.readFileSync(arq);
+        if (nome === "js/medir.js") corpo = String(corpo).replace(/CODIGO = "[^"]*"/, `CODIGO = "${codigo}"`);
+        return r.fulfill({ body: corpo, contentType: TIPOS[path.extname(arq)] }); });
+      await c.route("https://*.goatcounter.com/**", r => { const u = new URL(r.request().url()); conta.push(Object.fromEntries(u.searchParams)); return r.fulfill({ status: 200, body: "" }); });
+      return { c, q, conta, espera: async p => { for (let i = 0; i < 80 && !conta.some(x => x.p === p); i++) await q.waitForTimeout(50); assert.ok(conta.some(x => x.p === p), `faltou "${p}" em ${conta.map(x => x.p).join(" | ")}`); return conta.find(x => x.p === p); } };
+    };
+    const publicado = "https://gil-pereiras.github.io/a-cervo/", { c, q, conta, espera } = await montar("teste");
+    await q.goto(publicado + "?utm_campaign=sala&q=segredo", { referer: "https://www.uft.edu.br/" });
+    const inicio = await espera("/"); assert.equal(inicio.t, "Página inicial"); assert.equal(inicio.q, "?utm_campaign=sala"); assert.match(inicio.r, /uft\.edu\.br/); assert.equal(inicio.e, undefined);
+    await q.fill("#q-rapida", "Resíduos Sólidos"); await q.press("#q-rapida", "Enter"); await q.waitForSelector("#resultados li"); await espera("/buscar");
+    await q.locator("#resultados h2 a").first().click(); await q.waitForSelector("#v-norma h1"); assert.equal((await espera("busca: residuos solidos")).e, "true");
+    assert.ok(conta.some(x => /^\/norma\/.+/.test(x.p) && x.t)); await q.click("#v-norma .estrela"); await q.waitForFunction(() => localStorage.getItem("favoritos")); await q.waitForTimeout(100); assert.ok(conta.some(x => /^favoritou: /.test(x.p)));
+    await q.goto(publicado + "#glossario"); await q.waitForSelector("#termos div"); await q.fill("#q-glossario", "xyzabc"); await espera("busca em glossário sem resultado: xyzabc");
+    await q.goto(publicado + "#buscar"); await q.waitForSelector("#resultados li"); const antes = conta.length; await q.fill("#q", "fulana@uft.edu.br"); await q.waitForTimeout(2900); assert.equal(conta.length, antes);
+    await q.click("#mais-filtros summary"); await q.selectOption("#f-tema", { label: "Resíduos sólidos" }).catch(() => q.selectOption("#f-tema", { index: 1 })); await q.waitForTimeout(150); assert.ok(conta.some(x => /^filtro: tema = ./.test(x.p)));
+    await q.click("#ver-medicao"); await q.waitForSelector("#medicao:not([hidden])"); await q.waitForFunction(() => document.activeElement.id === "h-medicao"); assert.deepEqual(await c.cookies(), []);
+    await q.check("#nao-medir"); assert.match(await q.textContent("#aviso-medir"), /não são mais contadas/); const depois = conta.length;
+    await q.click('#navegacao a[href="#linha"]'); await q.waitForSelector("#v-linha:not([hidden])"); await q.reload(); await q.waitForSelector("#v-linha:not([hidden])"); await q.waitForTimeout(200); assert.equal(conta.length, depois); await c.close();
+    const vazio = await montar(""); await vazio.q.goto(publicado + "#sobre"); await vazio.q.waitForSelector("#fontes table"); assert.ok(await vazio.q.isHidden("#medicao") && await vazio.q.isHidden("#rodape-medicao")); assert.equal(vazio.conta.length, 0); await vazio.c.close();
+    await p.goto(base + "#sobre"); await p.waitForSelector("#fontes table"); assert.ok(await p.isHidden("#medicao")); // fora do endereço publicado, nada aparece nem é contado
+  });
   await passo("busca não aceita HTML do endereço", async () => { await p.goto(base + "?q=%3Cimg%20src%3Dx%20onerror%3Dwindow.furo%3D1%3E#buscar"); await p.waitForTimeout(800); assert.equal(await p.evaluate(() => window.furo), undefined); });
   await passo("endereço inexistente avisa", async () => { await p.goto(base + "#norma-nao-existe"); await p.waitForSelector("text=Norma não encontrada"); });
   await passo("sem conexão, avisa em vez de travar", async () => { await p.route("**/dados/normas.json", r => r.abort()); await p.goto(base + "?z=1#buscar"); await p.waitForSelector("text=Não foi possível carregar as normas"); });

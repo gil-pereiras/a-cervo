@@ -27,6 +27,20 @@ python3 -m http.server 8000 --directory site
 
 Abra `http://localhost:8000`. Abrir o `index.html` direto da pasta não funciona, porque o navegador bloqueia a leitura dos dados.
 
+## Como o uso é medido
+
+A plataforma conta as visitas no [GoatCounter](https://www.goatcounter.com/), sem cookies e só em totais. O código está em `site/js/medir.js`: `CODIGO` guarda o nome da conta (o começo de `https://NOME.goatcounter.com`) e, vazio, desliga tudo. Só o endereço publicado no GitHub Pages é contado.
+
+No painel do GoatCounter, o campo de filtro separa os números pelo começo do nome:
+
+- `/norma/`: normas mais abertas; os outros nomes com `/` são as páginas;
+- `busca`: palavras buscadas, com `sem resultado` nas que não acharam nada;
+- `documento`, `site externo`, `filtro`, `favoritou`, `citação`, `planilha` e `reportou erro`: o que as pessoas fizeram.
+
+Para o painel mostrar os estados do Brasil, inclua `BR` na lista de países com região, nas configurações de coleta. Deixe desligada a opção de guardar cada visita em separado: o texto de "Sobre os dados" promete que só os totais ficam guardados. Quem mudar o que é contado precisa mudar também esse texto.
+
+Links de divulgação podem levar o nome da campanha: `?utm_campaign=sala`.
+
 ## Como está organizado
 
 | Pasta | Conteúdo |

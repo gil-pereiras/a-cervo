@@ -1,6 +1,7 @@
 import { SITUACOES, ESFERAS, localDe, esferaDe, paraNorma, escapar as e, numero, ano, normalizar, porExtenso, termosDe, indexar, filtrar, citar, csv, conferirTermo, DEFINICAO, CASAS, FASES, paraProjeto, enderecos, filtrarProjetos, paraModal, palavrasChave, planilha, ESTADOS, ESFERAS_UC, RISCOS, paraUnidade, filtrarUnidades, paraEspecie, filtrarEspecies } from "./comum.js";
 
 import { comecar, convidar, ligarAjuda } from "./ajuda.js";
+import { ligada, recusou, recusar, contarPagina, contarAcao, contarBusca, contarPendente } from "./medir.js";
 
 const $ = id => document.getElementById(id);
 const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma", "estados", "unidades", "especies", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre"];
@@ -61,6 +62,7 @@ function pintarEstrelas() {
 function alternarFavorito(id) {
   const l = favoritos.ler(), tinha = l.includes(id), guardou = favoritos.gravar(tinha ? l.filter(i => i !== id) : [id, ...l]);
   pintarEstrelas();
+  if (!tinha) contarAcao("favoritou", norma(id)?.titulo);
   if ($("v-favoritos").hidden) return;
   // A norma retirada continua na tela até a pessoa sair da página: dá para voltar atrás na mesma estrela.
   $("aviso-favoritos").textContent = !guardou ? AVISO_SEM_MEMORIA : tinha ? "Norma retirada. Para voltar atrás, toque de novo na estrela." : "Norma guardada de novo.";
@@ -268,9 +270,11 @@ async function pesquisar() {
   estado.achados = filtrar(estado.admin ? [...publicas, ...internas] : publicas, estado.filtros);
   estado.mostrar = 20;
   listar();
+  contarBusca("", estado.filtros.q, estado.achados.length);
 }
 const baixarCsv = (lista, nome) => baixarPlanilha(csv(lista, resumo.temas), nome);
 function baixarPlanilha(texto, nome) {
+  contarAcao("planilha", nome);
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv" })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function listar() {
@@ -348,6 +352,7 @@ async function buscarEstado() {
     try { await carregarEstado(uf); } catch { if (vez === buscarEstado.vez) $("n-estados").textContent = "Não foi possível carregar as normas. Verifique a conexão e tente de novo."; return; }
     if (vez !== buscarEstado.vez) return;
     filtroEstado.achados = filtrar(normasEstados[uf], { ...filtroEstado, q });
+    contarBusca("outros estados", q, filtroEstado.achados.length);
   }
   listarEstado();
 }
@@ -401,6 +406,7 @@ function listarProjetos() {
   $("p-muda").innerHTML = alvo ? `Só projetos que querem mudar a ${linkNorma(alvo.id)}.` : "";
   $("lista-projetos").innerHTML = achados.slice(0, filtroProjetos.mostrar).map(p => itemProjeto(p, termos)).join("");
   $("mais-projetos").hidden = achados.length <= filtroProjetos.mostrar;
+  contarBusca("projetos de lei", filtroProjetos.q, achados.length);
 }
 function mudarProjetos() {
   filtroProjetos.q = $("pq").value.trim(); filtroProjetos.ordem = $("p-ordem").value === "novos" ? "novos" : "";
@@ -436,6 +442,7 @@ function criarLista({ vista, prefixo, campos, padrao, um, muitos, vazio, carrega
     const n = l.f.norma && norma(l.f.norma);
     el("norma").hidden = !n; el("norma").innerHTML = n ? `Só o que está ligado a: ${linkNorma(n.id)}. <button type="button" class="texto">Ver todas</button>` : "";
     listar();
+    contarBusca(vista === "unidades" ? "unidades de conservação" : "espécies ameaçadas", l.f.q, l.achados.length);
   };
   const mudou = () => {
     for (const c of todos) l.f[c] = el(c).value.trim();
@@ -523,6 +530,7 @@ async function abrirNorma(id) {
   if (location.hash !== "#norma-" + id) return;
   const n = norma(id);
   if (!n) { alvo.innerHTML = '<h1 tabindex="-1">Norma não encontrada</h1><p>O endereço pode ter mudado. <a href="#buscar">Volte para a busca</a>.</p>'; return; }
+  contarPagina("/norma/" + id, n.titulo);
   const s = SITUACOES[n.situacao], licao = estudo.trilha.flatMap(m => m.normas).find(x => x.id === id);
   const grupos = ORDEM_RELACOES.map(r => [r, n.relacoes.filter(x => x[0] === r)]).filter(g => g[1].length);
   alvo.innerHTML = `<p>${voltar(origem.norma || (deOutroEstado(id) ? "estados" : "buscar"))}</p>
@@ -598,6 +606,7 @@ function pintarGlossario() {
   const lista = todos.filter(([t]) => normalizar(t[0] + " " + t[1]).includes(q));
   $("n-glossario").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "termo" : "termos"}` : "Nenhum termo encontrado.";
   $("termos").innerHTML = lista.map(([[t, d, ids], meu]) => { const n = (ids || []).filter(norma); return `<div><dt tabindex="-1">${e(t)}</dt><dd>${e(d)}${n.length ? ` <span class="nota">Veja: ${n.map(i => linkNorma(i)).join("; ")}.</span>` : ""}${meu ? `<div class="seu"><span class="nota">Adicionado por você, só neste aparelho.</span><a href="${e(sugestao([t, d, n]))}">Sugerir para todos por e-mail<span class="so-leitor">: ${e(t)}</span></a><button type="button" class="texto" data-remover-termo="${e(t)}">Remover<span class="so-leitor"> ${e(t)}</span></button></div>` : ""}</dd></div>`; }).join("");
+  contarBusca("glossário", bruto, lista.length);
   const falta = q.length > 1 && !todos.some(([t]) => normalizar(t[0]).includes(q));
   $("oferta-termo").hidden = !falta || !$("form-termo").hidden;
   $("oferta-termo").firstElementChild.textContent = `“${bruto}” ainda não é um termo do glossário.`;
@@ -714,6 +723,7 @@ function abrirCitacao(id) {
   const aviso = ok => $("copiado").textContent = ok ? "Copiado." : "O navegador não permitiu copiar. Selecione o texto e copie.";
   $("copiar-ref").onclick = async () => aviso(await copiar(c.texto, html));
   $("copiar-cha").onclick = async () => aviso(await copiar(c.chamada));
+  contarAcao("citação", n.titulo);
   $("citar").showModal();
 }
 
@@ -750,6 +760,7 @@ async function navegar() {
   if (id) return abrirNorma(id);
   const titulo = $("t-" + vista);
   document.title = vista === "painel" ? "a-Cervo" : `${titulo.textContent} | a-Cervo`;
+  contarPagina(vista === "painel" ? "/" : "/" + vista, vista === "painel" ? "Página inicial" : titulo.textContent);
   if (vista === "painel") { pintarPainel(); if (anterior !== "painel") montarGraficos(); }
   if (vista === "sobre") pintarSobre();
   if (vista === "projetos") await pintarProjetos();
@@ -768,9 +779,13 @@ async function navegar() {
     catch { titulo.insertAdjacentHTML("afterend", '<p class="aviso" role="alert">Não foi possível carregar esta parte. Verifique a conexão e recarregue a página.</p>'); }
   }
   if (focar) titulo.focus({ preventScroll: true });
+  if (navegar.medicao) { navegar.medicao = false; mostrarMedicao(); }
   if (vista === "painel") { if (navegar.ajuda) comecar(); else convidar(); }
   navegar.ajuda = false;
 }
+/** O link do rodapé leva direto ao trecho de "Sobre os dados" que explica a medição. */
+const mostrarMedicao = () => { $("medicao").scrollIntoView(); $("h-medicao").focus({ preventScroll: true }); };
+const contarFiltro = s => { if (s.value && s.labels[0]) contarAcao("filtro", `${s.labels[0].textContent.toLowerCase()} = ${s.selectedOptions[0].textContent}`); };
 /** Links do tipo ?tema=agua#buscar mudam os filtros sem recarregar a página. */
 function irParaBusca(filtros, admin) {
   estado.filtros = { ordem: "relevancia", ...filtros };
@@ -780,6 +795,13 @@ function irParaBusca(filtros, admin) {
 }
 
 function ligar() {
+  if (ligada()) {
+    $("medicao").hidden = $("rodape-medicao").hidden = false;
+    $("nao-medir").checked = recusou();
+    $("nao-medir").onchange = ev => { $("aviso-medir").textContent = !recusar(ev.target.checked) ? "Este navegador não deixa guardar a escolha." : ev.target.checked ? "Pronto: suas visitas neste navegador não são mais contadas." : "Suas visitas voltaram a ser contadas."; };
+    $("ver-medicao").onclick = ev => { if (!$("v-sobre").hidden) { ev.preventDefault(); mostrarMedicao(); } else navegar.medicao = true; };
+    addEventListener("pagehide", contarPendente);
+  }
   // Ao voltar de um link com filtros, alguns navegadores avisam só por popstate; o segundo aviso é ignorado.
   for (const aviso of ["hashchange", "popstate"]) addEventListener(aviso, () => { if (location.hash !== navegar.hash) navegar(); });
   addEventListener("scroll", () => { if (!$("v-buscar").hidden) navegar.rolagem = scrollY; if (!$("v-estados").hidden) navegar.rolagemEstados = scrollY; for (const [v, l] of Object.entries(LISTAS)) if (!$("v-" + v).hidden) l.estado.rolagem = scrollY; }, { passive: true });
@@ -787,6 +809,8 @@ function ligar() {
   for (const g of GRAFICOS) $(g.id).addEventListener("focusin", () => avancar(g, 1));
   $("menu").onclick = () => { const aberto = $("navegacao").classList.toggle("aberto"); $("menu").setAttribute("aria-expanded", aberto); };
   document.addEventListener("click", ev => {
+    const link = ev.target.closest('a[href^="http"]');
+    if (link) link.dataset.doc ? contarAcao("documento", link.dataset.doc) : contarAcao("site externo", link.hostname);
     const c = ev.target.closest("[data-citar]"); if (c) return abrirCitacao(c.dataset.citar);
     const r = ev.target.closest("[data-reportar]"); if (r) return abrirReporte(r.dataset.reportar);
     const f = ev.target.closest("[data-favorito]"); if (f) return alternarFavorito(f.dataset.favorito);
@@ -803,6 +827,7 @@ function ligar() {
   });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { $("dica").hidden = true; if ($("navegacao").classList.contains("aberto")) { $("menu").click(); $("menu").focus(); } } });
   document.addEventListener("change", ev => {
+    if (ev.target.matches("#v-buscar select, #v-estados select, #v-unidades select, #v-especies select, #v-projetos select") && !ev.target.closest(".ordem")) contarFiltro(ev.target);
     const id = ev.target.dataset?.lida; if (!id) return;
     const s = lidas.ler(); ev.target.checked ? s.add(id) : s.delete(id); lidas.gravar(s); pintarProgresso();
   });
@@ -810,6 +835,7 @@ function ligar() {
     ev.preventDefault();
     // Com a busca avançada fechada, os filtros dela não valem: o aluno não os veria.
     const q = $("q-rapida").value.trim(), usar = $("avancada").open;
+    if (usar) document.querySelectorAll("#avancada select").forEach(contarFiltro);
     irParaBusca({ q, ...(usar && Object.fromEntries(CAMPOS.slice(1).map(c => [c, $("a-" + c).value]))) }, usar ? $("a-admin").checked : estado.admin);
   };
   $("admin-painel").onchange = ev => { estado.admin = $("a-admin").checked = ev.target.checked; navegar.refazer = true; gravarEndereco(); pintarPainel(); };
@@ -863,6 +889,7 @@ function ligar() {
   $("leitor").onclose = () => $("moldura").replaceChildren();
   // A ajuda percorre a página inicial: de outra página, primeiro volta para ela.
   $("ir-ajuda").onclick = () => { if (!$("v-painel").hidden) return comecar(); navegar.ajuda = true; location.hash = "#painel"; };
+  $("enviar-reporte").onclick = () => contarAcao("reportou erro"); // só que houve um aviso: o texto dele não é enviado
   $("form-reporte").oninput = montarReporte;
   $("form-reporte").onsubmit = ev => ev.preventDefault();
   $("copiar-reporte").onclick = async () => { $("aviso-reporte").textContent = await copiar(`Para: ${CONTATO}\n\n${mensagemReporte()}`) ? "Mensagem copiada. Cole em um e-mail e envie." : "Não foi possível copiar. Use o botão de e-mail."; };

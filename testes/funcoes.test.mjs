@@ -4,11 +4,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { paraNorma, esferaDe, indexar, filtrar, citar, csv, escapar, normalizar, conferirTermo, paraProjeto, filtrarProjetos, enderecos, paraModal, palavrasChave, paraUnidade, filtrarUnidades, paraEspecie, filtrarEspecies, planilha } from "../site/js/comum.js";
 
+import { termoContado, ligada, CODIGO } from "../site/js/medir.js";
+
 const ler = n => JSON.parse(readFileSync(new URL(`../site/dados/${n}.json`, import.meta.url)));
 const resumo = ler("resumo");
 const normas = ler("normas").map(l => { const n = paraNorma(l); return indexar(n, resumo.apelidos[n.id], resumo.temas); });
 const por = id => normas.find(n => n.id === id), primeiro = q => filtrar(normas, { q })[0]?.id;
 const dia = new Date(2026, 11, 27);
+
+test("medição: junta buscas iguais e não envia o que parece dado pessoal", () => {
+  for (const [q, certo] of [["Resíduos  Sólidos ", "residuos solidos"], ["Lei 12.305/2010", "lei 12305/2010"], ["“APA”", "apa"], ["ab", ""], ["", ""], ["fulana@uft.edu.br", ""], ["CPF 123.456.789-09", ""], ["(63) 99999-0000", ""],
+    ["https://exemplo.br/x", ""], ["www.exemplo.br", ""], ["<b>água</b>", "b agua /b"], ["a".repeat(90), "a".repeat(60)]]) assert.equal(termoContado(q), certo, q);
+  assert.match(CODIGO, /^[a-z0-9-]*$/);
+});
 
 test("as buscas mais comuns trazem a norma certa em primeiro", () => {
   const casos = { "12305": "lei-12305-2010", "12.305": "lei-12305-2010", "lei 12.305/2010": "lei-12305-2010", "LEI Nº 12.305": "lei-12305-2010",
