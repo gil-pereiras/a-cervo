@@ -72,6 +72,9 @@ function mostrar(n) {
       // Se a parte e a explicação já cabem na tela, a página não se move; senão, ficam juntas no meio, abaixo da barra fixa.
       const r = uniao(els), barra = document.querySelector(".topo").offsetHeight - 50, h = $("ajuda-balao").offsetHeight + 28, sobra = innerHeight - barra - r.height - h;
       if (r.top < document.querySelector(".topo").getBoundingClientRect().bottom + 8 || r.top + r.height + h > innerHeight) scrollTo({ top: scrollY + r.top - barra - Math.max(16, sobra / 2), behavior: "instant" });
+      // No fim da página não há como subir mais o rodapé: se a explicação não coube embaixo, a página volta um pouco e ela fica acima.
+      const depois = uniao(els), falta = h - depois.top;
+      if (falta > 0 && depois.top + depois.height + h > innerHeight && h + depois.height + 12 <= innerHeight) scrollBy({ top: -falta, behavior: "instant" });
     }
   }
   posicionar();
