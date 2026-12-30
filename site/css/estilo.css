@@ -115,7 +115,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 mark{background:var(--creme);color:inherit;border-radius:2px}
 .aviso{background:#fff3de;color:var(--cafe);padding:12px 16px;border-radius:10px;max-width:none}
 .nome{white-space:nowrap}
-.assinatura{display:flex;align-items:center;gap:12px}.assinatura svg{flex:none}/* "Reportar erro" na ponta direita, na linha do nome. */footer .assinatura{max-width:none}.assinatura .reportar{margin-left:auto;flex:none}
+.assinatura{display:flex;align-items:center;gap:12px}.assinatura svg{flex:none}/* "Reportar erro" na ponta direita, na linha do nome. */footer p{max-width:none}/* No computador, o aviso de uso cabe em uma linha: a letra diminui muito pouco com a janela. */footer .faixa{container-type:inline-size}@media(min-width:1120px){#rodape-uso{white-space:nowrap;font-size:min(1em,calc(100cqw/86))}}.assinatura .reportar{margin-left:auto;flex:none}
 .intro{font-size:1.06rem;color:var(--suave)}
 
 .ficha{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px}.ficha dt{color:var(--suave)}.ficha dd{margin:0}
