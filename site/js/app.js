@@ -918,7 +918,7 @@ async function iniciar() {
   $("carregando").hidden = true;
   const dias = Math.floor((Date.now() - new Date(resumo.atualizado)) / 864e5), data = dataHora(resumo.atualizado);
   $("atualizacao").innerHTML = `Última atualização: <b>${data}</b>.<br>${dias > 10 ? `Faz ${dias} dias: a atualização automática pode ter falhado.` : "Verificação semanal."}`;
-  $("rodape-data").innerHTML = `Dados atualizados em: <strong>${e(data)}</strong>`;
+  $("rodape-data").innerHTML = `Dados atualizados em: ${e(data)}.`;
   lerEndereco(); preencherFiltros(); ligar(); ligarAjuda(); pintarEstrelas(); navegar();
 }
 iniciar();
