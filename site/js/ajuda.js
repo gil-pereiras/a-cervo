@@ -1,4 +1,6 @@
 // Ajuda guiada da página inicial: destaca uma parte por vez, escurece o resto e explica em poucas palavras.
+import { ligada } from "./conta.js";
+
 const $ = id => document.getElementById(id);
 const visivel = el => el && el.getClientRects().length > 0;
 
@@ -7,7 +9,7 @@ export const PASSOS = [
   [["#busca-rapida .campo"], "Busca", "Digite o número, o apelido ou o assunto da norma e escolha “Buscar”. Exemplos: 12.305, código florestal, outorga."],
   [["#avancada summary"], "Busca avançada", "Abra esta opção para filtrar por esfera, situação, tipo, órgão, tema e ano antes de buscar. Dá também para escolher um município do Tocantins."],
   [["#navegacao", "#menu"], "Menu", "Leva às outras partes da plataforma: projetos de lei, linha do tempo, trilha de estudo, documentos, disciplinas, glossário, normas ABNT e sobre os dados."],
-  [["#ir-favoritos"], "Meus Favoritos", "Toque na estrela de uma norma para guardá-la. Esta estrela abre a sua lista, que fica só neste aparelho e não exige cadastro."],
+  [["#ir-favoritos"], "Meus Favoritos", "Toque na estrela de uma norma para guardá-la. Esta estrela abre a sua lista, que fica só neste aparelho e não exige cadastro." + (ligada() ? " Se quiser a mesma lista em outros aparelhos, entre pelo ícone de pessoa, ao lado." : "")],
   [["label:has(#admin-painel)"], "Atos internos", "Nomeações, delegações e rotinas dos órgãos ficam fora da conta. Marque aqui para incluí-las nos números e na busca."],
   [["section:has(>#g-situacao)"], "Situação das normas", "Mostra quantas normas estão vigentes, revogadas ou sem confirmação. Toque em um número para ver a lista. Se não consta revogação expressa, confira antes de usar."],
   [["section:has(>#g-esfera)"], "Esfera de governo", "Separa as normas federais, do Tocantins e dos municípios. Toque em um quadro para ver as normas."],

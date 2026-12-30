@@ -37,7 +37,8 @@ export function contarPagina(caminho, titulo) {
   const dados = { p: caminho, t: titulo };
   if (primeira) {
     // De onde a pessoa veio: o site anterior e, nos links de divulgação, o nome da campanha (?utm_campaign=...).
-    if (document.referrer && new URL(document.referrer).host !== location.host) dados.r = document.referrer;
+    // A volta do login não é uma visita vinda de outro site.
+    if (document.referrer && new URL(document.referrer).host !== location.host && !/^accounts\.google\.|\.supabase\.co$/.test(new URL(document.referrer).host)) dados.r = document.referrer;
     const campanha = [...new URLSearchParams(location.search)].filter(([k]) => /^utm_(campaign|source|medium)$/.test(k));
     if (campanha.length) dados.q = "?" + new URLSearchParams(campanha);
     primeira = false;

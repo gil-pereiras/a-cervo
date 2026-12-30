@@ -1,0 +1,37 @@
+/* Só o que a conta acrescenta; o resto está em estilo.css. O espaço do ícone no topo só muda quando a conta está ligada (.com-conta). */
+/* O ícone de pessoa entra à esquerda da estrela, com o mesmo tamanho. */
+#ir-conta{position:absolute;top:58px;right:103px;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;text-decoration:none}
+#ir-conta svg{fill:none;stroke:#fff;stroke-width:1.800;stroke-linecap:round}#ir-conta:hover,#ir-conta[aria-current]{background:var(--oliva)}
+.com-conta .topo .faixa{padding-right:max(154px,4vw)}
+@media(min-width:761px) and (max-width:959px){.com-conta .topo nav{width:calc(100% + 154px - 4vw)}}
+@media(min-width:960px){.com-conta .topo nav a{padding-inline:clamp(4px,calc(4px + (100vw - 960px)*.03),10px)}}
+.iniciais{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--creme);color:var(--cafe);font-weight:700;font-size:.8125rem;line-height:1;flex:none}
+.iniciais.grande{width:60px;height:60px;font-size:1.35rem}
+
+#v-entrar,#v-boas-vindas,#v-biblioteca,#v-dados{min-height:62vh;align-content:start}
+.entrada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px clamp(28px,6vw,88px);align-items:center;padding-block:clamp(8px,3vw,36px)}
+.entrada>div{display:grid;gap:18px;justify-items:start}
+.google{background:#fff;color:var(--cafe);border-color:var(--contorno);gap:12px;min-height:52px;padding-inline:22px;font-size:1.06rem}.google:hover{background:var(--painel);filter:none}
+.ganhos{list-style:none;margin:0;padding:clamp(20px,3vw,34px);background:var(--casca);color:#fff;border-radius:16px;display:grid;gap:22px;width:100%}
+.ganhos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}.ganhos svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--creme);fill:none;stroke:var(--cafe);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+.ganhos b{display:block;font-size:1.1rem;line-height:1.3}.ganhos span{color:var(--bege)}
+.formulario{display:grid;gap:18px;max-width:640px}.formulario .grade{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.formulario .nota{margin-top:4px}
+.opcional{font-weight:400;color:var(--suave)}input[readonly]{background:var(--painel)}
+.erro{color:#a8322a;font-weight:600;margin-top:5px}.erro:empty{display:none}
+.chave.alta{align-items:flex-start;min-height:0;padding-block:4px}
+
+.quem{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}.quem>div{flex:1 1 14em}.quem{flex-wrap:nowrap}.quem p{color:var(--suave)}
+.abas{display:flex;gap:4px 22px;flex-wrap:wrap;border-bottom:1px solid var(--linha)}
+.abas a{color:var(--tinta);text-decoration:none;font-weight:600;padding:10px 2px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}.abas a:hover{border-color:var(--areia)}.abas a[aria-current]{border-color:var(--marrom)}
+.ferramentas{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 12px;align-items:end}.ferramentas select{width:auto}
+.anotacao{background:var(--painel);border-radius:8px;padding:10px 14px;max-width:70ch;white-space:pre-line;overflow-wrap:anywhere}
+.lista .acoes button.texto{min-height:44px}.perigo{color:#a8322a!important}button.perigo-cheio{background:#a8322a;border-color:#a8322a}
+#b-lista>li{overflow-wrap:anywhere}
+.vazio{background:var(--painel);border-radius:12px;padding:28px 22px;display:grid;gap:12px;justify-items:start}
+.zona{border-top:1px solid var(--linha);padding-top:22px;display:grid;gap:10px;justify-items:start;max-width:640px}
+#janela form{display:grid;gap:14px;width:100%}#janela h2{font-size:1.35rem}
+#recado{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:var(--cafe);color:#fff;border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 6px 24px rgb(20 14 5/.35)}
+#recado:empty{display:none}#recado button{background:none;border:0;color:var(--creme);padding:0 4px;text-decoration:underline;text-underline-offset:.18em;flex:none}#recado :focus-visible{outline-color:#fff}
+@media(max-width:760px){.entrada{grid-template-columns:minmax(0,1fr)}.formulario .grade{grid-template-columns:minmax(0,1fr)}.ferramentas{grid-template-columns:minmax(0,1fr) auto}.ferramentas>:first-child{grid-column:1/-1}.ferramentas select{width:100%}.abas{gap:0 18px}}
+#c-uso{text-overflow:ellipsis}
+.texto-longo{display:grid;gap:12px}.texto-longo ul{padding-left:20px;display:grid;gap:8px;margin:0}.texto-longo h2,.texto-longo h3{margin-top:8px;font-size:1.15rem}

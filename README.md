@@ -1,6 +1,6 @@
 # a-Cervo
 
-Painel e repositório da legislação ambiental brasileira para estudantes de Engenharia Ambiental. Reúne normas federais, do Tocantins e de seus municípios, com busca, filtros, trilha de estudo, linha do tempo, glossário e citação em ABNT. Uma seção de documentos traz tratados, declarações, relatórios, planos e manuais que não são leis, do mundo e do Brasil. Traz também os projetos de lei ambientais em discussão, com os canais para o estudante participar. Cada pessoa pode guardar normas favoritas, sem login: a lista fica no navegador dela e vai para outro aparelho por um link. Os textos abrem em um modal, por cima da página, quando o site oficial permite; os demais abrem em outra aba. A lista de endereços que permitem está em `site/js/comum.js` (`ABRE_NO_MODAL`).
+Painel e repositório da legislação ambiental brasileira para estudantes de Engenharia Ambiental. Reúne normas federais, do Tocantins e de seus municípios, com busca, filtros, trilha de estudo, linha do tempo, glossário e citação em ABNT. Uma seção de documentos traz tratados, declarações, relatórios, planos e manuais que não são leis, do mundo e do Brasil. Traz também os projetos de lei ambientais em discussão, com os canais para o estudante participar. Cada pessoa pode guardar normas favoritas, sem login: a lista fica no navegador dela e vai para outro aparelho por um link. Quem quiser pode entrar com a conta Google para ter a mesma biblioteca, com anotações, em qualquer aparelho (em teste). Os textos abrem em um modal, por cima da página, quando o site oficial permite; os demais abrem em outra aba. A lista de endereços que permitem está em `site/js/comum.js` (`ABRE_NO_MODAL`).
 
 Idealizado por Gil Pereira, acadêmico de Engenharia Ambiental da UFT. Não é um instrumento oficial da Universidade Federal do Tocantins nem tem vínculo com órgãos públicos. O conteúdo é público e pode ser usado; ao usar, mencione o a-Cervo.
 
@@ -41,6 +41,17 @@ Para o painel mostrar os estados do Brasil, inclua `BR` na lista de países com 
 
 Links de divulgação podem levar o nome da campanha: `?utm_campaign=sala`.
 
+## A conta opcional
+
+Quem entra com o Google guarda normas, documentos e anotações no [Supabase](https://supabase.com/). A consulta não depende disso: se o serviço parar, só a conta fica fora do ar.
+
+- **Em teste:** com `ABERTA = false` em `site/js/conta.js`, o ícone de pessoa só aparece no navegador que abriu a plataforma uma vez com `?conta=teste`. Para abrir a todos, mude para `true`.
+- **Banco:** os roteiros de `banco/` criam as tabelas e as regras de acesso. Rode cada um, em ordem, no SQL Editor do Supabase.
+- **Chaves:** o endereço e a chave `sb_publishable_…` são públicos. A chave `sb_secret_…`, a senha do banco e o segredo do Google nunca entram neste repositório.
+- **Aviso de privacidade:** o texto está em `site/index.html`. Ao mudar o que ele diz, mude também `AVISO` em `site/js/conta.js`, que registra a versão aceita por cada pessoa.
+
+O teste `node testes/conta.cjs` percorre as telas com um serviço imitado e não envia nada para fora.
+
 ## Como está organizado
 
 | Pasta | Conteúdo |
@@ -52,6 +63,8 @@ Links de divulgação podem levar o nome da campanha: `?utm_campaign=sala`.
 | `dados/curadoria/` | O que é escrito à mão: trilha, glossário, linha do tempo, disciplinas, apelidos, normas da ABNT, tratados e documentos (`documentos.json`) e normas sem fonte automática. |
 | `site/` | A plataforma, em HTML, CSS e JavaScript puros. Não há etapa de compilação. |
 | `site/js/ajuda.js` | A ajuda guiada da página inicial. Os passos e seus textos ficam na lista `PASSOS`. |
+| `site/js/conta.js`, `site/js/telas-conta.js` | A conta opcional: os pedidos ao serviço e as telas. |
+| `banco/` | Tabelas e regras de acesso da conta, para rodar no Supabase. |
 | `testes/` | Conferência dos dados, das funções e da plataforma no navegador. |
 
 Para corrigir um resumo ou incluir uma norma de Palmas, edite o arquivo certo em `dados/curadoria/`. O `gerar.py` avisa se uma norma citada não existir na base.

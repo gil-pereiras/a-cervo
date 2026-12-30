@@ -10,6 +10,7 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/conta.css">
 </head>
 <body>
 <!-- O logo: um cervo, de "a-cervo". O mesmo desenho está em icone.svg. -->
@@ -30,6 +31,7 @@
       <a href="#sobre">Sobre os dados</a>
     </nav>
   </div>
+  <a id="ir-conta" href="#entrar" aria-label="Entrar" data-dica="Entrar" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4.200"/><path d="M3.800 21c.8-4.300 4-6.500 8.200-6.500s7.400 2.200 8.200 6.500"/></svg></a>
   <a id="ir-favoritos" href="#favoritos" aria-label="Meus Favoritos" data-dica="Favoritos"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m12 2.800 2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8Z"/></svg></a>
   <button type="button" id="ir-ajuda" aria-label="Ajuda" aria-haspopup="dialog" data-dica="Ajuda"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.100"/><path d="M9 9.300a3 3 0 1 1 4.400 2.700c-.9.500-1.400 1.100-1.400 2.200"/><path d="M12 17.200v.1"/></svg></button>
 </header>
@@ -203,11 +205,81 @@
 
   <section id="v-favoritos" class="faixa" hidden>
     <h1 id="t-favoritos" tabindex="-1">Meus favoritos</h1>
-    <p class="intro">Toque na estrela de uma norma para guardá-la aqui. A lista fica só neste navegador, sem cadastro nem login.</p>
+    <p id="intro-favoritos" class="intro">Toque na estrela de uma norma para guardá-la aqui. A lista fica só neste navegador, sem cadastro nem login.</p>
+    <p id="convite-conta" class="aviso" hidden><a href="#entrar"><b>Entre com sua conta</b></a>, se quiser, para abrir sua lista em qualquer aparelho e fazer anotações.</p>
     <div id="receber" class="quadro" hidden><p id="t-receber"></p><p class="acoes"><button type="button" id="aceitar-lista">Adicionar aos meus favoritos</button><button type="button" id="recusar-lista" class="leve">Agora não</button></p></div>
     <p id="aviso-favoritos" role="status" aria-live="polite"></p>
     <ol id="lista-favoritos" class="lista"></ol>
     <div id="levar" class="quadro" hidden><h2>Levar para outro aparelho</h2><p>Copie o link e abra no outro aparelho. Ele também serve de cópia: se você limpar os dados do navegador, a lista daqui se perde.</p><p class="acoes"><button type="button" id="copiar-lista">Copiar link da minha lista</button></p></div>
+  </section>
+
+  <section id="v-entrar" class="faixa" hidden>
+    <div id="entrada" class="entrada"><div>
+      <h1 id="t-entrar" data-titulo="Entrar" tabindex="-1">Guarde seu estudo e continue em qualquer aparelho</h1>
+      <p class="intro">Entre com sua conta Google. Você não cria senha, e a plataforma usa só o seu nome e o seu e-mail.</p>
+      <button type="button" class="google" data-conta="google"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Entrar com Google</button>
+      <p>Entrar é opcional: para pesquisar, ler e citar, <a href="#painel">siga sem conta</a>.</p>
+      <p><a href="#privacidade">O que guardamos sobre você</a></p></div>
+      <ul class="ganhos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.7-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.7Z"/></svg><div><b>Sua biblioteca em qualquer aparelho</b><span>Favoritou uma norma no celular, ela aparece no computador.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.500 8.500a2.800 2.800 0 0 0-4-4L4 16Z"/><path d="m13.500 6.500 4 4"/></svg><div><b>Anotações e documentos seus</b><span>Guarde links de artigos e livros e escreva suas notas em cada item.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.600 3 8 7.500 9.500 4.500-1.500 7.500-4.900 7.500-9.500V6Z"/><path d="m9 12 2.200 2.200L15.300 10"/></svg><div><b>Seus dados, sua decisão</b><span>Corrija, baixe ou exclua tudo quando quiser.</span></div></li>
+      </ul></div>
+    <div id="sem-servico" class="vazio" hidden><h2>Não foi possível abrir sua conta</h2><p>Você já entrou neste navegador, mas o serviço de contas não respondeu. A consulta às normas funciona normalmente.</p><p class="acoes"><button type="button" data-conta="repetir">Tentar de novo</button><button type="button" class="leve" data-conta="sair">Sair da conta</button></p></div>
+  </section>
+
+  <section id="v-boas-vindas" class="faixa" hidden>
+    <h1 id="t-boas-vindas" data-titulo="Primeiro acesso" tabindex="-1">Falta pouco</h1>
+    <p class="intro">Confira seus dados. Eles não aparecem para outras pessoas que usam a plataforma.</p>
+    <form id="criar-conta" class="formulario" data-form="criar" novalidate></form>
+  </section>
+
+  <section id="v-biblioteca" class="faixa" hidden>
+    <div class="quem"><span class="iniciais grande" aria-hidden="true"></span><div><h1 id="t-biblioteca" data-titulo="Minha biblioteca" tabindex="-1">Minha biblioteca</h1><p></p></div><button type="button" class="leve" data-conta="sair">Sair</button></div>
+    <nav class="abas" aria-label="Minha conta"><a href="#biblioteca" aria-current="page">Biblioteca</a><a href="#dados">Meus dados</a></nav>
+    <div id="b-trazer" class="quadro" hidden><p id="b-t-trazer"></p><p class="acoes"><button type="button" data-conta="trazer">Trazer para a biblioteca</button><button type="button" class="leve" data-conta="nao-trazer">Não trazer</button></p></div>
+    <div class="ferramentas"><div><label for="b-q">Procurar na biblioteca</label><input type="search" id="b-q" autocomplete="off"></div>
+      <div><label for="b-tipo">Mostrar</label><select id="b-tipo"><option value="">Tudo</option><option value="normas">Normas</option><option value="meus">Meus documentos</option></select></div>
+      <button type="button" data-conta="documento">Adicionar documento</button></div>
+    <p id="b-conta" class="nota" role="status"></p>
+    <ol class="lista" id="b-lista"></ol>
+  </section>
+
+  <section id="v-dados" class="faixa" hidden>
+    <div class="quem"><span class="iniciais grande" aria-hidden="true"></span><div><h1 id="t-dados" data-titulo="Meus dados" tabindex="-1">Meus dados</h1><p></p></div><button type="button" class="leve" data-conta="sair">Sair</button></div>
+    <nav class="abas" aria-label="Minha conta"><a href="#biblioteca">Biblioteca</a><a href="#dados" aria-current="page">Meus dados</a></nav>
+    <form id="meus-dados" class="formulario" data-form="salvar" novalidate></form>
+    <div class="zona"><h2>Levar uma cópia</h2><p>Um arquivo com seus dados e sua biblioteca.</p><button type="button" class="leve" data-conta="baixar">Baixar meus dados</button></div>
+    <div class="zona"><h2>Excluir a conta</h2><p>Apaga seus dados, sua biblioteca e suas anotações.</p><button type="button" class="leve perigo" data-conta="excluir">Excluir minha conta</button></div>
+  </section>
+
+  <section id="v-privacidade" class="faixa leitura" hidden>
+    <h1 id="t-privacidade" tabindex="-1">Aviso de privacidade</h1>
+    <div id="texto-privacidade" class="texto-longo">
+      <p>Este aviso vale para quem cria uma conta. Para pesquisar, ler e citar normas, você não precisa entrar.</p>
+      <h2>Quem cuida dos dados</h2>
+      <p>Gil Pereira, responsável pelo <span class="nome">a-Cervo</span>, um projeto particular e gratuito. Dúvidas e pedidos: <a href="mailto:gilvan.pereira@uft.edu.br">gilvan.pereira@uft.edu.br</a>.</p>
+      <h2>O que guardamos</h2>
+      <ul>
+        <li><b>Da conta Google:</b> nome, e-mail, o código que identifica a conta e o endereço da sua foto, que a plataforma não mostra. Sua senha nunca chega até nós.</li>
+        <li><b>Se você quiser informar:</b> como usa a plataforma, estado e cidade.</li>
+        <li><b>Do seu uso da conta:</b> as normas e os documentos da sua biblioteca, suas anotações, a data de criação da conta e o dia do último uso.</li>
+        <li><b>Por segurança:</b> data, endereço de internet (IP) e navegador de cada entrada, registrados pelo serviço de contas.</li>
+      </ul>
+      <h2>Para que usamos</h2>
+      <p>Para abrir sua biblioteca em qualquer aparelho e para saber, em totais, quantas pessoas usam a plataforma e de que perfil e estado. Não vendemos dados, não mostramos anúncios e não mandamos propaganda.</p>
+      <h2>Quem pode ver</h2>
+      <p>Outras pessoas que usam a plataforma não veem seus dados nem sua biblioteca. Quem administra o banco de dados tem acesso técnico ao que está guardado e só o usa para manter o serviço ou atender a um pedido seu. Mesmo assim, não escreva nas anotações senhas, documentos pessoais ou informações de saúde.</p>
+      <h2>Onde ficam</h2>
+      <p>No Supabase, empresa de fora do Brasil que hospeda as contas e o banco de dados. A entrada é feita pelo Google. Os dois seguem também as próprias regras de privacidade.</p>
+      <h2>Por quanto tempo</h2>
+      <p>Enquanto sua conta existir. Ao excluir a conta, seus dados, sua biblioteca e suas anotações são apagados na hora; os registros de segurança do serviço podem durar mais um pouco. Se você entrar com o Google e não concluir o cadastro, escolha “Cancelar” para apagar o que o Google enviou.</p>
+      <h2>Neste navegador</h2>
+      <p>A plataforma guarda aqui o que mantém sua conta aberta. Em computador de uso comum, toque em “Sair” ao terminar.</p>
+      <h2>Seus direitos</h2>
+      <p>Pela Lei Geral de Proteção de Dados (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei nº 13.709/2018</a>), você pode ver, corrigir, baixar e excluir seus dados, em “Meus dados”, e retirar seu consentimento, excluindo a conta. Também pode nos escrever ou procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+      <p class="nota">Versão de dezembro de 2026. Se este aviso mudar, a data daqui muda junto.</p>
+    </div>
   </section>
 
   <section id="v-projetos" class="faixa" hidden>
@@ -368,7 +440,7 @@
   <p>Idealizado por: <strong>Gil Pereira</strong>, acadêmico de Engenharia Ambiental da UFT.<br>Contato: <a href="mailto:gilvan.pereira@uft.edu.br">gilvan.pereira@uft.edu.br</a></p>
   <p id="rodape-data"></p>
   <p id="rodape-uso">Esta plataforma não é um instrumento oficial da Universidade Federal do Tocantins. O conteúdo é público e pode ser usado; ao usar, pedimos gentilmente que mencione o <span class="nome">a-Cervo</span> Ambiental.</p>
-  <p id="rodape-medicao" hidden>Contamos as visitas sem cookies. <a href="#sobre" id="ver-medicao">Saiba mais</a></p>
+  <p id="rodape-medicao" hidden>Contamos as visitas sem cookies. <a href="#sobre" id="ver-medicao">Saiba mais</a><span id="rodape-privacidade" hidden> <a href="#privacidade">Aviso de privacidade</a></span></p>
 </div></footer>
 
 <dialog id="ajuda" aria-labelledby="ajuda-titulo" aria-describedby="ajuda-texto">
@@ -419,6 +491,8 @@
   <p id="aviso-leitor" class="nota" role="status"></p>
   <div id="moldura"></div>
 </dialog>
+<dialog id="janela" aria-labelledby="h-janela"></dialog>
+<div id="recado" role="status" aria-live="polite"></div>
 <div id="dica" hidden></div>
 <script type="module" src="js/app.js"></script>
 </body>

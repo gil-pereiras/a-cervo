@@ -1,10 +1,13 @@
 import { SITUACOES, ESFERAS, localDe, esferaDe, paraNorma, escapar as e, numero, ano, normalizar, porExtenso, termosDe, indexar, filtrar, citar, csv, conferirTermo, DEFINICAO, CASAS, FASES, paraProjeto, enderecos, filtrarProjetos, paraModal, palavrasChave, planilha, ESTADOS, ESFERAS_UC, RISCOS, paraUnidade, filtrarUnidades, paraEspecie, filtrarEspecies } from "./comum.js";
 
 import { comecar, convidar, ligarAjuda } from "./ajuda.js";
+import { conta, ligada as contaLigada, dentro, normasGuardadas } from "./conta.js";
+import { VISTAS_CONTA, ligar as ligarConta, destino as destinoConta, pintar as pintarConta, pintarIcone, trocarRecado, alternar, receber } from "./telas-conta.js";
 import { ligada, recusou, recusar, contarPagina, contarAcao, contarBusca, contarPendente } from "./medir.js";
 
 const $ = id => document.getElementById(id);
-const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma", "estados", "unidades", "especies", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre"];
+const VISTAS = ["painel", "buscar", "favoritos", "projetos", "norma", "estados", "unidades", "especies", "trilha", "disciplinas", "linha", "glossario", "documentos", "tecnicas", "sobre", ...VISTAS_CONTA];
+const COM_CONTA = contaLigada();
 const CAMPOS = ["q", "esfera", "municipio", "situacao", "tipo", "orgao", "tema", "de", "ate"];
 const estado = { filtros: { ordem: "relevancia" }, admin: false, mostrar: 20, achados: [], modulo: 0 };
 let resumo, estudo, publicas, internas, normas = new Map();
@@ -41,11 +44,12 @@ const deOutroEstado = id => !!resumo.estados[localDe(id)];
 const norma = id => normas.get(id) || estudo?.normas.get(id);
 
 // ------------------------------------------------------------ favoritos
-// Lista de identificadores, da mais recente para a mais antiga, guardada só no navegador de cada pessoa.
+// Lista de identificadores, da mais recente para a mais antiga, guardada só no navegador de cada pessoa. Quem entrou na conta usa a biblioteca dela.
 const favoritos = {
   // Sem armazenamento (navegação privada), a lista vale até fechar a página.
   memoria: [],
-  ler() { try { const l = JSON.parse(localStorage.getItem("favoritos") || "null"); return Array.isArray(l) ? l.filter(i => typeof i === "string") : this.memoria; } catch { return this.memoria; } },
+  ler() { return dentro() ? normasGuardadas() : this.aparelho(); },
+  aparelho() { try { const l = JSON.parse(localStorage.getItem("favoritos") || "null"); return Array.isArray(l) ? l.filter(i => typeof i === "string") : this.memoria; } catch { return this.memoria; } },
   gravar(l) { this.memoria = l; try { localStorage.setItem("favoritos", JSON.stringify(l)); return true; } catch { return false; } },
 };
 function pintarEstrelas() {
@@ -59,7 +63,8 @@ function pintarEstrelas() {
     if (b.title) { b.title = rotuloEstrela(marcada); b.setAttribute("aria-label", `${b.title}: ${b.dataset.nome}`); }
   }
 }
-function alternarFavorito(id) {
+async function alternarFavorito(id) {
+  if (COM_CONTA && !["fora", "sem-perfil"].includes(conta.situacao)) { if (await alternar(id)) contarAcao("favoritou", norma(id)?.titulo); return; }
   const l = favoritos.ler(), tinha = l.includes(id), guardou = favoritos.gravar(tinha ? l.filter(i => i !== id) : [id, ...l]);
   pintarEstrelas();
   if (!tinha) contarAcao("favoritou", norma(id)?.titulo);
@@ -71,16 +76,19 @@ function alternarFavorito(id) {
 const AVISO_SEM_MEMORIA = "Este navegador não deixa guardar a lista. Ela vale só até você fechar a página.";
 /** Normas que vieram num link de lista e ainda não estão guardadas aqui. */
 const recebidas = () => [...new Set((new URLSearchParams(location.search).get("favoritos") || "").split(","))].filter(i => normas.has(i) && !favoritos.ler().includes(i));
+/** Baixa o que faltar para mostrar estas normas. */
+async function carregarNormas(ids) {
+  await carregarPublicas();
+  await carregarDeFora(ids);
+  if (ids.some(i => !normas.has(i) && !deOutroEstado(i))) await carregarInternas();
+}
 async function pintarFavoritos() {
+  $("intro-favoritos").hidden = dentro(); $("convite-conta").hidden = !COM_CONTA || conta.situacao !== "fora";
   const pedidos = new URLSearchParams(location.search).get("favoritos")?.split(",") || [];
   let ids = favoritos.ler();
   if (ids.length || pedidos.length) {
     $("aviso-favoritos").textContent = "Carregando as normas…";
-    try {
-      await carregarPublicas();
-      await carregarDeFora([...ids, ...pedidos]);
-      if ([...ids, ...pedidos].some(i => !normas.has(i) && !deOutroEstado(i))) await carregarInternas();
-    } catch { $("aviso-favoritos").textContent = "Não foi possível carregar as normas. Verifique a conexão e recarregue a página."; return; }
+    try { await carregarNormas([...ids, ...pedidos]); } catch { $("aviso-favoritos").textContent = "Não foi possível carregar as normas. Verifique a conexão e recarregue a página."; return; }
   }
   ids = favoritos.ler();
   const lista = ids.filter(i => normas.has(i)), fora = ids.length - lista.length, novas = recebidas().length;
@@ -90,7 +98,7 @@ async function pintarFavoritos() {
     + (fora ? ` ${fora === 1 ? "Outra norma não foi encontrada" : `Outras ${numero(fora)} não foram encontradas`} no acervo atual.` : "");
   $("lista-favoritos").innerHTML = lista.map(i => item(normas.get(i), [])).join("") || (novas ? "" : '<li><p>Comece pela <a href="#buscar">busca de normas</a> ou pela <a href="#trilha">trilha de estudo</a>.</p></li>');
   // Dentro de outra página, o endereço não é o do site e o link copiado não serviria.
-  $("levar").hidden = !ids.length || self !== top;
+  $("levar").hidden = !ids.length || self !== top || dentro();
 }
 function sairDoLink() { try { history.replaceState(null, "", location.pathname + "#favoritos"); } catch { /* sem histórico */ } }
 
@@ -732,17 +740,26 @@ const DADOS = { trilha: pintarTrilha, disciplinas: pintarDisciplinas, linha: pin
 let primeira = true;
 const origem = { buscar: "painel", estados: "painel", unidades: "painel", especies: "painel", norma: "" };
 const RECOLHER = { buscar: "mais-filtros", estados: "mais-filtros-estados", unidades: "u-filtros", especies: "s-filtros" };
-const voltar = v => `<a class="realce" href="#${v}">← Voltar<span class="so-leitor">: ${v === "painel" ? "Página inicial" : $("t-" + v).textContent}</span></a>`;
+const voltar = v => `<a class="realce" href="#${v}">← Voltar<span class="so-leitor">: ${v === "painel" ? "Página inicial" : $("t-" + v).dataset.titulo || $("t-" + v).textContent}</span></a>`;
 async function navegar() {
-  const alvo = decodeURIComponent(location.hash.slice(1)), id = alvo.startsWith("norma-") ? alvo.slice(6) : "";
+  let alvo = decodeURIComponent(location.hash.slice(1));
   if (alvo === "conteudo") return;
   navegar.hash = location.hash;
-  const vista = id ? "norma" : VISTAS.includes(alvo) ? alvo : "painel", focar = !primeira;
+  if (COM_CONTA) {
+    if (alvo === "favoritos" || VISTAS_CONTA.includes(alvo)) {
+      const certo = await destinoConta(alvo, new URLSearchParams(location.search).has("favoritos"));
+      if (location.hash !== navegar.hash) return; // a pessoa já foi para outra página
+      if (certo !== alvo) { history.replaceState(null, "", location.pathname + "#" + certo); navegar.hash = location.hash; alvo = certo; }
+    }
+    trocarRecado(); pintarIcone();
+  }
+  const id = alvo.startsWith("norma-") ? alvo.slice(6) : "";
+  const vista = id ? "norma" : VISTAS.includes(alvo) && (COM_CONTA || !VISTAS_CONTA.includes(alvo)) ? alvo : "painel", focar = !primeira;
   primeira = false;
   $("navegacao").classList.remove("aberto"); $("menu").setAttribute("aria-expanded", "false"); $("dica").hidden = true;
   // A trilha começa pelo primeiro módulo; ao voltar de uma norma, mantém o módulo em que o aluno estava.
   const voltaDaNorma = !$("v-norma").hidden;
-  if (id && !voltaDaNorma) estado.deFavoritos = !$("v-favoritos").hidden;
+  if (id && !voltaDaNorma) estado.deFavoritos = !$("v-favoritos").hidden || !$("v-biblioteca").hidden;
   if (vista === "trilha" && !voltaDaNorma) estado.modulo = 0;
   // "Voltar" leva à tela de onde o aluno veio. Uma norma não conta como origem, nem os outros estados para a busca: elas já voltam para lá, e os links fariam um círculo.
   const anterior = VISTAS.find(v => !$("v-" + v).hidden);
@@ -754,13 +771,15 @@ async function navegar() {
   if (RECOLHER[vista]) $("voltar-" + vista).innerHTML = voltar(origem[vista]);
   for (const v of VISTAS) $("v-" + v).hidden = v !== vista;
   // A busca começa no Painel: nos resultados e na página de uma norma, é o logo, que leva a ele, que fica marcado.
-  const naBusca = (id && !estado.deFavoritos) || vista in RECOLHER, marcada = naBusca ? "painel" : id ? "favoritos" : vista;
-  for (const a of document.querySelectorAll(".marca, #navegacao a, #ir-favoritos")) a.getAttribute("href") === "#" + marcada ? a.setAttribute("aria-current", marcada === vista ? "page" : "true") : a.removeAttribute("aria-current");
+  const naBusca = (id && !estado.deFavoritos) || vista in RECOLHER, marcada = naBusca ? "painel" : id ? dentro() ? "biblioteca" : "favoritos" : vista;
+  for (const a of document.querySelectorAll(".marca, #navegacao a, #ir-favoritos, #ir-conta")) a.getAttribute("href") === "#" + marcada ? a.setAttribute("aria-current", marcada === vista ? "page" : "true") : a.removeAttribute("aria-current");
   if (focar) scrollTo(0, vista === "buscar" ? navegar.rolagem || 0 : vista === "estados" && voltaDaNorma ? navegar.rolagemEstados || 0 : LISTAS[vista]?.pronta && voltaDaNorma && !navegar.nova ? LISTAS[vista].estado.rolagem || 0 : 0);
   if (id) return abrirNorma(id);
-  const titulo = $("t-" + vista);
-  document.title = vista === "painel" ? "a-Cervo" : `${titulo.textContent} | a-Cervo`;
-  contarPagina(vista === "painel" ? "/" : "/" + vista, vista === "painel" ? "Página inicial" : titulo.textContent);
+  // Nas telas da conta, o título à vista é o nome da pessoa: para a aba e para a contagem vai um nome fixo.
+  const titulo = $("t-" + vista), nome = titulo.dataset.titulo || titulo.textContent;
+  document.title = vista === "painel" ? "a-Cervo" : `${nome} | a-Cervo`;
+  contarPagina(vista === "painel" ? "/" : "/" + vista, vista === "painel" ? "Página inicial" : nome);
+  if (VISTAS_CONTA.includes(vista)) pintarConta(vista);
   if (vista === "painel") { pintarPainel(); if (anterior !== "painel") montarGraficos(); }
   if (vista === "sobre") pintarSobre();
   if (vista === "projetos") await pintarProjetos();
@@ -810,7 +829,8 @@ function ligar() {
   $("menu").onclick = () => { const aberto = $("navegacao").classList.toggle("aberto"); $("menu").setAttribute("aria-expanded", aberto); };
   document.addEventListener("click", ev => {
     const link = ev.target.closest('a[href^="http"]');
-    if (link) link.dataset.doc ? contarAcao("documento", link.dataset.doc) : contarAcao("site externo", link.hostname);
+    // Os links que a pessoa guardou na biblioteca não entram na contagem.
+    if (link && !link.closest("#v-biblioteca")) link.dataset.doc ? contarAcao("documento", link.dataset.doc) : contarAcao("site externo", link.hostname);
     const c = ev.target.closest("[data-citar]"); if (c) return abrirCitacao(c.dataset.citar);
     const r = ev.target.closest("[data-reportar]"); if (r) return abrirReporte(r.dataset.reportar);
     const f = ev.target.closest("[data-favorito]"); if (f) return alternarFavorito(f.dataset.favorito);
@@ -868,7 +888,7 @@ function ligar() {
   $("p-limpar").onclick = () => { for (const c of ["pq", "p-casa", "p-fase", "p-tema"]) $(c).value = ""; filtroProjetos.muda = ""; mudarProjetos(); $("pq").focus(); };
   $("mais-projetos").onclick = () => { const de = filtroProjetos.mostrar; filtroProjetos.mostrar += 20; listarProjetos(); $("lista-projetos").children[de]?.querySelector("a").focus(); };
   addEventListener("storage", pintarEstrelas); // lista mudada em outra aba
-  $("aceitar-lista").onclick = () => { const guardou = favoritos.gravar([...recebidas(), ...favoritos.ler()]); sairDoLink(); pintarEstrelas(); pintarFavoritos().then(() => { if (!guardou) $("aviso-favoritos").textContent = AVISO_SEM_MEMORIA; $("t-favoritos").focus(); }); };
+  $("aceitar-lista").onclick = () => { if (dentro()) return receber(recebidas()); const guardou = favoritos.gravar([...recebidas(), ...favoritos.ler()]); sairDoLink(); pintarEstrelas(); pintarFavoritos().then(() => { if (!guardou) $("aviso-favoritos").textContent = AVISO_SEM_MEMORIA; $("t-favoritos").focus(); }); };
   $("recusar-lista").onclick = () => { sairDoLink(); pintarFavoritos(); $("t-favoritos").focus(); };
   $("copiar-lista").onclick = async () => {
     const link = `${location.origin}${location.pathname}?favoritos=${favoritos.ler().map(encodeURIComponent).join(",")}#favoritos`;
@@ -903,7 +923,7 @@ function ligar() {
     const a = ev.target.closest?.("[data-dica]"); if (!a) { dica.hidden = true; return; }
     dica.textContent = a.dataset.dica; dica.hidden = false;
     // O balão acompanha o mouse; pelo teclado, fica parado embaixo do item. Na estrela, no “?” e no logo do topo, ele é claro.
-    const noTopo = a.matches("#ir-favoritos, #ir-ajuda, .marca"); dica.classList.toggle("clara", noTopo);
+    const noTopo = a.matches("#ir-conta, #ir-favoritos, #ir-ajuda, .marca"); dica.classList.toggle("clara", noTopo);
     const r = a.getBoundingClientRect(), parado = ev.type === "focusin", x = parado ? r.left + (noTopo ? 0 : 40) : ev.clientX + 14, y = parado ? r.bottom + 6 : ev.clientY + 16;
     dica.style.left = Math.max(8, Math.min(x, innerWidth - dica.offsetWidth - 8)) + "px";
     dica.style.top = (y + dica.offsetHeight > innerHeight ? Math.max(8, r.top - dica.offsetHeight - 8) : y) + "px";
@@ -919,6 +939,8 @@ async function iniciar() {
   const dias = Math.floor((Date.now() - new Date(resumo.atualizado)) / 864e5), data = dataHora(resumo.atualizado);
   $("atualizacao").innerHTML = `Última atualização: <b>${data}</b>.<br>${dias > 10 ? `Faz ${dias} dias: a atualização automática pode ter falhado.` : "Verificação semanal."}`;
   $("rodape-data").innerHTML = `Dados atualizados em: ${e(data)}.`;
-  lerEndereco(); preencherFiltros(); ligar(); ligarAjuda(); pintarEstrelas(); navegar();
+  lerEndereco(); preencherFiltros(); ligar(); ligarAjuda();
+  if (COM_CONTA) ligarConta({ navegar, norma, selo, cortar, carregarNormas, pintarEstrelas, aparelho: () => favoritos.aparelho() });
+  pintarEstrelas(); navegar();
 }
 iniciar();
