@@ -7,7 +7,7 @@ const SERVICO = "https://iixzdhzcwduwlnnqdppz.supabase.co", CHAVE = "sb_publisha
 /** Enquanto for false, o login só aparece no navegador que abriu a plataforma uma vez com ?conta=teste. */
 export const ABERTA = false;
 /** Versão do aviso de privacidade que a pessoa aceita ao criar a conta. Mude quando o texto mudar. */
-export const AVISO = "2026-12";
+export const AVISO = "2026-12-30";
 export const LIMITE = 500;
 
 const SESSAO = "a-cervo-conta", TESTE = "a-cervo-conta-teste", IDA = "a-cervo-entrada", ESPERA = 15000;
@@ -23,12 +23,13 @@ export function ligada() {
 }
 
 // ------------------------------------------------------------ sessão
-/** situacao: "fora", "abrindo", "sem-perfil" (entrou, mas ainda não criou a conta), "dentro" ou "erro" (há sessão, mas o serviço não respondeu). */
-export const conta = { situacao: "fora", pessoa: null, itens: [], pronta: Promise.resolve(), aoMudar: () => {} };
+/** envios: o que a pessoa enviou, ou null antes de carregar. pendentes: quantos envios esperam resposta, só para quem administra (null para os outros).
+    situacao: "fora", "abrindo", "sem-perfil" (entrou, mas ainda não criou a conta), "dentro" ou "erro" (há sessão, mas o serviço não respondeu). */
+export const conta = { situacao: "fora", pessoa: null, itens: [], envios: null, pendentes: null, pronta: Promise.resolve(), aoMudar: () => {} };
 let sessao = null, lida = 0;
 export const dentro = () => conta.situacao === "dentro";
 
-/** Falha com um motivo que a tela sabe explicar: "conexao", "sessao", "limite" ou "outro". */
+/** Falha com um motivo que a tela sabe explicar: "conexao", "sessao", "limite", "envios" ou "outro". */
 class Falha extends Error { constructor(motivo, detalhe = "") { super(detalhe || motivo); this.motivo = motivo; } }
 async function pedir(caminho, { metodo = "GET", corpo, ficha, prefere } = {}) {
   let r;
@@ -39,7 +40,7 @@ async function pedir(caminho, { metodo = "GET", corpo, ficha, prefere } = {}) {
   const texto = await r.text().catch(() => ""); let dados = null;
   try { dados = texto ? JSON.parse(texto) : null; } catch { /* página de erro, não dados */ }
   if (r.ok) return dados;
-  const f = new Falha(r.status >= 500 || r.status === 429 ? "conexao" : dados?.message?.startsWith("limite de") ? "limite" : "outro", dados?.message || dados?.msg || String(r.status));
+  const f = new Falha(r.status >= 500 || r.status === 429 ? "conexao" : /^limite de .* envios/.test(dados?.message) ? "envios" : dados?.message?.startsWith("limite de") ? "limite" : "outro", dados?.message || dados?.msg || String(r.status));
   f.status = r.status; throw f;
 }
 function guardarSessao(d) {
@@ -48,9 +49,10 @@ function guardarSessao(d) {
   sessao = { ficha: d.access_token, renovar: d.refresh_token, ate: Date.now() + (d.expires_in || 3600) * 1000, id: u.id || sessao?.id, email: u.email || sessao?.email || "", nome: m.full_name || m.name || sessao?.nome || "" };
   gravarEm("localStorage", SESSAO, sessao);
 }
+const VAZIA = { situacao: "fora", pessoa: null, itens: [], envios: null, pendentes: null };
 function encerrar() {
   sessao = null; lida = 0; gravarEm("localStorage", SESSAO, null);
-  Object.assign(conta, { situacao: "fora", pessoa: null, itens: [] });
+  Object.assign(conta, VAZIA);
 }
 /** Uma aba renova por vez: a ficha de renovação só vale uma vez, e a outra aba aproveita a nova. */
 const emFila = f => navigator.locks ? navigator.locks.request(SESSAO, f) : f();
@@ -71,6 +73,8 @@ async function banco(caminho, opcoes) {
   try { return await pedir("/rest/v1/" + caminho, { ...opcoes, ficha: await ficha() }); }
   catch (x) { if (x.status !== 401) throw x; return pedir("/rest/v1/" + caminho, { ...opcoes, ficha: await ficha(true) }); }
 }
+
+const funcao = (nome, corpo = {}) => banco("rpc/" + nome, { metodo: "POST", corpo });
 
 // ------------------------------------------------------------ entrar e sair
 const base64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -107,9 +111,10 @@ export function abrir() {
 async function carregar() {
   const quem = sessao.id, [p] = await banco("perfis?select=nome,uso,uf,cidade,aviso,criado_em,visto_em");
   if (!p) { conta.pessoa = { nome: sessao.nome.slice(0, 80), email: sessao.email, uso: "", uf: "", cidade: "" }; conta.itens = []; conta.situacao = "sem-perfil"; return; }
-  const itens = await banco(LISTA);
+  // Quem não administra recebe vazio. Se esta pergunta falhar, a conta abre do mesmo jeito.
+  const [itens, pendentes] = await Promise.all([banco(LISTA), funcao("pendencias_admin").catch(() => null)]);
   if (sessao?.id !== quem) return;
-  conta.pessoa = { ...p, email: sessao.email }; conta.itens = itens; lida = Date.now(); conta.situacao = "dentro";
+  conta.pessoa = { ...p, email: sessao.email }; conta.itens = itens; conta.pendentes = pendentes; lida = Date.now(); conta.situacao = "dentro";
   // O dia do último uso, sem a hora: serve para contar quantas contas estão ativas.
   const hoje = new Date().toISOString().slice(0, 10);
   if (p.visto_em !== hoje) banco("perfis?id=eq." + quem, { metodo: "PATCH", corpo: { visto_em: hoje } }).catch(() => {});
@@ -124,7 +129,7 @@ addEventListener("storage", ev => {
   const nova = lerDe("localStorage", SESSAO);
   if (nova && nova.id === sessao?.id) { sessao = nova; return; }
   if (!nova && !sessao) return;
-  sessao = null; Object.assign(conta, { situacao: "fora", pessoa: null, itens: [] }); abrir().then(() => conta.aoMudar("outra-aba"));
+  sessao = null; Object.assign(conta, VAZIA); abrir().then(() => conta.aoMudar("outra-aba"));
 });
 
 // ------------------------------------------------------------ perfil
@@ -139,10 +144,12 @@ export async function salvarPerfil(p) {
   await banco("perfis?id=eq." + sessao.id, { metodo: "PATCH", corpo: limpo(p) });
   Object.assign(conta.pessoa, limpo(p));
 }
+export async function aceitarAviso() { await banco("perfis?id=eq." + sessao.id, { metodo: "PATCH", corpo: { aviso: AVISO } }); conta.pessoa.aviso = AVISO; }
 /** Apaga o cadastro de entrada; perfil e biblioteca vão junto, no banco. */
-export async function excluirConta() { await banco("rpc/excluir_minha_conta", { metodo: "POST", corpo: {} }); encerrar(); }
+export async function excluirConta() { await funcao("excluir_minha_conta"); encerrar(); }
+/** Chame depois de carregarEnvios. */
 export const copiaDosDados = () => { const { nome, email, uso, uf, cidade, criado_em, visto_em, aviso } = conta.pessoa;
-  return { plataforma: "a-Cervo", copia_feita_em: new Date().toISOString(), perfil: { nome, email, uso, uf, cidade, conta_criada_em: criado_em, ultimo_uso: visto_em, aviso_de_privacidade: aviso }, biblioteca: conta.itens.map(({ id, ...x }) => x) }; };
+  return { plataforma: "a-Cervo", copia_feita_em: new Date().toISOString(), perfil: { nome, email, uso, uf, cidade, conta_criada_em: criado_em, ultimo_uso: visto_em, aviso_de_privacidade: aviso }, biblioteca: conta.itens.map(({ id, ...x }) => x), contribuicoes: conta.envios.map(({ id, ...x }) => x) }; };
 
 // ------------------------------------------------------------ biblioteca
 const COLUNAS = "select=id,norma,tipo,titulo,link,nota,criado_em", LISTA = `biblioteca?${COLUNAS}&order=criado_em.desc,id.desc`;
@@ -179,3 +186,31 @@ export const retirar = id => naFila(async () => {
 });
 /** Põe de volta o que acabou de sair, com a anotação. */
 export const devolver = x => adicionar(x.norma ? { norma: x.norma, nota: x.nota } : { tipo: x.tipo, titulo: x.titulo, link: x.link, nota: x.nota });
+
+// ------------------------------------------------------------ contribuições
+const DO_ENVIO = "select=id,classe,tipo,norma,titulo,texto,link,situacao,resposta,criado_em,respondido_em";
+export async function carregarEnvios() { const l = await banco(`contribuicoes?${DO_ENVIO}&order=id.desc`); if (dentro()) conta.envios = l; }
+/** d: classe, titulo e texto, com tipo, norma e link quando houver. */
+export const enviar = d => naFila(async () => {
+  const [x] = await banco("contribuicoes?" + DO_ENVIO, { metodo: "POST", corpo: d, prefere: "return=representation" });
+  if (conta.envios) conta.envios = [x, ...conta.envios];
+  if (conta.pendentes != null) conta.pendentes++;
+});
+// Depois que a análise começa, o banco não deixa mais mudar nem retirar: nada volta, e a lista é lida de novo.
+export const corrigirEnvio = (id, d) => naFila(async () => {
+  const l = await banco(`contribuicoes?id=eq.${id}&${DO_ENVIO}`, { metodo: "PATCH", corpo: d, prefere: "return=representation" });
+  await carregarEnvios(); if (!l.length) throw new Falha("analise");
+});
+export const retirarEnvio = id => naFila(async () => {
+  const l = await banco(`contribuicoes?id=eq.${id}&select=id`, { metodo: "DELETE", prefere: "return=representation" });
+  await carregarEnvios(); if (!l.length) throw new Falha("analise");
+  if (conta.pendentes != null) conta.pendentes--;
+});
+
+// ------------------------------------------------------------ administração (o banco confere a permissão em cada pedido)
+export async function painelAdmin(qual) {
+  const [resumo, lista] = await Promise.all([funcao("resumo_admin"), funcao("listar_contribuicoes", { qual })]);
+  if (dentro()) conta.pendentes = resumo.pendentes;
+  return { resumo, lista };
+}
+export const responder = (id, situacao, resposta) => naFila(() => funcao("responder_contribuicao", { qual: id, nova: situacao, mensagem: resposta }));

@@ -894,11 +894,25 @@ def montar():
     return normas, ligacoes, ajustadas
 
 
+def termos_aceitos(glossario, por_id):
+    """Os termos sugeridos e aceitos que ainda não estão no glossário. O 1 no fim os separa dos escritos na curadoria."""
+    nomes, novos = {normalizar(p).strip() for t in glossario for p in [t[0], *re.split(r"[()]", t[0])]} - {""}, []
+    for t in (ler_json(BRUTOS / "termos.json") or {}).get("itens", []):
+        nome, chave = t["titulo"], normalizar(t["titulo"]).strip()
+        if not chave or chave in nomes or len(nome) > 60 or len(t["texto"]) < 10 or re.search(r"[<>]|https?:", nome + t["texto"], re.I):
+            print(f"::warning::O termo aceito “{re.sub(r'[^\w ()-]', '', nome)[:60]}” ficou fora: já existe no glossário ou está fora do padrão.")
+            continue
+        nomes.add(chave)
+        novos.append([nome, t["texto"], [t["norma"]] if t["norma"] in por_id else [], 1])
+    return novos
+
+
 def main():
     normas, ligacoes, ajustadas = montar()
     por_id = {n["id"]: n for n in normas}
     trilha, disciplinas = ler_json(CURADORIA / "trilha.json"), ler_json(CURADORIA / "disciplinas.json")
     linha_do_tempo, glossario = ler_json(CURADORIA / "linha.json"), ler_json(CURADORIA / "glossario.json")
+    glossario += termos_aceitos(glossario, por_id)
     # A curadoria aponta para normas pelo identificador; um erro aqui quebraria links do site.
     citados = [x["id"] for m in trilha for x in m["normas"]] + [i for d in disciplinas["itens"] for i in d["normas"]]
     citados += [i for t in glossario for i in t[2]] + [e["id"] for e in linha_do_tempo["marcos"] if e.get("id")]
@@ -922,7 +936,7 @@ def main():
     especies = natureza.montar_especies(por_id)
     publicas, internas = [n for n in normas if not n["admin"]], [n for n in normas if n["admin"]]
     estado = ler_json(RAIZ / "dados" / "estado.json", {})
-    sucessos = [f["sucesso"] for f in estado.values() if f.get("sucesso")]
+    sucessos = [f["sucesso"] for nome, f in estado.items() if f.get("sucesso") and nome != "termos"]
     if estado.get("municipios"):
         estado["municipios"]["total"] = sum(len(normas_) for _, _, normas_ in fora["municipios"])
     for velho in (SITE_DADOS / "locais").glob("*.json"):

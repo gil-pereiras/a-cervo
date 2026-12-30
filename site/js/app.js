@@ -1,8 +1,8 @@
 import { SITUACOES, ESFERAS, localDe, esferaDe, paraNorma, escapar as e, numero, ano, normalizar, porExtenso, termosDe, indexar, filtrar, citar, csv, conferirTermo, DEFINICAO, CASAS, FASES, paraProjeto, enderecos, filtrarProjetos, paraModal, palavrasChave, planilha, ESTADOS, ESFERAS_UC, RISCOS, paraUnidade, filtrarUnidades, paraEspecie, filtrarEspecies } from "./comum.js";
 
 import { comecar, convidar, ligarAjuda } from "./ajuda.js";
-import { conta, ligada as contaLigada, dentro, normasGuardadas } from "./conta.js";
-import { VISTAS_CONTA, ligar as ligarConta, destino as destinoConta, pintar as pintarConta, pintarIcone, trocarRecado, alternar, receber } from "./telas-conta.js";
+import { conta, ligada as contaLigada, dentro, normasGuardadas, carregarEnvios } from "./conta.js";
+import { VISTAS_CONTA, ligar as ligarConta, destino as destinoConta, pintar as pintarConta, pintarIcone, trocarRecado, alternar, receber, contribuir, motivoDe, linkValido, termoEnviado } from "./telas-conta.js";
 import { ligada, recusou, recusar, contarPagina, contarAcao, contarBusca, contarPendente } from "./medir.js";
 
 const $ = id => document.getElementById(id);
@@ -613,12 +613,14 @@ function pintarGlossario() {
   const todos = [...estudo.glossario.map(t => [t]), ...meus.map(t => [t, true])].sort((a, b) => a[0][0].localeCompare(b[0][0], "pt-BR"));
   const lista = todos.filter(([t]) => normalizar(t[0] + " " + t[1]).includes(q));
   $("n-glossario").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "termo" : "termos"}` : "Nenhum termo encontrado.";
-  $("termos").innerHTML = lista.map(([[t, d, ids], meu]) => { const n = (ids || []).filter(norma); return `<div><dt tabindex="-1">${e(t)}</dt><dd>${e(d)}${n.length ? ` <span class="nota">Veja: ${n.map(i => linkNorma(i)).join("; ")}.</span>` : ""}${meu ? `<div class="seu"><span class="nota">Adicionado por você, só neste aparelho.</span><a href="${e(sugestao([t, d, n]))}">Sugerir para todos por e-mail<span class="so-leitor">: ${e(t)}</span></a><button type="button" class="texto" data-remover-termo="${e(t)}">Remover<span class="so-leitor"> ${e(t)}</span></button></div>` : ""}</dd></div>`; }).join("");
+  $("termos").innerHTML = lista.map(([[t, d, ids], meu]) => { const n = (ids || []).filter(norma); return `<div><dt tabindex="-1">${e(t)}</dt><dd>${e(d)}${n.length ? ` <span class="nota">Veja: ${n.map(i => linkNorma(i)).join("; ")}.</span>` : ""}${meu ? `<div class="seu"><span class="nota">Adicionado por você, só neste aparelho.</span>${!dentro() ? `<a href="${e(sugestao([t, d, n]))}">Sugerir para todos por e-mail<span class="so-leitor">: ${e(t)}</span></a>` : termoEnviado(t) ? '<a href="#contribuicoes">Enviado: ver a resposta</a>' : `<button type="button" class="texto" data-sugerir="${e(t)}">Sugerir para todos<span class="so-leitor">: ${e(t)}</span></button>`}<button type="button" class="texto" data-remover-termo="${e(t)}">Remover<span class="so-leitor"> ${e(t)}</span></button></div>` : ""}</dd></div>`; }).join("");
   contarBusca("glossário", bruto, lista.length);
   const falta = q.length > 1 && !todos.some(([t]) => normalizar(t[0]).includes(q));
   $("oferta-termo").hidden = !falta || !$("form-termo").hidden;
   $("oferta-termo").firstElementChild.textContent = `“${bruto}” ainda não é um termo do glossário.`;
 }
+/** Para quem entrou, troca o envio por e-mail pelo da conta e marca o que já foi sugerido. Não segura a página: o glossário aparece antes. */
+const glossarioDaConta = () => { if (dentro() && estudo && !$("v-glossario").hidden) carregarEnvios().catch(() => {}).then(pintarGlossario); };
 function contarDefinicao() {
   const n = $("t-definicao").value.trim().length;
   $("conta-definicao").textContent = `${n} ${n === 1 ? "letra" : "letras"}. Mínimo: ${DEFINICAO.min}, sem limite máximo.`;
@@ -688,7 +690,23 @@ function abrirReporte(id) {
   for (const o of $("r-tipo").options) o.hidden = o.disabled = !!o.dataset.para && o.dataset.para !== (reportada ? "norma" : "geral");
   $("r-tipo").value = [...$("r-tipo").options].find(o => !o.disabled).value;
   montarReporte();
+  // Quem entrou na conta envia por aqui e acompanha a resposta; os outros mandam por e-mail.
+  const naConta = COM_CONTA && dentro();
+  $("por-email").hidden = $("nota-email").hidden = naConta; $("registrar").hidden = $("nota-registro").hidden = !naConta;
+  for (const c of ["texto", "link"]) { $("r-erro-" + c).textContent = ""; $("r-" + c).removeAttribute("aria-invalid"); }
   $("reportar").showModal();
+}
+
+async function registrarReporte() {
+  const texto = $("r-texto").value.trim(), link = $("r-link").value.trim(), tipo = $("r-tipo").value, botao = $("registrar-reporte");
+  const erros = { texto: texto.length < 10 ? "Explique um pouco mais o que está errado." : "", link: linkValido(link) ? "" : "O link precisa começar com https:// e não ter espaços." };
+  for (const [c, t] of Object.entries(erros)) { $("r-erro-" + c).textContent = t; t ? $("r-" + c).setAttribute("aria-invalid", "true") : $("r-" + c).removeAttribute("aria-invalid"); }
+  if (erros.texto || erros.link) return $(erros.texto ? "r-texto" : "r-link").focus();
+  if (botao.disabled) return;
+  botao.disabled = true; $("aviso-reporte").textContent = "Enviando…";
+  try { await contribuir({ classe: "erro", tipo, norma: reportada?.id || null, titulo: reportada ? reportada.titulo.slice(0, 300) : tipo, texto, link: link || null }); $("reportar").close(); contarAcao("reportou erro"); }
+  catch (x) { $("aviso-reporte").textContent = motivoDe(x); }
+  botao.disabled = false;
 }
 
 // ------------------------------------------------------------ citação
@@ -771,14 +789,14 @@ async function navegar() {
   if (RECOLHER[vista]) $("voltar-" + vista).innerHTML = voltar(origem[vista]);
   for (const v of VISTAS) $("v-" + v).hidden = v !== vista;
   // A busca começa no Painel: nos resultados e na página de uma norma, é o logo, que leva a ele, que fica marcado.
-  const naBusca = (id && !estado.deFavoritos) || vista in RECOLHER, marcada = naBusca ? "painel" : id ? dentro() ? "biblioteca" : "favoritos" : vista;
+  const naBusca = (id && !estado.deFavoritos) || vista in RECOLHER, marcada = naBusca ? "painel" : id ? dentro() ? "biblioteca" : "favoritos" : ["contribuicoes", "administracao"].includes(vista) ? "dados" : vista;
   for (const a of document.querySelectorAll(".marca, #navegacao a, #ir-favoritos, #ir-conta")) a.getAttribute("href") === "#" + marcada ? a.setAttribute("aria-current", marcada === vista ? "page" : "true") : a.removeAttribute("aria-current");
   if (focar) scrollTo(0, vista === "buscar" ? navegar.rolagem || 0 : vista === "estados" && voltaDaNorma ? navegar.rolagemEstados || 0 : LISTAS[vista]?.pronta && voltaDaNorma && !navegar.nova ? LISTAS[vista].estado.rolagem || 0 : 0);
   if (id) return abrirNorma(id);
   // Nas telas da conta, o título à vista é o nome da pessoa: para a aba e para a contagem vai um nome fixo.
   const titulo = $("t-" + vista), nome = titulo.dataset.titulo || titulo.textContent;
   document.title = vista === "painel" ? "a-Cervo" : `${nome} | a-Cervo`;
-  contarPagina(vista === "painel" ? "/" : "/" + vista, vista === "painel" ? "Página inicial" : nome);
+  if (vista !== "administracao") contarPagina(vista === "painel" ? "/" : "/" + vista, vista === "painel" ? "Página inicial" : nome);
   if (VISTAS_CONTA.includes(vista)) pintarConta(vista);
   if (vista === "painel") { pintarPainel(); if (anterior !== "painel") montarGraficos(); }
   if (vista === "sobre") pintarSobre();
@@ -792,6 +810,7 @@ async function navegar() {
   if (DADOS[vista]) {
     try {
       await carregarEstudo(); DADOS[vista]();
+      if (vista === "glossario") glossarioDaConta();
       if (vista === "trilha" && voltaDaNorma && estado.modulo > 0) document.querySelectorAll(".modulo")[estado.modulo].scrollIntoView();
       if (vista === "documentos" && voltaDaNorma) estado.documento?.scrollIntoView();
     }
@@ -829,8 +848,8 @@ function ligar() {
   $("menu").onclick = () => { const aberto = $("navegacao").classList.toggle("aberto"); $("menu").setAttribute("aria-expanded", aberto); };
   document.addEventListener("click", ev => {
     const link = ev.target.closest('a[href^="http"]');
-    // Os links que a pessoa guardou na biblioteca não entram na contagem.
-    if (link && !link.closest("#v-biblioteca")) link.dataset.doc ? contarAcao("documento", link.dataset.doc) : contarAcao("site externo", link.hostname);
+    // Os links da biblioteca e das contribuições são da pessoa: não entram na contagem.
+    if (link && !link.closest("#v-biblioteca, #v-contribuicoes, #v-administracao")) link.dataset.doc ? contarAcao("documento", link.dataset.doc) : contarAcao("site externo", link.hostname);
     const c = ev.target.closest("[data-citar]"); if (c) return abrirCitacao(c.dataset.citar);
     const r = ev.target.closest("[data-reportar]"); if (r) return abrirReporte(r.dataset.reportar);
     const f = ev.target.closest("[data-favorito]"); if (f) return alternarFavorito(f.dataset.favorito);
@@ -899,7 +918,14 @@ function ligar() {
   $("form-termo").onsubmit = salvarTermo;
   $("t-definicao").oninput = contarDefinicao;
   $("cancelar-termo").onclick = () => { $("form-termo").hidden = true; pintarGlossario(); $("q-glossario").focus(); };
-  $("termos").onclick = ev => {
+  $("termos").onclick = async ev => {
+    const s = ev.target.closest("[data-sugerir]");
+    if (s) {
+      const [titulo, texto, ids] = lerMeus().find(x => x[0] === s.dataset.sugerir); s.disabled = true;
+      if (texto.length > 2000) { $("n-glossario").textContent = "Para enviar, a definição pode ter até 2.000 letras."; s.disabled = false; return; }
+      try { await contribuir({ classe: "termo", titulo, texto, norma: ids?.[0] || null }); contarAcao("sugeriu termo"); pintarGlossario(); } catch (x) { $("n-glossario").textContent = motivoDe(x); s.disabled = false; }
+      return;
+    }
     const t = ev.target.closest("[data-remover-termo]")?.dataset.removerTermo; if (t === undefined) return;
     gravarMeus(lerMeus().filter(x => x[0] !== t)); pintarGlossario();
     $("n-glossario").textContent = `“${t}” foi removido.`; $("q-glossario").focus();
@@ -911,7 +937,7 @@ function ligar() {
   $("ir-ajuda").onclick = () => { if (!$("v-painel").hidden) return comecar(); navegar.ajuda = true; location.hash = "#painel"; };
   $("enviar-reporte").onclick = () => contarAcao("reportou erro"); // só que houve um aviso: o texto dele não é enviado
   $("form-reporte").oninput = montarReporte;
-  $("form-reporte").onsubmit = ev => ev.preventDefault();
+  $("form-reporte").onsubmit = ev => { ev.preventDefault(); if (COM_CONTA && dentro()) registrarReporte(); };
   $("copiar-reporte").onclick = async () => { $("aviso-reporte").textContent = await copiar(`Para: ${CONTATO}\n\n${mensagemReporte()}`) ? "Mensagem copiada. Cole em um e-mail e envie." : "Não foi possível copiar. Use o botão de e-mail."; };
   $("fechar-reporte").onclick = () => $("reportar").close();
   $("reportar").onclick = ev => { if (ev.target === $("reportar")) $("reportar").close(); };
@@ -940,7 +966,7 @@ async function iniciar() {
   $("atualizacao").innerHTML = `Última atualização: <b>${data}</b>.<br>${dias > 10 ? `Faz ${dias} dias: a atualização automática pode ter falhado.` : "Verificação semanal."}`;
   $("rodape-data").innerHTML = `Dados atualizados em: ${e(data)}.`;
   lerEndereco(); preencherFiltros(); ligar(); ligarAjuda();
-  if (COM_CONTA) ligarConta({ navegar, norma, selo, cortar, carregarNormas, pintarEstrelas, aparelho: () => favoritos.aparelho() });
+  if (COM_CONTA) ligarConta({ navegar, norma, selo, cortar, carregarNormas, pintarEstrelas, contaMudou: () => { pintarEstrelas(); glossarioDaConta(); }, aparelho: () => favoritos.aparelho(), termos: () => carregarEstudo().then(() => estudo.glossario.map(t => t[0])) });
   pintarEstrelas(); navegar();
 }
 iniciar();

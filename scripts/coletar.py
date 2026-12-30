@@ -565,13 +565,23 @@ def projetos_palmas(completo):
     return sorted(itens, key=lambda i: i["id"]), {"lidas": lidas}
 
 
+# ---------------------------------------------------------------- termos do glossário
+def termos(completo):
+    """Termos sugeridos por quem usa a plataforma e já aceitos. Vêm sem o nome de ninguém; o endereço e a chave são os públicos, de site/js/conta.js."""
+    servico, chave = re.search(r'SERVICO = "(https://[a-z]+\.supabase\.co)", CHAVE = "(sb_publishable_[\w-]+)"',
+                               (RAIZ / "site" / "js" / "conta.js").read_text(encoding="utf-8")).groups()
+    lidos = json.loads(baixar(f"{servico}/rest/v1/rpc/termos_aceitos", cabecalhos={"apikey": chave}))
+    return [{"id": t["id"], "titulo": limpar(t["titulo"]), "texto": limpar(t["texto"]), "norma": t.get("norma") or ""} for t in lidos], {}
+
+
 FONTES = {"mma": mma, "senado": senado, "conama": conama, "cnrh": cnrh, "ana": ana, "anm": anm,
           "anvisa": anvisa, "tocantins": tocantins, "semarh": semarh, "naturatins": naturatins, "projetos_camara": projetos_camara, "projetos_senado": projetos_senado,
           "projetos_tocantins": projetos_tocantins, "projetos_palmas": projetos_palmas,
           "municipios": locais.municipios, "estados": locais.estados,
-          "unidades": natureza.unidades, "unidades_atos": natureza.unidades_atos, "estados_atos": criacao.estados_atos, "municipios_atos": criacao.municipios_atos, "especies": natureza.especies}
+          "unidades": natureza.unidades, "unidades_atos": natureza.unidades_atos, "estados_atos": criacao.estados_atos, "municipios_atos": criacao.municipios_atos, "especies": natureza.especies, "termos": termos}
 # No fim de cada legislatura, muitos projetos são arquivados de uma vez: a queda é esperada.
-QUEDA_ACEITA = {"projetos_camara": 0.1, "projetos_senado": 0.1, "projetos_tocantins": 0, "projetos_palmas": 0}
+QUEDA_ACEITA = {"projetos_camara": 0.1, "projetos_senado": 0.1, "projetos_tocantins": 0, "projetos_palmas": 0, "termos": 0}
+PODE_VAZIA = {"termos"}  # pode não haver nenhum termo aceito
 
 
 def main():
@@ -587,7 +597,7 @@ def main():
         registro = dict(estado.get(nome, {}), tentativa=agora)
         try:
             itens, extra = FONTES[nome](completo)
-            if len(itens) < QUEDA_ACEITA.get(nome, 0.7) * antes or not itens:
+            if len(itens) < QUEDA_ACEITA.get(nome, 0.7) * antes or (not itens and nome not in PODE_VAZIA):
                 raise RuntimeError(f"resultado suspeito: {len(itens)} itens, contra {antes} na coleta anterior")
             gravar_json(BRUTOS / f"{nome}.json", {"itens": itens})
             registro.update({"sucesso": agora, "total": len(itens), "erro": None, **extra})

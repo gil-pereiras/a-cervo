@@ -1,9 +1,18 @@
 // Telas da conta: entrar, primeiro acesso, biblioteca e meus dados. Os dados e os pedidos ao serviço ficam em conta.js.
-import { ESTADOS, escapar as e, normalizar } from "./comum.js";
-import { conta, dentro, entrar, abrir, sair, criarPerfil, salvarPerfil, excluirConta, copiaDosDados, itemDe, juntar, adicionar, mudar, retirar, devolver, atualizar, normasGuardadas, LIMITE } from "./conta.js";
+import { ESTADOS, escapar as e, normalizar, conferirTermo } from "./comum.js";
+import { conta, dentro, entrar, abrir, sair, criarPerfil, salvarPerfil, excluirConta, copiaDosDados, itemDe, juntar, adicionar, mudar, retirar, devolver, atualizar, normasGuardadas, aceitarAviso, carregarEnvios, enviar, corrigirEnvio, retirarEnvio, painelAdmin, responder, LIMITE, AVISO } from "./conta.js";
 
 const $ = id => document.getElementById(id);
-export const VISTAS_CONTA = ["entrar", "boas-vindas", "biblioteca", "dados", "privacidade"];
+export const VISTAS_CONTA = ["entrar", "boas-vindas", "biblioteca", "contribuicoes", "dados", "administracao", "privacidade"];
+const ABAS = [["biblioteca", "Biblioteca"], ["contribuicoes", "Contribuições"], ["dados", "Meus dados"], ["administracao", "Administração"]];
+// Cada situação tem um desenho próprio, para não depender só da cor.
+const SITUACOES = {
+  recebido: ["Recebido", "#6e5c3d", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+  analise: ["Em análise", "#9a6d00", '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>'],
+  aceito: ["Aceito", "#4a7a0c", '<circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.700L16 9.500"/>'],
+  recusado: ["Recusado", "#a8322a", '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>'] };
+const CLASSES = { erro: "Erro reportado", termo: "Termo para o glossário" };
+const PERFIS = { estudante: "Estudantes", docente: "Docentes ou pesquisadores", profissional: "Profissionais", servidor: "Servidores públicos" };
 const USOS = [["estudante", "Para estudar (estudante)"], ["docente", "Para ensinar ou pesquisar (docente ou pesquisador)"], ["profissional", "No trabalho, em empresa ou por conta própria (profissional)"], ["servidor", "No serviço público (servidor)"], ["outro", "Outro"]];
 const TIPOS = { artigo: "Artigo", livro: "Livro ou capítulo", norma: "Norma de outra fonte", academico: "Trabalho acadêmico", pagina: "Página da internet", outro: "Outro" };
 const UFS = Object.entries(ESTADOS).sort((a, b) => a[1].localeCompare(b[1], "pt-BR"));
@@ -11,6 +20,8 @@ const FALHAS = {
   conexao: "O serviço de contas não respondeu. Verifique a conexão e tente de novo.",
   sessao: "Sua entrada venceu. Entre de novo para continuar.",
   limite: `Sua biblioteca chega até ${LIMITE} itens. Retire algum para guardar outro.`,
+  envios: "Você já tem 20 envios à espera de resposta. Aguarde alguma resposta para enviar outro.",
+  analise: "Este envio já começou a ser analisado e não pode mais ser mudado.",
   sumiu: "Este item já tinha sido apagado em outro aparelho.",
 };
 const motivo = x => FALHAS[x.motivo] || "Não deu certo. Tente de novo e, se continuar, use “Reportar erro”.";
@@ -50,7 +61,7 @@ export async function destino(vista, comLista) {
   if (conta.situacao === "abrindo") { $("carregando").textContent = "Abrindo sua conta…"; $("carregando").hidden = false; }
   const volta = await conta.pronta; conta.pronta = Promise.resolve(""); $("carregando").hidden = true;
   if (volta) seguinte = { entrou: dentro() ? "Você entrou na sua conta." : "", desistiu: "Você não entrou. A consulta continua aberta.", falhou: "Não foi possível entrar. Tente de novo.", expirou: FALHAS.sessao }[volta] || "";
-  if (dentro()) return vista === "dados" || vista === "favoritos" && comLista ? vista : "biblioteca";
+  if (dentro()) return ["dados", "contribuicoes"].includes(vista) || vista === "administracao" && conta.pendentes != null || vista === "favoritos" && comLista ? vista : "biblioteca";
   if (vista === "favoritos") return vista;
   return conta.situacao === "sem-perfil" ? "boas-vindas" : "entrar";
 }
@@ -65,6 +76,8 @@ const FALHOU = '<p class="erro falha" role="alert"></p>';
 function cabeca(vista) {
   const p = conta.pessoa, alvo = $("v-" + vista);
   $("t-" + vista).textContent = p.nome; alvo.querySelector(".iniciais").textContent = iniciais(p.nome); alvo.querySelector(".quem p").textContent = lugar(p);
+  alvo.querySelector(".abas").innerHTML = ABAS.filter(([k]) => k !== "administracao" || conta.pendentes != null).map(([k, t]) => `<a href="#${k}"${k === vista ? ' aria-current="page"' : ""}>${t}${k === "administracao" && conta.pendentes ? ` <b>${conta.pendentes}<span class="so-leitor"> para responder</span></b>` : ""}</a>`).join("");
+  alvo.querySelector(".novo-aviso").hidden = p.aviso === AVISO;
 }
 const TELAS = {
   entrar() { $("sem-servico").hidden = conta.situacao !== "erro"; $("entrada").hidden = conta.situacao === "erro"; },
@@ -84,7 +97,12 @@ const TELAS = {
     app.pintarEstrelas();
     listar.normas = await app.carregarNormas(normasGuardadas()).then(() => true, () => "falhou"); listar();
   },
-  dados() { cabeca("dados"); $("meus-dados").innerHTML = campos(conta.pessoa) + `${FALHOU}<div class="acoes"><button type="submit">Salvar mudanças</button></div>`; },
+  async contribuicoes() {
+    cabeca("contribuicoes"); if (conta.envios) listarEnvios(); else { $("k-lista").replaceChildren(); $("k-vazio").hidden = true; $("k-aviso").textContent = "Carregando…"; }
+    await tentar(carregarEnvios, x => { $("k-aviso").textContent = motivo(x); }) && listarEnvios();
+  },
+  async administracao() { cabeca("administracao"); if (!admin.lista) $("m-aviso").textContent = "Carregando…"; $("m-situacao").value = admin.qual; await recarregarAdmin(); },
+  dados() { cabeca("dados"); $("zona-excluir").hidden = conta.pendentes != null; $("meus-dados").innerHTML = campos(conta.pessoa) + `${FALHOU}<div class="acoes"><button type="submit">Salvar mudanças</button></div>`; },
   privacidade() {},
 };
 /** Os dois formulários de perfil têm os mesmos campos: só um deles fica na página de cada vez. */
@@ -112,6 +130,51 @@ function listar() {
     return `<li data-item="${x.id}"><h2>${x.norma ? `<a href="#norma-${e(x.norma)}">${e(v.titulo)}</a>` : v.link ? `<a href="${e(v.link)}">${e(v.titulo)}</a>` : e(v.titulo)}</h2>${v.apelido ? `<p class="apelido">${e(v.apelido)}</p>` : ""}
       <p class="meta">${v.n ? app.selo(v.n.situacao) : ""}<span>${e(v.tipo)}</span><span>Guardado em ${dia(x.criado_em)}</span></p>${v.texto ? `<p>${e(app.cortar(v.texto))}</p>` : ""}${x.nota ? `<p class="anotacao">${e(x.nota)}</p>` : ""}
       <p class="acoes"><button type="button" class="texto" data-conta="documento" data-id="${x.id}">${x.norma ? x.nota ? "Editar anotação" : "Anotar" : "Editar"}${nome}</button><button type="button" class="texto perigo" data-conta="remover" data-id="${x.id}">${x.norma ? "Retirar" : "Excluir"}${nome}</button></p></li>`; }).join("");
+}
+
+// ------------------------------------------------------------ contribuições
+const estado = k => `<p><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="${SITUACOES[k][1]}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SITUACOES[k][2]}</svg>${SITUACOES[k][0]}</span></p>`;
+/** O que é igual para quem enviou e para quem responde. O título leva à norma, quando o envio é sobre uma. */
+const corpoEnvio = c => `<h2>${c.norma && c.classe === "erro" ? `<a href="#norma-${e(c.norma)}">${e(c.titulo)}</a>` : e(c.titulo)}</h2>${c.tipo && c.tipo !== c.titulo ? `<p class="apelido">${e(c.tipo)}</p>` : ""}<p>${e(c.texto)}</p>
+  ${c.norma && c.classe === "termo" ? `<p class="nota"><a href="#norma-${e(c.norma)}">Ver a norma relacionada</a></p>` : ""}${LINK.test(c.link || "") ? `<p class="nota"><a href="${e(c.link)}">Abrir o link enviado</a></p>` : ""}${estado(c.situacao)}`;
+function listarEnvios() {
+  if (!dentro() || !conta.envios || $("v-contribuicoes").hidden) return;
+  const l = conta.envios; $("k-vazio").hidden = !!l.length; $("k-aviso").textContent = l.length ? plural(l.length, "envio", "envios") : "";
+  $("k-lista").innerHTML = l.map(c => `<li data-envio="${c.id}"><p class="meta"><span>${CLASSES[c.classe]}</span><span>Enviado em ${dia(c.criado_em)}</span></p>${corpoEnvio(c)}
+    ${c.resposta ? `<div class="resposta"><b>Resposta da plataforma</b>${e(c.resposta)}</div>` : ""}
+    ${c.situacao === "recebido" ? `<p class="acoes"><button type="button" class="texto" data-conta="editar-envio" data-id="${c.id}">Editar<span class="so-leitor">: ${e(c.titulo)}</span></button><button type="button" class="texto perigo" data-conta="retirar-envio" data-id="${c.id}">Retirar<span class="so-leitor">: ${e(c.titulo)}</span></button></p>` : ""}</li>`).join("");
+}
+/** Envia um erro ou um termo. Usada também pela janela "Reportar erro" e pelo glossário. */
+export async function contribuir(d) { await enviar({ tipo: null, norma: null, link: null, ...d }); listarEnvios(); avisar("Enviado. Acompanhe a resposta em “Contribuições”, na sua conta."); }
+export const motivoDe = motivo, linkValido = t => !t || LINK.test(t);
+/** Para o glossário não oferecer de novo um termo que a pessoa já enviou. */
+export const termoEnviado = nome => !!conta.envios?.some(c => c.classe === "termo" && c.situacao !== "recusado" && normalizar(c.titulo) === normalizar(nome));
+
+// ------------------------------------------------------------ administração
+const VAZIO = () => ({ qual: "abertas", resumo: null, lista: null, rascunhos: {} });
+let admin = VAZIO();
+async function recarregarAdmin() {
+  const qual = admin.qual;
+  const ok = await tentar(async () => { const r = await painelAdmin(qual); if (admin.qual === qual) Object.assign(admin, r); }, x => { $("m-aviso").textContent = motivo(x); });
+  if (ok && admin.qual === qual && dentro() && !$("v-administracao").hidden) { $("m-aviso").textContent = ""; cabeca("administracao"); pintarAdmin(); }
+}
+const barras = (titulo, l) => { const maior = Math.max(1, ...l.map(x => x[1])); return `<div><h3>${titulo}</h3><ul class="linhas">${l.map(([t, n]) => `<li><span>${e(t)}</span><i style="width:${n / maior * 100}%"></i><b>${n}</b></li>`).join("")}</ul></div>`; };
+/** Do maior para o menor; o que sobra do limite, "outro" e quem não informou ficam juntos no fim. */
+function grupos(totais, nomes, resto, limite) {
+  const l = Object.entries(totais).filter(([k]) => nomes[k]).sort((a, b) => b[1] - a[1]), fora = Object.entries(totais).filter(([k]) => !nomes[k]).concat(l.slice(limite)).reduce((s, x) => s + x[1], 0);
+  return [...l.slice(0, limite).map(([k, n]) => [nomes[k], n]), ...(fora ? [[resto, fora]] : [])];
+}
+function pintarAdmin() {
+  const r = admin.resumo; $("m-uso").hidden = $("m-envios").hidden = false;
+  $("m-uso").querySelector(".uso").innerHTML = `<dl>${[["Contas criadas", r.contas], ["Usaram em 30 dias", r.ativas], ["Itens guardados", r.itens], ["Contribuições", r.envios]].map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>
+    ${barras("Contas por perfil", grupos(r.usos, PERFIS, "Outro ou não informado", 4))}${barras("Contas por estado", grupos(r.estados, ESTADOS, "Outros ou não informado", 5))}`;
+  $("m-lista").innerHTML = admin.lista.map(c => {
+    const aberta = ["recebido", "analise"].includes(c.situacao), quem = c.nome || "Conta excluída";
+    return `<li><p class="meta"><span>${CLASSES[c.classe]}</span><span>${e(quem)}${c.nome && lugar(c) ? ", de " + e(lugar(c)) : ""}</span><span>${dia(c.criado_em)}</span></p>${corpoEnvio(c)}
+      ${aberta ? `<div><label for="m-r-${c.id}">Resposta para ${e(quem.split(" ")[0])} <span class="opcional">(obrigatória para recusar)</span></label><textarea id="m-r-${c.id}" data-rascunho="${c.id}" rows="2" maxlength="600" aria-describedby="m-e-${c.id}">${e(admin.rascunhos[c.id] || "")}</textarea><p class="erro" id="m-e-${c.id}"></p></div>
+      <p class="acoes julgar"><button type="button" data-conta="julgar" data-para="aceito" data-id="${c.id}">Aceitar</button><button type="button" class="leve" data-conta="julgar" data-para="recusado" data-id="${c.id}">Recusar</button>${c.situacao === "recebido" ? `<button type="button" class="leve" data-conta="julgar" data-para="analise" data-id="${c.id}">Pôr em análise</button>` : ""}</p>`
+      : `${c.resposta ? `<div class="resposta"><b>Sua resposta</b>${e(c.resposta)}</div>` : ""}<p class="acoes"><button type="button" class="texto" data-conta="julgar" data-para="analise" data-id="${c.id}">Reabrir<span class="so-leitor">: ${e(c.titulo)}</span></button></p>`}</li>`; }).join("") || '<li><p>Nenhuma contribuição nesta situação.</p></li>';
+  if (admin.lista.length === 200) $("m-aviso").textContent = "A lista mostra 200 envios. Use o campo “Mostrar” para ver os outros.";
 }
 
 // ------------------------------------------------------------ janelas
@@ -143,7 +206,7 @@ const ACOES = {
   async google() { if (!await entrar().catch(() => false)) avisar("Este navegador não deixa guardar a entrada. Saia da navegação privada e tente de novo."); },
   fechar,
   async repetir(b) { b.disabled = true; abrir(); await conta.pronta; b.disabled = false; if (conta.situacao === "erro") return avisar(FALHAS.conexao); app.pintarEstrelas(); pintarIcone(); ir("biblioteca"); },
-  async sair() { await sair(); app.pintarEstrelas(); pintarIcone(); ir("entrar", "Você saiu da conta."); },
+  async sair() { await sair(); admin = VAZIO(); app.pintarEstrelas(); pintarIcone(); ir("entrar", "Você saiu da conta."); },
   async desistir(b) { b.disabled = true; if (await tentar(excluirConta)) { pintarIcone(); ir("entrar", "Nada foi guardado."); } else b.disabled = false; },
   privacidade() { abrirJanela(`<h2 id="h-janela">Aviso de privacidade</h2><div class="texto-longo">${$("texto-privacidade").innerHTML.replace(/<(\/?)h2/g, "<$1h3")}</div><button type="button" data-conta="fechar">Fechar</button>`); $("janela").scrollTop = 0; },
   documento(b) {
@@ -160,14 +223,39 @@ const ACOES = {
   async remover(b) { b.disabled = true; const x = itemDe(+b.dataset.id); await tirar(x, x.norma ? "Norma retirada." : "Documento excluído."); if (b.isConnected) b.disabled = false; else $("b-q").focus(); },
   async trazer(b) { const l = pendentes(); b.disabled = true; if (await tentar(() => juntar(l))) { tratar(l); app.pintarEstrelas(); await TELAS.biblioteca(); avisar(l.length === 1 ? "Norma guardada na sua biblioteca." : "Normas guardadas na sua biblioteca."); $("b-q").focus(); } b.disabled = false; },
   "nao-trazer"() { tratar(pendentes()); listar(); $("b-q").focus(); },
-  baixar() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(copiaDosDados(), null, 2)], { type: "application/json" })); a.download = "a-cervo-meus-dados.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
+  async "aceitar-aviso"(b) { b.disabled = true; if (await tentar(aceitarAviso)) { for (const q of document.querySelectorAll(".novo-aviso")) q.hidden = true; avisar("Obrigado. Sua resposta foi guardada."); document.querySelector("main section:not([hidden]) h1").focus(); } b.disabled = false; },
+  termo() { formTermo(); },
+  "editar-envio"(b) { const c = conta.envios.find(x => x.id === +b.dataset.id); c.classe === "termo" ? formTermo(c) : formErro(c); },
+  async "retirar-envio"(b) {
+    const c = conta.envios.find(x => x.id === +b.dataset.id); b.disabled = true;
+    const ok = await tentar(() => retirarEnvio(c.id)); listarEnvios(); $("t-contribuicoes").focus({ preventScroll: true });
+    if (ok) avisar("Envio retirado.", () => tentar(async () => { const { classe, tipo, norma, titulo, texto, link } = c; await enviar({ classe, tipo, norma, titulo, texto, link }); listarEnvios(); avisar("Enviado de novo."); }));
+  },
+  async julgar(b) {
+    const id = +b.dataset.id, para = b.dataset.para, c = admin.lista.find(x => x.id === id), texto = ($("m-r-" + id)?.value ?? c.resposta).trim();
+    if (para === "recusado" && !texto) { erro("m-r-" + id, "m-e-" + id, "Explique o motivo: a pessoa vai ler esta resposta."); return $("m-r-" + id).focus(); }
+    b.disabled = true;
+    // Em análise, a pessoa ainda não vê resposta: o que já foi escrito fica como rascunho nesta página.
+    const ok = await tentar(() => responder(id, para, para === "analise" ? "" : texto)); b.disabled = false; if (!ok) return;
+    if (para === "analise") admin.rascunhos[id] = texto; else delete admin.rascunhos[id];
+    await recarregarAdmin(); $("h-envios").focus({ preventScroll: true });
+    avisar(para === "analise" ? "Em análise." : para === "recusado" ? "Recusado. A pessoa já vê a sua resposta." : c.classe === "termo" ? "Aceito. O termo entra no glossário na próxima atualização semanal." : "Aceito. A pessoa já vê a sua resposta.",
+      () => tentar(async () => { await responder(id, c.situacao, c.resposta); if (!c.resposta) admin.rascunhos[id] = texto; await recarregarAdmin(); avisar("Mudança desfeita."); }));
+  },
+  async baixar() { if (!await tentar(carregarEnvios)) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(copiaDosDados(), null, 2)], { type: "application/json" })); a.download = "a-cervo-meus-dados.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
   excluir() {
     const n = conta.itens.length;
-    abrirJanela(`<h2 id="h-janela">Excluir sua conta?</h2><p>Seus dados${n ? `, sua biblioteca com ${plural(n, "item", "itens")}` : ""} e suas anotações serão apagados. Não dá para desfazer.</p>${FALHOU}
+    abrirJanela(`<h2 id="h-janela">Excluir sua conta?</h2><p>Seus dados${n ? `, sua biblioteca com ${plural(n, "item", "itens")}` : ""} suas anotações e suas contribuições serão apagados. Os termos já aceitos continuam no glossário, sem o seu nome. Não dá para desfazer.</p>${FALHOU}
       <div class="acoes"><button type="button" class="leve" data-conta="fechar" autofocus>Manter minha conta</button><button type="button" class="perigo-cheio" data-conta="excluir-mesmo">Excluir de vez</button></div>`);
   },
   async "excluir-mesmo"(b) { b.disabled = true; if (await tentar(excluirConta, x => { $("janela").querySelector(".falha").textContent = motivo(x); })) { fechar(); app.pintarEstrelas(); pintarIcone(); ir("entrar", "Sua conta foi excluída."); } b.disabled = false; },
 };
+const janelaDeEnvio = (titulo, id, classe, campos, nota) => abrirJanela(`<h2 id="h-janela">${titulo}</h2><form data-form="envio" data-id="${id || ""}" data-classe="${classe}" novalidate>${campos}
+  <p class="nota">${nota} Quem administra a plataforma vê seu nome, sua cidade e este envio.</p>${FALHOU}<div class="acoes"><button type="submit">${id ? "Salvar" : "Enviar"}</button><button type="button" class="leve" data-conta="fechar">Cancelar</button></div></form>`);
+const campoLink = (rotulo, v) => `<div><label for="d-link">${rotulo} <span class="opcional">(opcional)</span></label><input id="d-link" type="url" inputmode="url" maxlength="400" placeholder="https://" value="${e(v || "")}" aria-describedby="d-erro-link" autocomplete="off"><p class="erro" id="d-erro-link"></p></div>`;
+const campoTexto = (rotulo, v, foco) => `<div><label for="d-texto">${rotulo}</label><textarea id="d-texto" rows="4" maxlength="2000" aria-describedby="d-erro-texto"${foco ? " autofocus" : ""}>${e(v || "")}</textarea><p class="erro" id="d-erro-texto"></p></div>`;
+const formTermo = c => janelaDeEnvio(c ? "Editar envio" : "Sugerir termo para o glossário", c?.id, "termo", `<div><label for="d-titulo">Termo</label><input id="d-titulo" maxlength="60" value="${e(c?.titulo || "")}" aria-describedby="d-erro-titulo" autocomplete="off" autofocus><p class="erro" id="d-erro-titulo"></p></div>${campoTexto("Definição", c?.texto)}${campoLink("Link da fonte", c?.link)}`, "O termo é conferido antes de entrar no glossário de todos, sem o seu nome.");
+const formErro = c => janelaDeEnvio("Editar envio", c.id, "erro", `<p>${e(c.titulo)}</p>${campoTexto("O que está errado?", c.texto, true)}${campoLink("Link oficial que comprova", c.link)}`, "Cada envio é conferido em fonte oficial.");
 const erro = (campo, onde, texto) => { $(onde).textContent = texto; texto ? $(campo).setAttribute("aria-invalid", "true") : $(campo).removeAttribute("aria-invalid"); return texto && campo; };
 function lerPessoa(aceite) {
   const ruim = [erro("c-nome", "c-erro-nome", $("c-nome").value.trim() ? "" : "Escreva seu nome."), aceite && erro("c-aceite", "c-erro-aceite", $("c-aceite").checked ? "" : "Marque para criar a conta.")].find(Boolean);
@@ -184,6 +272,15 @@ const FORMAS = {
     app.pintarEstrelas(); pintarIcone(); ir("biblioteca", levar && !faltou ? "Conta criada. Os favoritos deste aparelho já estão aqui." : "Conta criada.");
   },
   async salvar() { const p = lerPessoa(); if (!p) return; await salvarPerfil(p); cabeca("dados"); pintarIcone(); avisar("Mudanças salvas."); },
+  async envio(f) {
+    const id = +f.dataset.id, termo = f.dataset.classe === "termo", link = $("d-link").value.trim(), d = { texto: $("d-texto").value.trim(), link: link || null }; let r = { erros: {} };
+    // O mesmo cuidado do glossário: definição clara, sem repetir o termo, e nada que já esteja na lista.
+    if (termo) { r = conferirTermo($("d-titulo").value, d.texto, await app.termos()); Object.assign(d, { titulo: r.nome, texto: r.definicao }); if (!r.erros.nome && !id && termoEnviado(r.nome)) r.erros.nome = "Você já enviou este termo."; }
+    const ruim = [termo && erro("d-titulo", "d-erro-titulo", r.erros.nome || ""), erro("d-texto", "d-erro-texto", r.erros.definicao || (d.texto.length < 10 ? "Explique um pouco mais." : "")), erro("d-link", "d-erro-link", linkValido(link) ? "" : "O link precisa começar com https:// e não ter espaços.")].find(Boolean);
+    if (ruim) return $(ruim).focus();
+    if (id) await corrigirEnvio(id, d); else await enviar({ classe: "termo", tipo: null, norma: null, ...d });
+    quemAbriu = null; fechar(); listarEnvios(); $("t-contribuicoes").focus({ preventScroll: true }); avisar(id ? "Mudanças salvas." : "Enviado. Acompanhe a resposta aqui.");
+  },
   async documento(f) {
     const x = f.dataset.id && itemDe(+f.dataset.id), d = { nota: $("d-nota").value.trim() };
     if (!x?.norma) {
@@ -212,16 +309,18 @@ export function ligar(a) {
     await tentar(() => forma(f), x => { const onde = f.querySelector(".falha"); onde ? onde.textContent = motivo(x) : avisar(motivo(x)); }); b.disabled = false;
   });
   // O aviso de campo errado some quando a pessoa começa a corrigir.
-  document.addEventListener("input", ev => { const c = ev.target; if (c.getAttribute("aria-invalid") && c.closest("[data-form]")) { c.removeAttribute("aria-invalid"); $(c.getAttribute("aria-describedby")).textContent = ""; } });
+  document.addEventListener("input", ev => { const c = ev.target; if (c.getAttribute("aria-invalid") && c.closest("[data-form], #form-reporte, #m-lista")) { c.removeAttribute("aria-invalid"); $(c.getAttribute("aria-describedby")).textContent = ""; } });
   $("b-q").oninput = ev => { filtro.q = ev.target.value; listar(); };
   $("b-tipo").onchange = ev => { filtro.tipo = ev.target.value; listar(); };
   // Ao fechar, o foco volta para quem abriu; se a lista foi refeita, quem salvou já escolheu o lugar.
-  $("janela").addEventListener("close", () => { $("janela").replaceChildren(); if (quemAbriu?.isConnected) quemAbriu.focus({ preventScroll: true }); if (!dentro() && !$("v-biblioteca").hidden) app.navegar(); });
+  $("janela").addEventListener("close", () => { $("janela").replaceChildren(); if (quemAbriu?.isConnected) quemAbriu.focus({ preventScroll: true }); if (conta.situacao === "fora" && VISTAS_CONTA.some(v => !["entrar", "privacidade"].includes(v) && !$("v-" + v).hidden)) app.navegar(); listarEnvios(); });
+  $("m-situacao").onchange = async ev => { admin.qual = ev.target.value; await recarregarAdmin(); };
+  $("m-lista").addEventListener("input", ev => { if (ev.target.dataset.rascunho) admin.rascunhos[ev.target.dataset.rascunho] = ev.target.value; });
   conta.aoMudar = porque => {
     if (porque === "expirou") seguinte = FALHAS.sessao;
     if (porque === "expirou" && $("janela").open) return; // o que a pessoa escreveu continua na janela, que mostra o motivo
-    app.pintarEstrelas(); pintarIcone(); filtro = { q: "", tipo: "" };
+    app.contaMudou(); pintarIcone(); filtro = { q: "", tipo: "" }; admin = VAZIO();
     if (VISTAS_CONTA.some(v => v !== "privacidade" && !$("v-" + v).hidden)) app.navegar(); else trocarRecado();
   };
-  abrir(); pintarIcone(); conta.pronta.then(() => { app.pintarEstrelas(); pintarIcone(); });
+  abrir(); pintarIcone(); conta.pronta.then(() => { app.contaMudou(); pintarIcone(); });
 }

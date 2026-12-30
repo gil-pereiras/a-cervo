@@ -54,7 +54,7 @@ test("planilha não executa fórmula e HTML é neutralizado", () => {
 });
 
 test("o padrão exigido de termos novos é o mesmo dos termos do glossário", () => {
-  const { glossario } = ler("estudo"), fora = glossario.map(([t, d]) => [t, conferirTermo(t, d, [])]).filter(([t, r]) => r.nome !== t || Object.keys(r.erros).length).map(([t, r]) => [t, r.erros]);
+  const { glossario } = ler("estudo"), fora = glossario.filter(t => !t[3]).map(([t, d]) => [t, conferirTermo(t, d, [])]).filter(([t, r]) => r.nome !== t || Object.keys(r.erros).length).map(([t, r]) => [t, r.erros]);
   assert.deepEqual(fora, []);
 });
 test("termo novo é ajustado ao padrão ou recusado com motivo", () => {

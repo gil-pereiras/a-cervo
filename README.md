@@ -35,7 +35,7 @@ No painel do GoatCounter, o campo de filtro separa os números pelo começo do n
 
 - `/norma/`: normas mais abertas; os outros nomes com `/` são as páginas;
 - `busca`: palavras buscadas, com `sem resultado` nas que não acharam nada;
-- `documento`, `site externo`, `filtro`, `favoritou`, `citação`, `planilha` e `reportou erro`: o que as pessoas fizeram.
+- `documento`, `site externo`, `filtro`, `favoritou`, `citação`, `planilha`, `reportou erro` e `sugeriu termo`: o que as pessoas fizeram.
 
 Para o painel mostrar os estados do Brasil, inclua `BR` na lista de países com região, nas configurações de coleta. Deixe desligada a opção de guardar cada visita em separado: o texto de "Sobre os dados" promete que só os totais ficam guardados. Quem mudar o que é contado precisa mudar também esse texto.
 
@@ -46,7 +46,9 @@ Links de divulgação podem levar o nome da campanha: `?utm_campaign=sala`.
 Quem entra com o Google guarda normas, documentos e anotações no [Supabase](https://supabase.com/). A consulta não depende disso: se o serviço parar, só a conta fica fora do ar.
 
 - **Em teste:** com `ABERTA = false` em `site/js/conta.js`, o ícone de pessoa só aparece no navegador que abriu a plataforma uma vez com `?conta=teste`. Para abrir a todos, mude para `true`.
-- **Banco:** os roteiros de `banco/` criam as tabelas e as regras de acesso. Rode cada um, em ordem, no SQL Editor do Supabase.
+- **Banco:** os roteiros de `banco/` criam as tabelas e as regras de acesso. Rode cada um, em ordem, no SQL Editor do Supabase, antes de publicar a versão que os usa.
+- **Administração:** só quem está na tabela `administradores` vê a tela. A inclusão é feita no SQL Editor, com o e-mail da conta Google da pessoa, que precisa já ter entrado uma vez.
+- **Termos aceitos:** a coleta semanal busca os termos sugeridos e aceitos, sem o nome de ninguém, e grava em `dados/brutos/termos.json`. O `gerar.py` os junta ao glossário e deixa de fora os repetidos.
 - **Chaves:** o endereço e a chave `sb_publishable_…` são públicos. A chave `sb_secret_…`, a senha do banco e o segredo do Google nunca entram neste repositório.
 - **Aviso de privacidade:** o texto está em `site/index.html`. Ao mudar o que ele diz, mude também `AVISO` em `site/js/conta.js`, que registra a versão aceita por cada pessoa.
 
@@ -116,7 +118,7 @@ Os projetos de lei vêm da Câmara dos Deputados (tema Meio Ambiente), do Senado
 ## Testes
 
 ```bash
-python3 -m unittest testes/test_dados.py testes/test_portais.py testes/test_natureza.py
+python3 -m unittest testes/test_dados.py testes/test_portais.py testes/test_natureza.py testes/test_termos.py
 ```
 
 ```bash

@@ -9,7 +9,7 @@ const LEI = "lei-12305-2010", LEI2 = "lei-9433-1997", LEI3 = "lei-9605-1998";
 
 /** O serviço de contas, com as mesmas regras do banco que interessam às telas. */
 function servico() {
-  const s = { perfil: null, itens: [], n: 0, fichas: new Set(), renovar: "", desafio: "", parado: false, vencer: false, negar: false, pedidos: [], usuario: true };
+  const s = { perfil: null, itens: [], n: 0, fichas: new Set(), renovar: "", desafio: "", parado: false, admin: false, envios: [], negar: false, pedidos: [], usuario: true };
   const sessao = () => { const f = "ficha" + ++s.n; s.fichas.clear(); s.fichas.add(f); s.renovar = "renova" + s.n; return { access_token: f, refresh_token: s.renovar, expires_in: 3600, provider_token: "segredo-do-google", user: { id: "u1", email: "marina@exemplo.br", user_metadata: { full_name: "Marina <b>Duarte</b>", avatar_url: "https://exemplo.br/foto" } } }; };
   s.responder = async r => {
     const q = r.request(), u = new URL(q.url()), m = q.method(), corpo = q.postData() ? JSON.parse(q.postData()) : null, dar = (status, x) => r.fulfill({ status, headers: CORS, contentType: "application/json", body: x === undefined ? "" : JSON.stringify(x) });
@@ -29,7 +29,23 @@ function servico() {
     const ficha = (q.headers().authorization || "").slice(7);
     if (u.pathname === "/auth/v1/logout") { s.fichas.clear(); s.renovar = ""; return dar(204); }
     if (!s.fichas.has(ficha)) return dar(401, { message: "JWT expired" });
-    if (u.pathname === "/rest/v1/rpc/excluir_minha_conta") { Object.assign(s, { perfil: null, itens: [], usuario: false }); s.fichas.clear(); return dar(204); }
+    if (u.pathname === "/rest/v1/rpc/excluir_minha_conta") { Object.assign(s, { perfil: null, itens: [], envios: [], usuario: false }); s.fichas.clear(); return dar(204); }
+    if (u.pathname.startsWith("/rest/v1/rpc/")) {
+      const f = u.pathname.slice(13), abertas = s.envios.filter(x => ["recebido", "analise"].includes(x.situacao));
+      if (f === "pendencias_admin") return dar(200, s.admin ? abertas.length : null);
+      if (!s.admin) return dar(403, { code: "42501", message: "só para quem administra" });
+      if (f === "resumo_admin") return dar(200, { contas: 9, ativas: 7, itens: 40, envios: s.envios.length, pendentes: abertas.length, usos: { estudante: 5, docente: 2, outro: 1, "": 1 }, estados: { TO: 3, GO: 1, PA: 1, MA: 1, SP: 1, BA: 1, "": 1 } });
+      if (f === "listar_contribuicoes") return dar(200, (corpo.qual === "abertas" ? abertas : s.envios.filter(x => !corpo.qual || x.situacao === corpo.qual)).map(({ meu, ...x }) => ({ nome: "Marina Duarte", cidade: "Palmas", uf: "TO", ...x })));
+      if (corpo.nova === "recusado" && !corpo.mensagem) return dar(400, { message: "check" });
+      Object.assign(s.envios.find(x => x.id === corpo.qual), { situacao: corpo.nova, resposta: corpo.mensagem }); return dar(204);
+    }
+    if (u.pathname === "/rest/v1/contribuicoes") {
+      const meus = s.envios.filter(x => x.meu !== false), x = meus.find(y => y.id === +(u.searchParams.get("id") || "").slice(3) && y.situacao === "recebido");
+      if (m === "GET") return dar(200, [...meus].sort((a, b) => b.id - a.id));
+      if (m === "POST") { if (meus.filter(y => ["recebido", "analise"].includes(y.situacao)).length >= 20) return dar(400, { message: "limite de 20 envios sem resposta" }); assert.ok(corpo.texto.length >= 10 && corpo.titulo); const novo = { id: ++s.n, situacao: "recebido", resposta: "", criado_em: "2026-12-30T12:00:00Z", respondido_em: null, ...corpo }; s.envios.push(novo); return dar(201, [novo]); }
+      if (m === "PATCH") { if (x) Object.assign(x, corpo); return dar(200, x ? [x] : []); }
+      s.envios = s.envios.filter(y => y !== x); return dar(200, x ? [{ id: x.id }] : []);
+    }
     if (u.pathname === "/rest/v1/perfis") {
       if (m === "GET") return dar(200, s.perfil ? [s.perfil] : []);
       if (m === "POST") { if (s.perfil) return dar(409, { message: "duplicate" }); s.perfil = { visto_em: "2020-01-01", criado_em: "2026-12-30T10:00:00Z", ...corpo }; return dar(201); }
@@ -67,7 +83,7 @@ function servico() {
   };
   const vista = (p, v) => p.waitForSelector(`#v-${v}:not([hidden])`), recado = (p, t) => p.waitForFunction(t => document.querySelector("#recado").textContent.includes(t), t);
   const entrar = async (p, depois) => { await p.goto(BASE + "?conta=teste#entrar"); await vista(p, "entrar"); await p.click(".google"); await vista(p, depois); };
-  const comConta = async (op, extra) => { const x = await abrir(op, extra); x.s.perfil = { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12", criado_em: "2026-12-01T10:00:00Z", visto_em: "2020-01-01" }; return x; };
+  const comConta = async (op, extra) => { const x = await abrir(op, extra); x.s.perfil = { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12-30", criado_em: "2026-12-01T10:00:00Z", visto_em: "2020-01-01" }; return x; };
   const favoritar = (p, l) => p.evaluate(l => localStorage.setItem("favoritos", JSON.stringify(l)), l);
 
   await Promise.all([
@@ -85,7 +101,7 @@ function servico() {
     await p.fill("#c-nome", ""); await p.click("#criar-conta [type=submit]"); assert.match(await p.textContent("#c-erro-nome"), /Escreva/); assert.match(await p.textContent("#c-erro-aceite"), /Marque/); assert.equal(s.perfil, null);
     assert.equal(await p.getAttribute("#ir-conta", "aria-current"), "page"); await p.fill("#c-nome", "Marina Duarte"); assert.equal(await p.textContent("#c-erro-nome"), ""); await p.click('#criar-conta [data-conta="privacidade"]'); await p.waitForSelector("#janela[open]"); assert.match(await p.textContent("#janela"), /Quem cuida dos dados/); await p.click('#janela [data-conta="fechar"]'); assert.equal(await p.inputValue("#c-nome"), "Marina Duarte");
     await p.selectOption("#c-uso", "estudante"); await p.selectOption("#c-uf", "TO"); await p.fill("#c-cidade", " Palmas "); await p.check("#c-aceite"); await foto("boas-vindas"); await p.click("#criar-conta [type=submit]");
-    await vista(p, "biblioteca"); await recado(p, "favoritos deste aparelho já estão aqui"); assert.deepEqual({ ...s.perfil, visto_em: 0, criado_em: 0 }, { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12", visto_em: 0, criado_em: 0 });
+    await vista(p, "biblioteca"); await recado(p, "favoritos deste aparelho já estão aqui"); assert.deepEqual({ ...s.perfil, visto_em: 0, criado_em: 0 }, { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12-30", visto_em: 0, criado_em: 0 });
     await p.waitForFunction(() => /Resíduos|12\.305/.test(document.querySelector("#b-lista").textContent)); assert.deepEqual(await p.locator("#b-lista h2 a").evaluateAll(l => l.map(a => a.getAttribute("href"))), ["#norma-" + LEI, "#norma-" + LEI2]); assert.ok(await p.isHidden("#b-trazer"));
     assert.equal(await p.textContent("#ir-conta"), "MD"); assert.equal(await p.getAttribute("#ir-favoritos", "href"), "#biblioteca"); assert.match(s.perfil.visto_em, /^20(?!20)/);
     // Nem o nome da pessoa nem o código da entrada vão para o contador ou para o título da aba.
@@ -119,6 +135,38 @@ function servico() {
     await p.click('#v-dados [data-conta="sair"]'); await vista(p, "entrar"); await recado(p, "Você saiu"); assert.equal(await p.evaluate(() => localStorage.getItem("a-cervo-conta")), null); assert.ok(s.pedidos.some(x => x.includes("/logout"))); await p.evaluate(() => { location.hash = "dados"; }); await vista(p, "entrar"); assert.equal(await p.locator("#meus-dados").isHidden(), true);
     await p.click(".google"); await vista(p, "biblioteca"); await p.click("#ir-conta"); await vista(p, "dados"); await p.click('[data-conta="excluir"]'); assert.match(await p.textContent("#janela"), /1 item/); await p.click('#janela [data-conta="fechar"]'); assert.ok(s.perfil); await p.click('[data-conta="excluir"]'); await p.click('[data-conta="excluir-mesmo"]'); await vista(p, "entrar"); await recado(p, "excluída"); assert.equal(s.perfil, null); assert.equal(await p.getAttribute("#ir-conta", "aria-label"), "Entrar"); assert.deepEqual(erros, []); await c.close();
   }),
+  passo("contribuições: reportar erro, sugerir termo, corrigir, retirar e ler a resposta", async () => {
+    const { c, p, s, conta, erros, foto } = await comConta(); s.perfil.aviso = "2026-12"; await entrar(p, "biblioteca"); assert.ok(await p.isVisible("#v-biblioteca .novo-aviso")); await p.click('#v-biblioteca [data-conta="aceitar-aviso"]'); await recado(p, "Obrigado"); assert.equal(s.perfil.aviso, "2026-12-30");
+    assert.equal(await p.locator("#v-biblioteca .abas a").count(), 3); await p.click('#v-biblioteca .abas a[href="#contribuicoes"]'); await vista(p, "contribuicoes"); await p.waitForSelector("#k-vazio:not([hidden])"); assert.equal(await p.getAttribute("#ir-conta", "aria-current"), "true"); assert.ok(await p.isHidden("#v-contribuicoes .novo-aviso"));
+    // Pela página da norma: vai para a conta, e não para o e-mail.
+    await p.evaluate(l => { location.hash = "norma-" + l; }, LEI2); await p.click("#v-norma .quadro [data-reportar]"); assert.ok(await p.isHidden("#enviar-reporte") && await p.isHidden("#nota-email") && await p.isVisible("#nota-registro")); await p.click("#registrar-reporte"); assert.match(await p.textContent("#r-erro-texto"), /Explique/); assert.equal(s.envios.length, 0);
+    await p.fill("#r-texto", "O link <b>abriu</b> outra página."); assert.equal(await p.textContent("#r-erro-texto"), ""); await p.fill("#r-link", "javascript:1"); await p.click("#registrar-reporte"); assert.match(await p.textContent("#r-erro-link"), /https/); await p.fill("#r-link", ""); await p.selectOption("#r-tipo", { label: "Link não abre ou leva a outro texto" }); await p.dblclick("#registrar-reporte"); await recado(p, "Enviado"); assert.ok(!await p.isVisible("#reportar"));
+    assert.equal(s.envios.length, 1); assert.deepEqual([s.envios[0].classe, s.envios[0].norma, s.envios[0].tipo], ["erro", LEI2, "Link não abre ou leva a outro texto"]); assert.match(s.envios[0].titulo, /9\.433/);
+    // Pelo glossário: o termo que estava só no aparelho vai para a conta, uma vez.
+    await p.click('#navegacao a[href="#glossario"]'); await p.waitForSelector("#termos dt"); await p.fill("#q-glossario", "aquífero"); await p.click("#abrir-termo"); await p.fill("#t-definicao", "Camada do subsolo que guarda água e pode abastecer poços."); await p.selectOption("#t-norma", LEI2); await p.click("#form-termo [type=submit]"); await p.click("[data-sugerir]"); await recado(p, "Enviado"); await p.waitForSelector('#termos a[href="#contribuicoes"]'); assert.equal(s.envios[1].titulo, "Aquífero"); assert.equal(s.envios[1].norma, LEI2);
+    await p.reload(); await p.waitForSelector('#termos a[href="#contribuicoes"]'); await p.click('#termos a[href="#contribuicoes"]'); await vista(p, "contribuicoes"); await p.waitForFunction(() => document.querySelectorAll("#k-lista > li").length === 2); assert.ok((await p.textContent("#k-lista")).includes("O link <b>abriu</b> outra página."));
+    await p.click('[data-conta="termo"]'); await p.click("#janela [type=submit]"); assert.ok(await p.textContent("#d-erro-titulo") && await p.textContent("#d-erro-texto")); await p.fill("#d-titulo", "aquifero"); await p.fill("#d-texto", "camada do subsolo que guarda água e abastece poços"); await p.click("#janela [type=submit]"); assert.match(await p.textContent("#d-erro-titulo"), /já enviou/); await p.fill("#d-titulo", "outorga"); await p.click("#janela [type=submit]"); assert.match(await p.textContent("#d-erro-titulo"), /já está no glossário/);
+    await p.fill("#d-titulo", "jusante"); await p.click("#janela [type=submit]"); await recado(p, "Enviado"); assert.equal(s.envios[2].titulo, "Jusante"); assert.match(s.envios[2].texto, /^Camada.*\.$/);
+    await p.locator('#k-lista [data-conta="editar-envio"]').first().click(); await p.fill("#d-texto", "Lado para onde a água do rio corre, abaixo de um ponto."); await p.click("#janela [type=submit]"); await recado(p, "Mudanças salvas"); assert.match(s.envios[2].texto, /^Lado/);
+    await p.locator('#k-lista [data-conta="retirar-envio"]').first().click(); await recado(p, "Envio retirado"); assert.equal(s.envios.length, 2); await p.click("#recado button"); await recado(p, "Enviado de novo"); assert.equal(s.envios.length, 3);
+    // Começou a análise enquanto a pessoa olhava a tela: não muda mais, e a resposta aparece.
+    s.envios[2].situacao = "analise"; await p.locator('#k-lista [data-conta="retirar-envio"]').first().click(); await recado(p, "já começou a ser analisado"); assert.equal(s.envios.length, 3); Object.assign(s.envios[0], { situacao: "recusado", resposta: "Conferi: o <i>link</i> está certo." }); await p.reload(); await p.waitForSelector(".resposta"); assert.match(await p.textContent(".resposta"), /<i>link<\/i> está certo/); await foto("contribuicoes");
+    s.envios.push(...Array.from({ length: 18 }, (_, i) => ({ id: 900 + i, classe: "erro", tipo: null, norma: null, titulo: "x", texto: "y".repeat(12), link: null, situacao: "recebido", resposta: "", criado_em: "2026-12-30T12:00:00Z" }))); await p.click("#v-contribuicoes [data-reportar]"); await p.fill("#r-texto", "Mais um envio além do limite"); await p.click("#registrar-reporte"); await p.waitForFunction(() => /20 envios/.test(document.querySelector("#aviso-reporte").textContent)); await p.keyboard.press("Escape");
+    await p.evaluate(() => { location.hash = "administracao"; }); await vista(p, "biblioteca"); assert.ok(!/abriu|subsolo|Marina/.test(JSON.stringify(conta))); assert.ok(conta.some(x => x.p === "sugeriu termo"));
+    await p.click("#ir-conta"); await vista(p, "dados"); const [arq] = await Promise.all([p.waitForEvent("download"), p.click('[data-conta="baixar"]')]); assert.equal(JSON.parse(fs.readFileSync(await arq.path(), "utf8")).contribuicoes.length, 21);
+    await p.click('#v-dados [data-conta="sair"]'); await vista(p, "entrar"); await p.click("footer [data-reportar]"); assert.ok(await p.isVisible("#enviar-reporte") && await p.isHidden("#registrar")); assert.deepEqual(erros, []); await c.close();
+  }),
+  passo("administração: totais, fila, resposta obrigatória para recusar, desfazer e reabrir", async () => {
+    const { c, p, s, conta, erros, foto } = await comConta(); s.admin = true; s.envios.push({ id: 1, meu: false, classe: "termo", tipo: null, norma: null, titulo: "Corredor ecológico", texto: "Faixa de vegetação que liga áreas naturais.", link: "https://exemplo.br/f", situacao: "recebido", resposta: "", criado_em: "2026-12-10T12:00:00Z", nome: "Rafael <u>Nogueira</u>", cidade: "Gurupi" }, { id: 2, meu: false, classe: "erro", tipo: "Situação da norma (vigente, revogada…)", norma: LEI, titulo: "Lei nº 12.305", texto: "Acho que esta lei foi revogada.", link: null, situacao: "recebido", resposta: "", criado_em: "2026-12-11T12:00:00Z", nome: null, cidade: null, uf: null });
+    await entrar(p, "biblioteca"); assert.match(await p.textContent('#v-biblioteca .abas a[href="#administracao"]'), /2 para responder/); await p.click('#v-biblioteca .abas a[href="#administracao"]'); await vista(p, "administracao"); await p.waitForSelector("#m-lista textarea"); await foto("administracao");
+    const texto = await p.textContent("#v-administracao"); assert.match(texto, /Rafael <u>Nogueira<\/u>, de Gurupi, Tocantins/); assert.match(texto, /Conta excluída/); assert.match(texto, /Outros ou não informado/); assert.ok(!conta.some(x => /administracao/.test(x.p)));
+    await p.locator('[data-para="recusado"]').first().click(); assert.match(await p.textContent("#m-e-1"), /Explique o motivo/); assert.equal(s.envios[0].situacao, "recebido");
+    await p.fill("#m-r-1", "Vou conferir a fonte"); await p.locator('[data-para="analise"][data-id="1"]').click(); await recado(p, "Em análise"); assert.deepEqual([s.envios[0].situacao, s.envios[0].resposta], ["analise", ""]); assert.equal(await p.inputValue("#m-r-1"), "Vou conferir a fonte");
+    await p.fill("#m-r-1", "Termo claro. Obrigado!"); await p.locator('[data-para="aceito"][data-id="1"]').click(); await recado(p, "entra no glossário"); assert.deepEqual([s.envios[0].situacao, s.envios[0].resposta], ["aceito", "Termo claro. Obrigado!"]); assert.equal(await p.locator("#m-lista textarea").count(), 1); assert.match(await p.textContent('#v-administracao .abas b'), /1/);
+    await p.click("#recado button"); await recado(p, "desfeita"); assert.equal(s.envios[0].situacao, "analise"); assert.equal(await p.inputValue("#m-r-1"), "Termo claro. Obrigado!"); await p.locator('[data-para="aceito"][data-id="1"]').click(); await recado(p, "entra no glossário");
+    await p.selectOption("#m-situacao", "aceito"); await p.waitForSelector("#m-lista .resposta"); await p.click('[data-para="analise"][data-id="1"]'); await recado(p, "Em análise"); assert.equal(s.envios[0].resposta, ""); assert.match(await p.textContent("#m-lista"), /Nenhuma contribuição/);
+    await p.click('#v-administracao .abas a[href="#dados"]'); await vista(p, "dados"); assert.ok(await p.isHidden("#zona-excluir")); await p.click('#v-dados [data-conta="sair"]'); await vista(p, "entrar"); assert.equal(await p.locator("#administracao").count(), 0); assert.deepEqual(erros, []); await c.close();
+  }),
   passo("desistir não deixa nada guardado: no Google e no primeiro acesso", async () => {
     const { c, p, s, erros } = await abrir(); s.negar = true; await p.goto(BASE + "?conta=teste#entrar"); await p.click(".google"); await recado(p, "Você não entrou"); await vista(p, "entrar"); assert.equal(p.url(), BASE + "#entrar");
     s.negar = false; await p.click(".google"); await vista(p, "boas-vindas"); await p.click(".marca"); await p.waitForSelector("#g-esfera a"); await p.click("#ir-conta"); await vista(p, "boas-vindas"); await p.click('[data-conta="desistir"]'); await vista(p, "entrar"); await recado(p, "Nada foi guardado"); assert.equal(s.usuario, false); assert.equal(await p.evaluate(() => localStorage.getItem("a-cervo-conta")), null);
@@ -145,7 +193,8 @@ function servico() {
   }),
   // Aparência: nada sai da tela, contraste, área de toque, nomes e menu em uma linha, em cinco larguras.
   ...[320, 360, 820, 960, 1280].map(largura => passo(`telas em ${largura}px: cabem, com contraste, nomes e área de toque`, async () => {
-    const { c, p, s, erros, foto } = await comConta({ viewport: { width: largura, height: 800 } }); s.itens.push({ id: 1, norma: LEI, tipo: null, titulo: null, link: null, nota: "Nota".repeat(60), criado_em: "2026-12-10T12:00:00Z" }, { id: 2, norma: null, tipo: "artigo", titulo: "Título" + "comprido".repeat(18), link: "https://exemplo.br/a", nota: "", criado_em: "2026-12-10T12:00:00Z" });
+    const { c, p, s, erros, foto } = await comConta({ viewport: { width: largura, height: 800 } }); s.admin = true; s.envios.push({ id: 1, classe: "erro", tipo: "Link não abre ou leva a outro texto", norma: LEI, titulo: "Lei nº 12.305", texto: "comprido".repeat(30), link: "https://exemplo.br", situacao: "recebido", resposta: "", criado_em: "2026-12-10T12:00:00Z" }, ...["analise", "aceito", "recusado"].map((x, i) => ({ id: 2 + i, classe: "termo", tipo: null, norma: null, titulo: "Termo", texto: "Texto da definição", link: null, situacao: x, resposta: i ? "Resposta" : "", criado_em: "2026-12-10T12:00:00Z" })));
+    s.itens.push({ id: 1, norma: LEI, tipo: null, titulo: null, link: null, nota: "Nota".repeat(60), criado_em: "2026-12-10T12:00:00Z" }, { id: 2, norma: null, tipo: "artigo", titulo: "Título" + "comprido".repeat(18), link: "https://exemplo.br/a", nota: "", criado_em: "2026-12-10T12:00:00Z" });
     const conferir = async nome => {
       const r = await p.evaluate(() => {
         const ver = el => el.offsetParent && el.getClientRects().length, cor = s => { const x = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); x.fillStyle = s; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; };
@@ -161,7 +210,7 @@ function servico() {
     };
     await p.goto(BASE + "?conta=teste#entrar"); await vista(p, "entrar"); await conferir("entrar"); const perfil = s.perfil; s.perfil = null; await p.click(".google"); await vista(p, "boas-vindas"); await conferir("boas-vindas"); s.perfil = perfil; await p.reload();
     await vista(p, "biblioteca"); await p.waitForSelector("#b-lista .sit"); await conferir("biblioteca"); await p.click('.ferramentas [data-conta="documento"]'); await conferir("janela"); await p.keyboard.press("Escape"); await p.waitForFunction(() => document.activeElement.dataset.conta === "documento");
-    for (const v of ["dados", "privacidade"]) { await p.evaluate(v => { location.hash = v; }, v); await vista(p, v); await conferir(v); } assert.deepEqual(erros, []); await c.close();
+    for (const v of ["dados", "contribuicoes", "administracao", "privacidade"]) { await p.evaluate(v => { location.hash = v; }, v); await vista(p, v); if (v === "contribuicoes") { await p.waitForSelector("#k-lista .estado"); await p.click('[data-conta="termo"]'); await conferir("janela-termo"); await p.keyboard.press("Escape"); await p.click("#v-contribuicoes [data-reportar]"); assert.ok(await p.evaluate(() => document.querySelector("#reportar").getBoundingClientRect().right <= innerWidth)); await p.keyboard.press("Escape"); } if (v === "administracao") { await p.waitForSelector("#m-lista textarea"); await conferir("administracao-aberta"); await p.selectOption("#m-situacao", "recusado"); await p.waitForSelector("#m-lista .resposta"); } await conferir(v); } assert.deepEqual(erros, []); await c.close();
   })),
   ]);
   await b.close();
