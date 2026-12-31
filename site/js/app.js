@@ -948,9 +948,11 @@ function ligar() {
   const mostrar = ev => {
     const a = ev.target.closest?.("[data-dica]"); if (!a) { dica.hidden = true; return; }
     dica.textContent = a.dataset.dica; dica.hidden = false;
-    // O balão acompanha o mouse; pelo teclado, fica parado embaixo do item. Na estrela, no “?” e no logo do topo, ele é claro.
-    const noTopo = a.matches("#ir-conta, #ir-favoritos, #ir-ajuda, .marca"); dica.classList.toggle("clara", noTopo);
-    const r = a.getBoundingClientRect(), parado = ev.type === "focusin", x = parado ? r.left + (noTopo ? 0 : 40) : ev.clientX + 14, y = parado ? r.bottom + 6 : ev.clientY + 16;
+    // O balão acompanha o mouse; pelo teclado, fica parado embaixo do item. Nos ícones e no logo do topo, ele é claro; nos ícones, fica à esquerda, sem cobri-los.
+    const icone = a.matches("#ir-conta, #ir-favoritos, #ir-ajuda"), noTopo = icone || a.matches(".marca"); dica.classList.toggle("clara", noTopo);
+    dica.style.left = 0; // medir longe da borda, que espremeria o texto
+    const r = a.getBoundingClientRect(), parado = ev.type === "focusin", x = icone ? r.left - dica.offsetWidth - 4 : parado ? r.left + (noTopo ? 0 : 40) : ev.clientX + 14,
+      y = icone ? (r.top + r.bottom - dica.offsetHeight) / 2 : parado ? r.bottom + 6 : ev.clientY + 16;
     dica.style.left = Math.max(8, Math.min(x, innerWidth - dica.offsetWidth - 8)) + "px";
     dica.style.top = (y + dica.offsetHeight > innerHeight ? Math.max(8, r.top - dica.offsetHeight - 8) : y) + "px";
   };

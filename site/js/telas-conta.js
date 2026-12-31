@@ -41,7 +41,13 @@ export function avisar(texto, desfazer) {
   clearTimeout(apagar);
   const r = $("recado"); r.replaceChildren(Object.assign(document.createElement("span"), { textContent: texto }));
   if (desfazer) { const b = Object.assign(document.createElement("button"), { type: "button", textContent: "Desfazer" }); b.onclick = () => { r.replaceChildren(); desfazer(); }; r.append(b); }
-  apagar = setTimeout(() => r.replaceChildren(), desfazer ? 9000 : 6000);
+  apagar = setTimeout(() => r.replaceChildren(), desfazer ? 9000 : 6000); assentar();
+}
+/** O balão fica sempre sobre a parte branca: quando o rodapé aparece na tela, ele sobe junto. */
+function assentar() {
+  const r = $("recado"); if (!r.childElementCount) return;
+  const teto = innerHeight - r.offsetHeight - 12;
+  r.style.bottom = Math.max(22, Math.min(teto, innerHeight - document.querySelector("footer").getBoundingClientRect().top + 14)) + "px";
 }
 /** O recado de uma tela não segue para a próxima, a não ser o que fala da própria mudança de tela. */
 export function trocarRecado() { if ($("janela").open) fechar(); if (seguinte) avisar(seguinte); else $("recado").replaceChildren(); seguinte = ""; }
@@ -322,5 +328,6 @@ export function ligar(a) {
     app.contaMudou(); pintarIcone(); filtro = { q: "", tipo: "" }; admin = VAZIO();
     if (VISTAS_CONTA.some(v => v !== "privacidade" && !$("v-" + v).hidden)) app.navegar(); else trocarRecado();
   };
+  addEventListener("scroll", assentar, { passive: true }); addEventListener("resize", assentar);
   abrir(); pintarIcone(); conta.pronta.then(() => { app.contaMudou(); pintarIcone(); });
 }

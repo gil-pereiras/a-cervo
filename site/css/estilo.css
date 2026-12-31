@@ -39,9 +39,9 @@ main{border-top:50px solid var(--casca)}main:has(>#v-painel:not([hidden])){borde
 .topo nav{display:flex}
 .topo nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:12px clamp(7px,calc(7px + (100vw - 960px)*.025),10px);font-size:clamp(.875rem,calc(.875rem + (100vw - 960px)*.0125),.97rem);border-bottom:3px solid transparent}
 .topo nav a:hover{border-color:var(--areia)}.topo nav a[aria-current]{border-color:var(--creme);font-weight:700}
-/* O desenho do "?" termina a 25px da borda da tela, com a estrela à esquerda dele; a área de toque, de 44px, vai um pouco além. */
-#ir-favoritos,#ir-ajuda{position:absolute;top:58px;right:59px;width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
-#ir-ajuda{right:15px;padding:0;border:0;background:none;color:#fff}#ir-ajuda svg{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}#ir-ajuda path:last-child{stroke-width:2.400}
+/* Da esquerda para a direita: ajuda, favoritos e, quando há conta, a pessoa. O último desenho termina a 25px da borda da tela; a área de toque, de 44px, vai um pouco além. */
+#ir-favoritos,#ir-ajuda{position:absolute;top:58px;right:15px;width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+#ir-ajuda{right:59px;padding:0;border:0;background:none;color:#fff}#ir-ajuda svg{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}#ir-ajuda path:last-child{stroke-width:2.400}
 #ir-favoritos svg{fill:none;stroke:#fff;stroke-width:1.800;stroke-linejoin:round}#ir-favoritos.cheia svg{fill:var(--creme);stroke:var(--creme)}
 #ir-favoritos:hover,#ir-ajuda:hover,#ir-favoritos[aria-current]{background:var(--oliva)}
 .topo .faixa{padding-right:max(110px,4vw)}
@@ -95,7 +95,7 @@ label{font-weight:600;display:block;margin-bottom:4px}
 .colunas i{width:min(100%,24px);background:var(--cor,var(--marrom));border-radius:4px 4px 0 0;min-height:2px}.colunas a:hover{background:var(--painel)}
 .colunas span{position:absolute;top:100%;margin-top:5px;color:var(--suave)}
 #dica{position:fixed;z-index:30;background:var(--tinta);color:var(--fundo);padding:9px 12px;border-radius:8px;font-size:.875rem;line-height:1.45;pointer-events:none;max-width:270px;white-space:pre-line}
-#dica.clara{background:var(--creme);color:var(--cafe);font-weight:600}
+#dica.clara{white-space:nowrap;max-width:none;background:var(--creme);color:var(--cafe);font-weight:600}
 .rolagem{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}caption{text-align:left;font-weight:700;padding:16px 0 6px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"";width:9px;height:9px;border:solid var(--link);border-width:0 2.500px 2.500px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
@@ -147,7 +147,7 @@ a[href^="http"]:not([data-doc],#fora-leitor)::after{content:"\2197";content:"\21
 #lista-documentos summary{background:var(--creme);color:var(--cafe);padding:10px 14px;border-radius:6px;gap:12px}#lista-documentos summary h3{flex:1}
 #lista-documentos ol{list-style:none;padding:0 14px}#lista-documentos li{display:grid;grid-template-columns:3.500em minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--linha);scroll-margin-top:72px}#lista-documentos li>div{display:grid;gap:6px}#lista-documentos h4{margin:0;font-size:1.1rem;line-height:1.4}#lista-documentos li>b{font-size:1.1rem;line-height:1.4}
 #limites{padding-left:20px;display:grid;gap:8px}
-footer{background:var(--casca);color:var(--bege);font-size:.82rem;line-height:1.5}footer a,a.realce{background:var(--creme);color:var(--cafe);font-weight:650;text-decoration:none;padding:4px 10px;border-radius:6px;display:inline-block;margin-top:4px;overflow-wrap:anywhere}footer a:hover,a.realce:hover{text-decoration:underline}footer :focus-visible{outline-color:#fff}footer .faixa{padding-block:26px;display:grid;gap:8px}
+footer{background:var(--casca);color:var(--bege);font-size:.82rem;line-height:1.5}footer a,a.realce{background:var(--creme);color:var(--cafe);font-weight:650;text-decoration:none;padding:4px 10px;border-radius:6px;display:inline-block;margin-top:4px;overflow-wrap:anywhere}footer a:hover,a.realce:hover{text-decoration:underline}footer a.simples{background:none;color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:.18em;padding:4px 0;margin:0}footer a.simples:hover{color:#fff}footer :focus-visible{outline-color:#fff}footer .faixa{padding-block:26px;display:grid;gap:8px}
 dialog{border:0;border-radius:14px;padding:22px;width:min(640px,calc(100vw - 24px));background:var(--fundo);color:var(--tinta);max-height:92vh;overflow:auto}dialog[open]{display:grid;gap:12px;justify-items:start}dialog::backdrop{background:rgb(27 20 9/.65)}
 /* O documento abre por cima da página. O modal só existe para os endereços que permitem. */
 #leitor{width:min(1100px,calc(100vw - 32px));height:92dvh;max-height:none;padding:0;overflow:hidden}#leitor[open]{grid-template-rows:auto auto minmax(0,1fr);gap:0;justify-items:stretch}

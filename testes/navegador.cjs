@@ -200,16 +200,16 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
     assert.match(await q.textContent("#t-receber"), /traz 2 normas/); await q.click("#aceitar-lista"); await q.waitForFunction(() => document.querySelectorAll("#lista-favoritos .estrela").length === 2); assert.ok(!q.url().includes("?"));
     assert.ok(!await q.isVisible("#receber")); await outro.close(); await p.evaluate(() => localStorage.removeItem("favoritos"));
   });
-  await passo("topo: o ? a 25px da borda, a estrela à esquerda dele, balões e sem encostar no menu", async () => {
+  await passo("topo: ajuda e favoritos nesta ordem, a 25px da borda, balões à esquerda do mouse e sem encostar no menu", async () => {
     for (const largura of [320, 360, 760, 761, 768, 900, 959, 960, 1024, 1160, 1280, 1920]) {
       await p.setViewportSize({ width: largura, height: 800 }); await p.goto(base + "#trilha"); await p.waitForSelector("#lista-trilha li");
       const r = await p.evaluate(() => { const c = s => document.querySelector(s).getBoundingClientRect(), e = c("#ir-favoritos"), j = c("#ir-ajuda"), m = c("#menu").width ? c("#menu") : c("#navegacao");
-        return { margem: document.documentElement.clientWidth - c("#ir-ajuda svg").right, ordem: e.right <= j.left && e.top === j.top, encosta: m.right > e.left && m.top < e.bottom, menuCaiu: (innerWidth < 761 || innerWidth > 959) && m.top > c(".marca").bottom - 10, topo: c(".marca").top >= 50 && c(".marca").top < 60, sobra: document.documentElement.scrollWidth - innerWidth }; });
+        return { margem: document.documentElement.clientWidth - c("#ir-favoritos svg").right, ordem: j.right <= e.left && e.top === j.top, encosta: m.right > j.left && m.top < j.bottom, menuCaiu: (innerWidth < 761 || innerWidth > 959) && m.top > c(".marca").bottom - 10, topo: c(".marca").top >= 50 && c(".marca").top < 60, sobra: document.documentElement.scrollWidth - innerWidth }; });
       assert.deepEqual(r, { margem: 25, ordem: true, encosta: false, menuCaiu: false, topo: true, sobra: 0 }, "largura " + largura);
     }
     await p.setViewportSize({ width: 1280, height: 800 }); await p.evaluate(() => scrollTo(0, 600));
     assert.equal(await p.evaluate(() => Math.round(document.querySelector(".topo").getBoundingClientRect().bottom)), 60); await p.hover("#ir-favoritos"); assert.equal(await p.textContent("#dica"), "Favoritos"); assert.notEqual(await p.evaluate(() => getComputedStyle(document.querySelector("#dica")).backgroundColor), await p.evaluate(() => getComputedStyle(document.querySelector(".topo")).backgroundColor)); assert.ok(await p.isVisible("#dica"));
-    assert.ok(await p.evaluate(() => { const d = document.querySelector("#dica").getBoundingClientRect(), i = document.querySelector("#ir-favoritos").getBoundingClientRect(); return d.top > (i.top + i.bottom) / 2 && d.right <= innerWidth; }));
+    assert.ok(await p.evaluate(() => { const d = document.querySelector("#dica").getBoundingClientRect(), i = document.querySelector("#ir-favoritos").getBoundingClientRect(); return d.right <= i.left && d.top < i.bottom && d.bottom > i.top && d.height < 45; }));
     await p.click("#ir-favoritos"); await p.waitForSelector("#v-favoritos:not([hidden])"); assert.equal(await p.getAttribute("#ir-favoritos", "aria-current"), "page");
   });
   await passo("unidades de conservação: atalho, busca, filtros, norma e volta", async () => {
