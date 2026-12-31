@@ -4,7 +4,7 @@ import { conta, dentro, entrar, abrir, sair, criarPerfil, salvarPerfil, excluirC
 
 const $ = id => document.getElementById(id);
 export const VISTAS_CONTA = ["entrar", "boas-vindas", "biblioteca", "contribuicoes", "dados", "administracao", "privacidade"];
-const ABAS = [["biblioteca", "Biblioteca"], ["contribuicoes", "Contribuições"], ["dados", "Meus dados"], ["administracao", "Administração"]];
+const ABAS = [["dados", "Meus dados"], ["biblioteca", "Biblioteca"], ["contribuicoes", "Contribuições"], ["administracao", "Administração"]];
 // Cada situação tem um desenho próprio, para não depender só da cor.
 const SITUACOES = {
   recebido: ["Recebido", "#6e5c3d", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
