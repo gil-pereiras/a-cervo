@@ -157,7 +157,7 @@ export const motivoDe = motivo, linkValido = t => !t || LINK.test(t);
 export const termoEnviado = nome => !!conta.envios?.some(c => c.classe === "termo" && c.situacao !== "recusado" && normalizar(c.titulo) === normalizar(nome));
 
 // ------------------------------------------------------------ administração
-const VAZIO = () => ({ qual: "abertas", resumo: null, lista: null, rascunhos: {} });
+const VAZIO = () => ({ qual: "", resumo: null, lista: null, rascunhos: {} });
 let admin = VAZIO();
 async function recarregarAdmin() {
   const qual = admin.qual;
