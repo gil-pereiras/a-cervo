@@ -631,6 +631,38 @@
     "url": "https://www.gov.br/mma/pt-br/assuntos/noticias/brasil-entrega-a-onu-nova-ndc-alinhada-ao-acordo-de-paris/ndc-versao-em-portugues.pdf"
    },
    {
+    "data": "2024-12-18",
+    "titulo": "PPCaatinga, 1ª fase (2024 a 2027)",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "Primeiro plano contra o desmatamento e as queimadas na Caatinga. Segundo o plano, menos de 10% do bioma está em unidades de conservação.",
+    "url": "https://dados.mma.gov.br/dataset/bb3fc887-7800-4d34-8abc-fd73491ec88c/resource/72e74ddc-9d16-4d70-9372-fe6229a5ac65/download/ppcaatinga_port.pdf"
+   },
+   {
+    "data": "2024-12-18",
+    "titulo": "PPPantanal, 1ª fase (2024 a 2027)",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "Primeiro plano contra o desmatamento e as queimadas no Pantanal, que até 2023 já havia perdido 20% da sua área.",
+    "url": "https://dados.mma.gov.br/dataset/6076242b-2b84-418e-84ef-629af1c21853/resource/5f82e1e4-b6a6-43b5-bffb-23a15509ea01/download/pppantanal_port.pdf"
+   },
+   {
+    "data": "2025-05-08",
+    "titulo": "PPMata Atlântica, 1ª fase (2025 a 2027)",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "Primeiro plano contra o desmatamento e as queimadas na Mata Atlântica, onde vive mais da metade da população do país. Trata também da recuperação da vegetação nativa.",
+    "url": "https://dados.mma.gov.br/dataset/805c91ee-06e2-4e2f-876f-c5a3c3b2fec5/resource/c7b7470b-1f0c-43bb-8ff2-05fd9f5d949d/download/ppmata-atlantica_port.pdf"
+   },
+   {
+    "data": "2025-05-08",
+    "titulo": "PPPampa, 1ª fase (2025 a 2027)",
+    "tipo": "Plano de ação",
+    "valor": "plano",
+    "texto": "Primeiro plano contra o desmatamento e as queimadas no Pampa. O plano estima que 94% da perda de vegetação entre 2018 e 2022 ocorreu sem autorização.",
+    "url": "https://dados.mma.gov.br/dataset/5fffaf79-b7a9-4c35-81b1-d0795aedfb3d/resource/a425942f-eafc-4ba0-9cd8-6bd31a128c40/download/pppampa_port.pdf"
+   },
+   {
     "data": "2026-03-23",
     "titulo": "Plano Clima (2024 a 2035)",
     "tipo": "Plano",
@@ -668,6 +700,22 @@
     "texto": "Traduz para o Brasil as metas do Marco de Kunming-Montreal.",
     "url": "https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/biodiversidade-e-biomas/epanb-2025-2030.pdf",
     "norma": "mma-portaria-1519-2025"
+   }
+  ]
+ },
+ {
+  "ambito": "brasil",
+  "grupo": "Zoneamento ecológico-econômico",
+  "itens": [
+   {
+    "data": "2025-12-31",
+    "titulo": "Zoneamentos ecológico-econômicos (ZEE) concluídos no Brasil",
+    "tipo": "Lista oficial",
+    "valor": "estudo",
+    "texto": "O ZEE divide o território em zonas e orienta quais usos cabem em cada uma. A lista do Ministério do Meio Ambiente reúne 44 zoneamentos, que cobrem 94,1% do país. O Tocantins tem dois: o do norte do estado (Bico do Papagaio), instituído por lei, e o do estado inteiro, ainda sem norma própria.",
+    "norma": "decreto-4297-2002",
+    "url": "https://dados.mma.gov.br/dataset/diretrizes-de-uso-e-ocupacao-em-bases-sustentaveis-por-zoneamento-ecologico-economico",
+    "lista": "zoneamentos"
    }
   ]
  },

@@ -142,6 +142,9 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
     const clima = p.locator("#lista-documentos details", { hasText: "Protocolo de Montreal" }).first(); await clima.locator("summary").click();
     await clima.locator("li", { hasText: "Acordo de Paris" }).first().locator('a[href="#norma-decreto-9073-2017"]').click(); await p.waitForSelector("#v-norma h1");
     await p.goBack(); await p.waitForSelector("#v-documentos:not([hidden])"); assert.ok(await clima.evaluate(d => d.open)); assert.ok(await p.evaluate(() => scrollY) > 300);
+    const brasil = p.locator("#lista-documentos section").nth(1); for (const x of ["PPCaatinga", "PPPantanal", "PPMata Atlântica", "PPPampa"]) assert.match(await brasil.locator("li", { hasText: x }).first().locator("a").getAttribute("href"), /^https:\/\/dados\.mma\.gov\.br\/.*\.pdf$/);
+    const zee = p.locator("#lista-documentos details", { hasText: "Zoneamento ecológico-econômico" }).first(); await zee.locator("summary").first().click(); await zee.locator(".zoneamentos summary").click(); assert.equal(await zee.locator(".zoneamentos li").count(), 44);
+    await zee.locator('a[href="#norma-ac--lei-estadual-1904-2007"]').click(); await p.waitForFunction(() => /1\.904/.test(document.querySelector("#v-norma h1")?.textContent)); await p.goBack(); await p.waitForSelector("#v-documentos:not([hidden])"); assert.ok(await zee.locator(".zoneamentos").evaluate(d => d.open)); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   });
   await passo("reportar erro: na norma, no cartão e no aviso geral, com mensagem pronta", async () => {
     const corpo = async () => decodeURIComponent(await p.getAttribute("#enviar-reporte", "href"));

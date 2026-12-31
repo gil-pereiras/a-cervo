@@ -646,11 +646,16 @@ function salvarTermo(ev) {
 }
 // Que força tem cada documento: a dúvida mais comum de quem começa a estudar tratados e declarações.
 const VALOR = { lei: "Vale como lei no Brasil", pendente: "Não vale como lei no Brasil", compromisso: "Compromisso entre países, sem força de lei", sociedade: "Iniciativa da sociedade, sem força de lei" };
+function listaDeZoneamentos() {
+  const l = estudo.zoneamentos, lugares = [...new Set(l.map(z => z.lugar))];
+  const ato = ([t, id]) => id ? `<a href="#norma-${e(id)}">${e(t)}</a>` : e(t);
+  return `<details class="zoneamentos"><summary>Ver os ${l.length} zoneamentos</summary>${lugares.map(x => `<h5>${e(x)}</h5><ul>${l.filter(z => z.lugar === x).map(z => `<li>${e(z.nome)}<span class="meta"><span>Concluído em ${z.ano}</span><span>Escala ${e(z.escala)}</span><span>${z.atos.length ? z.atos.map(ato).join(" e ") + (z.nota ? `, ${e(z.nota)}` : "") : "Sem norma própria"}</span></span></li>`).join("")}</ul>`).join("")}</details>`;
+}
 function pintarDocumentos() {
   const lista = $("lista-documentos");
   if (lista.children.length) return; // ao voltar de uma norma, os grupos ficam como o aluno deixou
   const documento = d => { const n = d.norma && norma(d.norma); return `<li><b>${d.data.slice(0, 4)}</b><div><h4>${e(d.titulo)}</h4><p class="meta"><span>${e(d.tipo)}</span>${VALOR[d.valor] ? `<span>${VALOR[d.valor]}</span>` : ""}</p><p>${e(d.texto)}</p>
-    <p class="acoes">${n ? `<span>${d.valor === "lei" ? "Promulgado pelo" : "Norma relacionada:"} ${linkNorma(d.norma)}</span>` : ""}${d.url ? `<a href="${e(d.url)}"${doc(d.url, d.titulo)}>Abrir documento<span class="so-leitor">: ${e(d.titulo)}</span>${d.lingua ? ` (em ${e(d.lingua)})` : ""}</a>` : ""}</p></div></li>`; };
+    <p class="acoes">${n ? `<span>${d.valor === "lei" ? "Promulgado pelo" : "Norma relacionada:"} ${linkNorma(d.norma)}</span>` : ""}${d.url ? `<a href="${e(d.url)}"${doc(d.url, d.titulo)}>Abrir documento<span class="so-leitor">: ${e(d.titulo)}</span>${d.lingua ? ` (em ${e(d.lingua)})` : ""}</a>` : ""}</p>${d.lista ? listaDeZoneamentos() : ""}</div></li>`; };
   lista.innerHTML = [["mundo", "No mundo"], ["brasil", "No Brasil"]].map(([ambito, nome]) => { const grupos = estudo.documentos.filter(g => g.ambito === ambito);
     return `<section><h2>${nome} <span>${grupos.reduce((s, g) => s + g.itens.length, 0)} documentos</span></h2>${grupos.map(g => `<details><summary><h3>${e(g.grupo)}</h3><span>${g.itens.length}<span class="so-leitor"> documentos</span></span></summary><ol>${g.itens.map(documento).join("")}</ol></details>`).join("")}</section>`; }).join("");
   lista.querySelector("details").open = true;

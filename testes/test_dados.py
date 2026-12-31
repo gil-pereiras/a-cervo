@@ -179,6 +179,18 @@ class Dados(unittest.TestCase):
             if d.get("norma"):
                 self.assertIn(d["norma"], self.estudo["normas"])
 
+    def test_zoneamentos(self):
+        lista = self.estudo["zoneamentos"]
+        item = next(d for g in self.estudo["documentos"] for d in g["itens"] if d.get("lista") == "zoneamentos")
+        self.assertIn(f"reúne {len(lista)} zoneamentos", item["texto"])
+        self.assertEqual(sum(z["lugar"] == "Tocantins" for z in lista), 2)
+        locais = {n[0] for f in (PASTA / "locais").glob("*.json") for n in json.loads(f.read_text(encoding="utf-8"))}
+        for z in lista:
+            self.assertTrue(z["nome"] and z["escala"] and 1990 <= z["ano"] <= 2026, z)
+            for nome, *norma in z["atos"]:
+                self.assertRegex(nome, r"nº [\d.]+/\d{4}$")
+                self.assertTrue(set(norma) <= locais | set(self.normas), nome)
+
     def test_cadeias_de_revogacao_registradas(self):
         for c in self.estudo["linha"]["cadeias"]:
             for antiga, nova in zip(c["normas"], c["normas"][1:]):

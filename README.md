@@ -62,7 +62,7 @@ O teste `node testes/conta.cjs` percorre as telas com um serviço imitado e não
 | `scripts/lugares.py`, `scripts/locais.py` | Municípios do Tocantins e outros estados: a lista dos lugares, com o portal oficial de cada um, e a leitura deles. |
 | `scripts/natureza.py` | Unidades de conservação e espécies ameaçadas: a leitura dos dados abertos e a ligação com as normas. |
 | `scripts/gerar.py` | Junta as repetidas, liga as normas entre si, classifica por tema e grava `site/dados/`. |
-| `dados/curadoria/` | O que é escrito à mão: trilha, glossário, linha do tempo, disciplinas, apelidos, normas da ABNT, tratados e documentos (`documentos.json`) e normas sem fonte automática. |
+| `dados/curadoria/` | O que é escrito à mão: trilha, glossário, linha do tempo, disciplinas, apelidos, normas da ABNT, tratados e documentos (`documentos.json`), a lista de zoneamentos (`zoneamentos.json`) e normas sem fonte automática. |
 | `site/` | A plataforma, em HTML, CSS e JavaScript puros. Não há etapa de compilação. |
 | `site/js/ajuda.js` | A ajuda guiada da página inicial. Os passos e seus textos ficam na lista `PASSOS`. |
 | `site/js/conta.js`, `site/js/telas-conta.js` | A conta opcional: os pedidos ao serviço e as telas. |
@@ -111,7 +111,7 @@ As listas de espécies só trazem nomes científicos. Os nomes populares e a por
 
 ## O que continua manual
 
-Estes arquivos de `dados/curadoria/` não mudam sozinhos e pedem revisão de tempos em tempos: `outras.json` (Palmas e casos avulsos), `abnt.json`, `documentos.json`, `linha.json`, `trilha.json`, `disciplinas.json`, `glossario.json`, `especies.json` e `apelidos.json`. As correções vindas de "Reportar erro" vão em `correcoes.json`.
+Estes arquivos de `dados/curadoria/` não mudam sozinhos e pedem revisão de tempos em tempos: `outras.json` (Palmas e casos avulsos), `abnt.json`, `documentos.json`, `zoneamentos.json`, `linha.json`, `trilha.json`, `disciplinas.json`, `glossario.json`, `especies.json` e `apelidos.json`. As correções vindas de "Reportar erro" vão em `correcoes.json`.
 
 Os projetos de lei vêm da Câmara dos Deputados (tema Meio Ambiente), do Senado, da Assembleia Legislativa do Tocantins e da Câmara Municipal de Palmas, e são atualizados toda semana. Ficam em página própria e não entram na contagem das normas. A plataforma não toma posição sobre nenhum deles.
 

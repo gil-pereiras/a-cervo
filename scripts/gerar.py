@@ -932,6 +932,9 @@ def main():
 
     fora = de_fora()
     normas += [n for _, _, normas_ in fora["municipios"] for n in normas_]
+    # Os zoneamentos apontam para normas de outros estados, que podem sair da coleta: sem a norma, fica só o nome dela.
+    existe = set(por_id) | {n["id"] for _, _, normas_ in fora["estados"] for n in normas_}
+    zoneamentos = [dict(z, atos=[a if a[-1] in existe else a[:1] for a in z["atos"]]) for z in ler_json(CURADORIA / "zoneamentos.json")]
     unidades = natureza.montar_unidades(normas, {chave: normas_ for chave, _, normas_ in fora["estados"]}, por_id)
     especies = natureza.montar_especies(por_id)
     publicas, internas = [n for n in normas if not n["admin"]], [n for n in normas if n["admin"]]
@@ -970,7 +973,7 @@ def main():
         "projetos": {"total": len(em_discussao), "casas": dict(Counter(l[1] for l in em_discussao))}}, compacto=True)
     gravar_json(SITE_DADOS / "estudo.json", {
         "trilha": trilha, "disciplinas": disciplinas, "linha": linha_do_tempo, "glossario": glossario,
-        "abnt": ler_json(CURADORIA / "abnt.json"), "documentos": documentos, "normas": fixos}, compacto=True)
+        "abnt": ler_json(CURADORIA / "abnt.json"), "documentos": documentos, "zoneamentos": zoneamentos, "normas": fixos}, compacto=True)
     gravar_json(SITE_DADOS / "projetos.json", em_discussao, compacto=True)
     gravar_json(SITE_DADOS / "unidades.json", unidades, compacto=True)
     gravar_json(SITE_DADOS / "especies.json", especies, compacto=True)
