@@ -4,8 +4,8 @@ import { ligada as publicada } from "./medir.js";
 
 /** Endereço e chave pública do projeto. As duas são feitas para aparecer no navegador: quem protege os dados são as regras do banco. */
 const SERVICO = "https://iixzdhzcwduwlnnqdppz.supabase.co", CHAVE = "sb_publishable_mhnQPoPoeKLWFEX4H6A_ZQ_w-0FZfsx";
-/** Enquanto for false, o login só aparece no navegador que abriu a plataforma uma vez com ?conta=teste. */
-export const ABERTA = false;
+/** O login está aberto a todos. Com false, ele só aparece no navegador que abriu a plataforma uma vez com ?conta=teste. */
+export const ABERTA = true;
 /** Versão do aviso de privacidade que a pessoa aceita ao criar a conta. Mude quando o texto mudar. */
 export const AVISO = "2026-12-31";
 export const LIMITE = 500;

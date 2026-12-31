@@ -45,7 +45,7 @@ Links de divulgação podem levar o nome da campanha: `?utm_campaign=sala`.
 
 Quem entra com o Google guarda normas, documentos e anotações no [Supabase](https://supabase.com/). A consulta não depende disso: se o serviço parar, só a conta fica fora do ar.
 
-- **Em teste:** com `ABERTA = false` em `site/js/conta.js`, o ícone de pessoa só aparece no navegador que abriu a plataforma uma vez com `?conta=teste`. Para abrir a todos, mude para `true`.
+- **Aberta a todos:** `ABERTA = true` em `site/js/conta.js`. Para esconder o login em uma emergência, mude para `false`: ele passa a aparecer só no navegador que abriu a plataforma uma vez com `?conta=teste`.
 - **Banco:** os roteiros de `banco/` criam as tabelas e as regras de acesso. Rode cada um, em ordem, no SQL Editor do Supabase, antes de publicar a versão que os usa.
 - **Administração:** só quem está na tabela `administradores` vê a tela. A inclusão é feita no SQL Editor, com o e-mail da conta Google da pessoa, que precisa já ter entrado uma vez.
 - **Termos aceitos:** a coleta semanal busca os termos sugeridos e aceitos, sem o nome de ninguém, e grava em `dados/brutos/termos.json`. O `gerar.py` os junta ao glossário e deixa de fora os repetidos.
