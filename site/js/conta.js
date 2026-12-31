@@ -7,7 +7,7 @@ const SERVICO = "https://iixzdhzcwduwlnnqdppz.supabase.co", CHAVE = "sb_publisha
 /** Enquanto for false, o login só aparece no navegador que abriu a plataforma uma vez com ?conta=teste. */
 export const ABERTA = false;
 /** Versão do aviso de privacidade que a pessoa aceita ao criar a conta. Mude quando o texto mudar. */
-export const AVISO = "2026-12-30";
+export const AVISO = "2026-12-31";
 export const LIMITE = 500;
 
 const SESSAO = "a-cervo-conta", TESTE = "a-cervo-conta-teste", IDA = "a-cervo-entrada", ESPERA = 15000;

@@ -83,7 +83,7 @@ function servico() {
   };
   const vista = (p, v) => p.waitForSelector(`#v-${v}:not([hidden])`), recado = (p, t) => p.waitForFunction(t => document.querySelector("#recado").textContent.includes(t), t);
   const entrar = async (p, depois) => { await p.goto(BASE + "?conta=teste#entrar"); await vista(p, "entrar"); await p.click(".google"); await vista(p, depois); };
-  const comConta = async (op, extra) => { const x = await abrir(op, extra); x.s.perfil = { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12-30", criado_em: "2026-12-01T10:00:00Z", visto_em: "2020-01-01" }; return x; };
+  const comConta = async (op, extra) => { const x = await abrir(op, extra); x.s.perfil = { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12-31", criado_em: "2026-12-01T10:00:00Z", visto_em: "2020-01-01" }; return x; };
   const favoritar = (p, l) => p.evaluate(l => localStorage.setItem("favoritos", JSON.stringify(l)), l);
 
   await Promise.all([
@@ -101,7 +101,7 @@ function servico() {
     await p.fill("#c-nome", ""); await p.click("#criar-conta [type=submit]"); assert.match(await p.textContent("#c-erro-nome"), /Escreva/); assert.match(await p.textContent("#c-erro-aceite"), /Marque/); assert.equal(s.perfil, null);
     assert.equal(await p.getAttribute("#ir-conta", "aria-current"), "page"); await p.fill("#c-nome", "Marina Duarte"); assert.equal(await p.textContent("#c-erro-nome"), ""); await p.click('#criar-conta [data-conta="privacidade"]'); await p.waitForSelector("#janela[open]"); assert.match(await p.textContent("#janela"), /Quem cuida dos dados/); await p.click('#janela [data-conta="fechar"]'); assert.equal(await p.inputValue("#c-nome"), "Marina Duarte");
     await p.selectOption("#c-uso", "estudante"); await p.selectOption("#c-uf", "TO"); await p.fill("#c-cidade", " Palmas "); await p.check("#c-aceite"); await foto("boas-vindas"); await p.click("#criar-conta [type=submit]");
-    await vista(p, "biblioteca"); await recado(p, "favoritos deste aparelho já estão aqui"); assert.deepEqual({ ...s.perfil, visto_em: 0, criado_em: 0 }, { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12-30", visto_em: 0, criado_em: 0 });
+    await vista(p, "biblioteca"); await recado(p, "favoritos deste aparelho já estão aqui"); assert.deepEqual({ ...s.perfil, visto_em: 0, criado_em: 0 }, { nome: "Marina Duarte", uso: "estudante", uf: "TO", cidade: "Palmas", aviso: "2026-12-31", visto_em: 0, criado_em: 0 });
     await p.waitForFunction(() => /Resíduos|12\.305/.test(document.querySelector("#b-lista").textContent)); assert.deepEqual(await p.locator("#b-lista h2 a").evaluateAll(l => l.map(a => a.getAttribute("href"))), ["#norma-" + LEI, "#norma-" + LEI2]); assert.ok(await p.isHidden("#b-trazer"));
     assert.equal(await p.textContent("#ir-conta"), "MD"); assert.equal(await p.getAttribute("#ir-favoritos", "href"), "#biblioteca"); assert.match(s.perfil.visto_em, /^20(?!20)/);
     // Nem o nome da pessoa nem o código da entrada vão para o contador ou para o título da aba.
@@ -136,7 +136,7 @@ function servico() {
     await p.click(".google"); await vista(p, "biblioteca"); await p.click("#ir-conta"); await vista(p, "dados"); await p.click('[data-conta="excluir"]'); assert.match(await p.textContent("#janela"), /1 item/); await p.click('#janela [data-conta="fechar"]'); assert.ok(s.perfil); await p.click('[data-conta="excluir"]'); await p.click('[data-conta="excluir-mesmo"]'); await vista(p, "entrar"); await recado(p, "excluída"); assert.equal(s.perfil, null); assert.equal(await p.getAttribute("#ir-conta", "aria-label"), "Entrar"); assert.deepEqual(erros, []); await c.close();
   }),
   passo("contribuições: reportar erro, sugerir termo, corrigir, retirar e ler a resposta", async () => {
-    const { c, p, s, conta, erros, foto } = await comConta(); s.perfil.aviso = "2026-12"; await entrar(p, "biblioteca"); assert.ok(await p.isVisible("#v-biblioteca .novo-aviso")); await p.click('#v-biblioteca [data-conta="aceitar-aviso"]'); await recado(p, "Obrigado"); assert.equal(s.perfil.aviso, "2026-12-30");
+    const { c, p, s, conta, erros, foto } = await comConta(); s.perfil.aviso = "2026-12"; await entrar(p, "biblioteca"); assert.ok(await p.isVisible("#v-biblioteca .novo-aviso")); await p.click('#v-biblioteca [data-conta="aceitar-aviso"]'); await recado(p, "Obrigado"); assert.equal(s.perfil.aviso, "2026-12-31");
     assert.equal(await p.locator("#v-biblioteca .abas a").count(), 3); await p.click('#v-biblioteca .abas a[href="#contribuicoes"]'); await vista(p, "contribuicoes"); await p.waitForSelector("#k-vazio:not([hidden])"); assert.equal(await p.getAttribute("#ir-conta", "aria-current"), "true"); assert.ok(await p.isHidden("#v-contribuicoes .novo-aviso"));
     // Pela página da norma: vai para a conta, e não para o e-mail.
     await p.evaluate(l => { location.hash = "norma-" + l; }, LEI2); await p.click("#v-norma .quadro [data-reportar]"); assert.ok(await p.isHidden("#enviar-reporte") && await p.isHidden("#nota-email") && await p.isVisible("#nota-registro")); await p.click("#registrar-reporte"); assert.match(await p.textContent("#r-erro-texto"), /Explique/); assert.equal(s.envios.length, 0);
