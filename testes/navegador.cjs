@@ -209,7 +209,9 @@ const SO = process.argv[2] && new RegExp(process.argv[2]); // opcional: só os p
     }
     await p.setViewportSize({ width: 1280, height: 800 }); await p.evaluate(() => scrollTo(0, 600));
     assert.equal(await p.evaluate(() => Math.round(document.querySelector(".topo").getBoundingClientRect().bottom)), 60); await p.hover("#ir-favoritos"); assert.equal(await p.textContent("#dica"), "Favoritos"); assert.notEqual(await p.evaluate(() => getComputedStyle(document.querySelector("#dica")).backgroundColor), await p.evaluate(() => getComputedStyle(document.querySelector(".topo")).backgroundColor)); assert.ok(await p.isVisible("#dica"));
-    assert.ok(await p.evaluate(() => { const d = document.querySelector("#dica").getBoundingClientRect(), i = document.querySelector("#ir-favoritos").getBoundingClientRect(); return d.right <= i.left && d.top < i.bottom && d.bottom > i.top && d.height < 45; }));
+    assert.ok(await p.evaluate(() => { const d = document.querySelector("#dica").getBoundingClientRect(), i = document.querySelector("#ir-favoritos").getBoundingClientRect(); return Math.abs(d.right - ((i.left + i.right) / 2 - 14)) < 1 && d.top >= i.bottom - 4 && d.top < i.bottom + 10 && d.height < 45; }));
+    const antes = await p.locator("#dica").boundingBox(), i = await p.locator("#ir-favoritos").boundingBox(); await p.mouse.move(i.x + i.width / 2 - 8, i.y + 4); const depois = await p.locator("#dica").boundingBox(); assert.equal(Math.round(antes.x - depois.x), 8); assert.ok(depois.y >= i.y + i.height - 4);
+    await p.focus("#ir-ajuda"); const d = await p.locator("#dica").boundingBox(), j = await p.locator("#ir-ajuda").boundingBox(); assert.ok(Math.abs(d.x + d.width - j.x - j.width) < 1 && d.y >= j.y + j.height);
     await p.click("#ir-favoritos"); await p.waitForSelector("#v-favoritos:not([hidden])"); assert.equal(await p.getAttribute("#ir-favoritos", "aria-current"), "page");
   });
   await passo("unidades de conservação: atalho, busca, filtros, norma e volta", async () => {
